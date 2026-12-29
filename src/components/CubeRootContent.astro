@@ -248,14 +248,14 @@ const commonSimplifications = [
                             <span class="math-formula">∛64 = 4</span>
                             <button type="button" class="btn-copy-formula" data-formula="∛64 = 4" title={ui.copyBtn}>{ui.copyBtn}</button>
                         </div>
-                        <p class="notation-desc">Standard mathematical radical notation using index 3 and radical sign.</p>
+                        <p class="notation-desc">{lang === 'fr' ? "Notation mathématique usuelle du radical d’indice 3." : "Standard mathematical radical notation using index 3 and radical sign."}</p>
                     </div>
                     <div class="notation-view" id="view-exponent">
                         <div class="math-block">
                             <span class="math-formula">64^(1/3) = 4</span>
                             <button type="button" class="btn-copy-formula" data-formula="64^(1/3) = 4" title={ui.copyBtn}>{ui.copyBtn}</button>
                         </div>
-                        <p class="notation-desc">Fractional power representation: raising any number to 1/3 equals its cube root.</p>
+                        <p class="notation-desc">{lang === 'fr' ? "Une puissance d’exposant 1/3 correspond à la racine cubique." : "Fractional power representation: raising any number to 1/3 equals its cube root."}</p>
                     </div>
                     <div class="notation-view" id="view-code">
                         <div class="math-block">
@@ -269,14 +269,14 @@ const commonSimplifications = [
                             <span class="math-formula">=POWER(A1, 1/3)</span>
                             <button type="button" class="btn-copy-formula" data-formula="=POWER(A1, 1/3)" title={ui.copyBtn}>{ui.copyBtn}</button>
                         </div>
-                        <p class="notation-desc">Excel and Google Sheets formula. Alternatively use <code>=A1^(1/3)</code>.</p>
+                        <p class="notation-desc">{lang === 'fr' ? "Formule pour Excel et Google Sheets. Vous pouvez aussi utiliser" : "Excel and Google Sheets formula. Alternatively use"} <code>=A1^(1/3)</code>.</p>
                     </div>
                     <div class="notation-view" id="view-latex">
                         <div class="math-block">
                             <span class="math-formula">\sqrt[3]{64}</span>
                             <button type="button" class="btn-copy-formula" data-formula="\sqrt[3]{64}" title={ui.copyBtn}>{ui.copyBtn}</button>
                         </div>
-                        <p class="notation-desc">LaTeX mathematical typesetting command for academic papers and documents.</p>
+                        <p class="notation-desc">{lang === 'fr' ? "Commande de composition mathématique LaTeX pour les documents universitaires." : "LaTeX mathematical typesetting command for academic papers and documents."}</p>
                     </div>
                     <div class="notation-view" id="view-typing">
                         <div class="math-block">
@@ -343,8 +343,8 @@ const commonSimplifications = [
                 ))}
             </div>
             <p style="margin-top: 16px; font-weight: 500;">
-                Working with higher degree root indices beyond 3? <a href={localizedUrl('/nth-root-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-                    Compute 4th, 5th, and general nth roots online &rarr;
+                {lang === 'fr' ? "Vous cherchez des racines d’indice supérieur à 3 ?" : "Working with higher degree root indices beyond 3?"} <a href={localizedUrl('/nth-root-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+                    {lang === 'fr' ? "Calculez en ligne des racines quatrièmes, cinquièmes ou n-ièmes →" : "Compute 4th, 5th, and general nth roots online →"}
                 </a>
             </p>
         </div>
@@ -398,8 +398,8 @@ const commonSimplifications = [
                             <div class="example-tag">Extended Example: Find ∛3375</div>
                             <ol class="example-steps">
                                 <li>Decompose into prime factors: 3375 = 3 × 3 × 3 × 5 × 5 × 5</li>
-                                <li>Group into sets of three: (3 × 3 × 3) × (5 × 5 × 5) = 3³ × 5³</li>
-                                <li>Take one factor from each group: 3 × 5 = 15</li>
+                                <li>{lang === 'fr' ? "Regroupez par trois : (3 × 3 × 3) × (5 × 5 × 5) = 3³ × 5³" : "Group into sets of three: (3 × 3 × 3) × (5 × 5 × 5) = 3³ × 5³"}</li>
+                                <li>{lang === 'fr' ? "Prenez un facteur de chaque groupe : 3 × 5 = 15" : "Take one factor from each group: 3 × 5 = 15"}</li>
                                 <li>Therefore, ∛3375 = 15.</li>
                             </ol>
                         </div>
@@ -457,7 +457,7 @@ const commonSimplifications = [
             <p class="scroll-hint"><span class="scroll-hint-icon">👉</span> {scrollHintText}</p>
             <div class="table-scroll-wrapper">
                 <table class="data-table">
-                    <thead><tr><th>Number (n)</th><th>Cube (n³)</th><th>Cube Root (∛n³)</th><th>Quick Test</th></tr></thead>
+                    <thead><tr><th>Number (n)</th><th>Cube (n³)</th><th>{lang === 'fr' ? "Racine cubique (∛n³)" : "Cube Root (∛n³)"}</th><th>Quick Test</th></tr></thead>
                     <tbody>
                         {perfectCubesList.map(item => (
                           <tr>
@@ -494,12 +494,12 @@ const commonSimplifications = [
 
             <div class="negative-comparison-grid">
                 <div class="neg-card neg-card--square">
-                    <div class="neg-badge">Square Root (Index 2)</div>
+                    <div class="neg-badge">{lang === 'fr' ? "Racine carrée (indice 2)" : "Square Root (Index 2)"}</div>
                     <div class="math-block"><span class="math-formula">√(-16) = No Real Root</span></div>
-                    <p>Requires the imaginary unit <em>i</em> (±4i) because squaring any real number produces a non-negative result.</p>
+                    <p>{lang === 'fr' ? "Nécessite l’unité imaginaire" : "Requires the imaginary unit"} <em>i</em> {lang === 'fr' ? "(±4i), car le carré d’un réel est toujours positif ou nul." : "(±4i) because squaring any real number produces a non-negative result."}</p>
                 </div>
                 <div class="neg-card neg-card--cube">
-                    <div class="neg-badge">Cube Root (Index 3)</div>
+                    <div class="neg-badge">{lang === 'fr' ? "Racine cubique (indice 3)" : "Cube Root (Index 3)"}</div>
                     <div class="math-block"><span class="math-formula">∛(-64) = -4</span></div>
                     <p>100% Real solution! Multiplying three negative numbers gives a negative product: (-4) × (-4) × (-4) = -64.</p>
                 </div>
@@ -611,16 +611,16 @@ const commonSimplifications = [
                         <tr><td><strong>Exponent Form</strong></td><td>x^(1/3)</td><td>x^(1/2)</td></tr>
                         <tr><td><strong>{content.s9RowNegative}</strong></td><td><span class="badge-perfect">{content.s9RowNegativeCube}</span></td><td><span class="badge-warning">{content.s9RowNegativeSquare}</span></td></tr>
                         <tr><td><strong>{content.s9RowMult}</strong></td><td>{content.s9RowMultCube}</td><td>{content.s9RowMultSquare}</td></tr>
-                        <tr><td><strong>Number of Real Roots</strong></td><td>Exactly 1 for all real numbers</td><td>1 for positive / 0 for negative</td></tr>
+                        <tr><td><strong>{lang === 'fr' ? "Nombre de racines réelles" : "Number of Real Roots"}</strong></td><td>Exactly 1 for all real numbers</td><td>1 for positive / 0 for negative</td></tr>
                         <tr><td><strong>Graph Symmetry</strong></td><td>Odd function (symmetric about origin)</td><td>Defined only for x ≥ 0</td></tr>
-                        <tr><td><strong>Output Sign</strong></td><td>Always matches input sign (∛(-8) = -2)</td><td>Always non-negative (principal root)</td></tr>
+                        <tr><td><strong>Output Sign</strong></td><td>Always matches input sign (∛(-8) = -2)</td><td>{lang === 'fr' ? "Toujours positive ou nulle (racine principale)" : "Always non-negative (principal root)"}</td></tr>
                         <tr><td><strong>{content.s9RowEx}</strong></td><td>{content.s9RowExCube}</td><td>{content.s9RowExSquare}</td></tr>
                     </tbody>
                 </table>
             </div>
             <p style="margin-top: 16px; font-weight: 500;">
-                Need to evaluate square roots instead? <a href={localizedUrl('/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-                    Calculate square roots with decimal approximations and simplified radicals &rarr;
+                {lang === 'fr' ? "Vous souhaitez plutôt calculer des racines carrées ?" : "Need to evaluate square roots instead?"} <a href={localizedUrl('/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+                    {lang === 'fr' ? "Calculez des racines carrées avec leurs approximations et leurs formes simplifiées →" : "Calculate square roots with decimal approximations and simplified radicals →"}
                 </a>
             </p>
         </div>
@@ -685,8 +685,8 @@ const commonSimplifications = [
                 </table>
             </div>
             <p style="margin-top: 16px; font-weight: 500;">
-                Want to verify whether any specific integer is an exact cube? <a href={localizedUrl('/perfect-cube-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-                    Test integers with our instant perfect cube checker &rarr;
+                {lang === 'fr' ? "Vous souhaitez vérifier si un entier est un cube parfait ?" : "Want to verify whether any specific integer is an exact cube?"} <a href={localizedUrl('/perfect-cube-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+                    {lang === 'fr' ? "Vérifiez instantanément si un entier est un cube parfait →" : "Test integers with our instant perfect cube checker →"}
                 </a>
             </p>
         </div>

@@ -50,7 +50,7 @@ const widgetI18n = cubeWidgetI18n;
             </span>
           </div>
           <div class="input-wrapper">
-            <input type="number" inputmode="numeric" id="cubeInput" class="calc-input" placeholder={cubeWidgetI18n.placeholder} autocomplete="off" aria-label={t('cube.calc.inputLabel', 'Number to check (n)')}>
+            <input type="text" inputmode="decimal" id="cubeInput" class="calc-input" placeholder={cubeWidgetI18n.placeholder} autocomplete="off" aria-label={t('cube.calc.inputLabel', 'Number to check (n)')}>
           </div>
         </div>
       </section>
@@ -286,7 +286,7 @@ const widgetI18n = cubeWidgetI18n;
       if (Number.isInteger(num) && Math.abs(num) < 1e15) {
         return num.toLocaleString('en-US');
       }
-      return num.toString();
+      return document.documentElement.lang === 'fr' ? num.toString().replace('.', ',') : num.toString();
     }
 
     function getSimplifiedCubeRadical(val) {
@@ -348,8 +348,8 @@ const widgetI18n = cubeWidgetI18n;
         return;
       }
 
-      const n = Number(rawVal);
-      if (!/^[+-]?\d+$/.test(rawVal) || !Number.isSafeInteger(n) || Math.abs(n) > 1e12) {
+      const n = /^[+-]?\d+(?:[.,]\d+)?$/.test(rawVal) ? Number(rawVal.replace(',', '.')) : NaN;
+      if (!Number.isSafeInteger(n) || Math.abs(n) > 1e12) {
         showError(document.documentElement.lang === 'fr' ? 'Saisissez un entier compris entre −1 000 000 000 000 et 1 000 000 000 000.' : 'Enter a whole number from −1,000,000,000,000 to 1,000,000,000,000.');
         return;
       }
@@ -515,7 +515,7 @@ const widgetI18n = cubeWidgetI18n;
         const closestCube = distLower <= distHigher ? lowerCube : higherCube;
         const closestDist = Math.min(distLower, distHigher);
         const simplifiedRad = getSimplifiedCubeRadical(n);
-        const decimalStr = realCbrt.toFixed(6);
+        const decimalStr = realCbrt.toFixed(6).replace('.', document.documentElement.lang === 'fr' ? ',' : '.');
 
         resultArea.innerHTML = `
           <div class="result-filled">

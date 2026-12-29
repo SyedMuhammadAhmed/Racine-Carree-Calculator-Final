@@ -31,7 +31,7 @@ export interface CubeBoilerplate {
 
 export const CUBE_BOILERPLATE: Record<string, CubeBoilerplate> = {
   en: {
-    s1Lead: "A perfect cube is an integer obtained by multiplying an integer by itself twice: n = k × k × k = k³. The number k is called the cube root of n (written ∛n).",
+    s1Lead: "A perfect cube is an integer obtained by multiplying three equal integer factors: n = k × k × k = k³. The number k is called the cube root of n (written ∛n).",
     s1P1: "For example, 27 is a perfect cube because 3 × 3 × 3 = 27 (so ∛27 = 3). Similarly, 125 = 5³ and -64 = (-4)³. However, 50 is not a perfect cube because ∛50 ≈ 3.684: no integer multiplied by itself three times gives 50.",
     s1P2: "The term comes from 3D geometry: a cube with edge length k has volume k³. If you have 27 unit blocks, you can build a 3×3×3 solid cube without leftovers.",
     s1Cards: [

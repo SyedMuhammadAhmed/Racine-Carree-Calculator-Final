@@ -53,7 +53,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
               </span>
             </div>
             <div class="input-wrapper">
-              <input type="number" inputmode="decimal" id="rangeStart" class="calc-input" value="1" min="0" max="10000" step="any" placeholder="1" aria-label="Start number">
+              <input type="text" inputmode="decimal" id="rangeStart" class="calc-input" value="1" placeholder="1" aria-label="Start number">
             </div>
           </div>
 
@@ -66,7 +66,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
               </span>
             </div>
             <div class="input-wrapper">
-              <input type="number" inputmode="decimal" id="rangeEnd" class="calc-input" value="25" min="1" max="10000" step="any" placeholder="25" aria-label="End number">
+              <input type="text" inputmode="decimal" id="rangeEnd" class="calc-input" value="25" placeholder="25" aria-label="End number">
             </div>
           </div>
 
@@ -79,7 +79,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
               </span>
             </div>
             <div class="input-wrapper">
-              <input type="number" inputmode="decimal" id="rangeStep" class="calc-input" value="1" min="0.001" max="500" step="any" placeholder="1" aria-label="Step increment">
+              <input type="text" inputmode="decimal" id="rangeStep" class="calc-input" value="1" placeholder="1" aria-label="Step increment">
             </div>
           </div>
 
@@ -732,18 +732,18 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
 
     function formatNumber(num) {
       if (Number.isInteger(num)) return num.toLocaleString('en-US');
-      return Number(num.toFixed(6)).toString();
+      const value = Number(num.toFixed(6)).toString();
+      return document.documentElement.lang === 'fr' ? value.replace('.', ',') : value;
     }
 
     function formatRoot(val, precision) {
       const root = Math.sqrt(val);
       if (Number.isInteger(root)) {
-        return root.toFixed(precision === 'auto' ? 0 : Math.min(Number(precision), 3));
+        const value = root.toFixed(precision === 'auto' ? 0 : Math.min(Number(precision), 3));
+        return document.documentElement.lang === 'fr' ? value.replace('.', ',') : value;
       }
-      if (precision === 'auto') {
-        return Number(root.toPrecision(10)).toString();
-      }
-      return root.toFixed(Number(precision));
+      const value = precision === 'auto' ? Number(root.toPrecision(10)).toString() : root.toFixed(Number(precision));
+      return document.documentElement.lang === 'fr' ? value.replace('.', ',') : value;
     }
 
     // Generator State
@@ -764,14 +764,15 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
 
       if (!startInput || !endInput || !stepInput || !tableBody) return;
 
-      let start = parseFloat(startInput.value);
-      let end = parseFloat(endInput.value);
-      let step = parseFloat(stepInput.value);
+      const decimal = value => /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(value.trim()) ? Number(value.trim().replace(',', '.')) : NaN;
+      let start = decimal(startInput.value);
+      let end = decimal(endInput.value);
+      let step = decimal(stepInput.value);
       const precision = precInput ? precInput.value : '3';
 
-      if (!Number.isFinite(start) || start < 0) start = 1;
-      if (!Number.isFinite(end) || end < start) end = start + 24;
-      if (!Number.isFinite(step) || step <= 0) step = 1;
+      if (!Number.isFinite(start) || start < 0 || start > 10000) start = 1;
+      if (!Number.isFinite(end) || end < start || end > 10000) end = Math.min(start + 24, 10000);
+      if (!Number.isFinite(step) || step < 0.001 || step > 500) step = 1;
 
       // Limit max rows to 1,000 for safety and performance
       const totalSteps = Math.floor((end - start) / step) + 1;

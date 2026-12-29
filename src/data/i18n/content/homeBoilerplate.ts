@@ -224,7 +224,7 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
     s2Steps: [
       { title: "Type Your Number", text: "Enter any number into the input box above. The calculator accepts whole numbers, decimals, fractions, and negative numbers." },
       { title: "Click Calculate", text: "Press the Calculate button. The calculator processes your input instantly using precise mathematical algorithms." },
-      { title: "Read Your Result", text: "The calculator displays the square root as an decimal approximation, a simplified radical form when applicable (for example, √72 = 6√2), and a step-by-step breakdown." }
+      { title: "Read Your Result", text: "The calculator displays the square root as a decimal approximation, a simplified radical form when applicable (for example, √72 = 6√2), and a step-by-step breakdown." }
     ],
     s2Conclusion: "That is the entire process. You do not need to know any formulas or methods to use the tool. The rest of this page explains how square roots actually work.",
 
@@ -310,7 +310,7 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
       "3. Subtract, bring down the next pair of digits, and double the current root",
       "4. Find the next trial digit, append it to the divisor, multiply, and repeat"
     ],
-    s6M3Text: "While this method requires pencil-and-paper practice, it gives 100% exact manual results for any positive number.",
+    s6M3Text: "For irrational roots, this method gives an approximation to the chosen number of decimal places. It can give an exact result when the decimal expansion terminates.",
     s6M4Title: "Method 4: Estimation Method (Fastest by Hand)",
     s6M4Intro: "When you do not have a calculator and need a quick approximation, use the bounding technique:",
     s6M4ExTitle: "Example: Estimating √50",
@@ -399,7 +399,7 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
       { title: "Finance and Investing", text: "Standard deviation, the primary metric of portfolio volatility and risk, requires calculating the square root of the variance." },
       { title: "Physics and Engineering", text: "Kinetic energy, free-fall velocity (v = √(2gh)), pendulums, and alternating current electrical impedance all rely on square roots." },
       { title: "Computer Science & Cryptography", text: "Distance formulas in 2D/3D graphics, collision detection, machine learning loss functions, and algorithmic complexity √n rely on square root operations." },
-      { title: "Everyday Measurement", text: "Finding room or garden perimeter dimensions from floor area: a 64 sq ft room has side length √64 = 8 ft." }
+      { title: "Everyday Measurement", text: "Finding the side length of a square room or garden from its area: a 64 sq ft room has side length √64 = 8 ft." }
     ],
 
     s15Eyebrow: "FAQ",
@@ -419,7 +419,7 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
       },
       {
         question: "What is the difference between a square root and a cube root?",
-        answer: "A square root finds a number that multiplied by itself twice gives the value (index 2). A cube root finds a number multiplied by itself three times (index 3). Cube roots of negative numbers yield real solutions."
+        answer: "A square root finds two equal factors (y × y = x). A cube root finds a number multiplied by itself three times (index 3). Cube roots of negative numbers yield real solutions."
       },
       {
         question: "How do you calculate the square root without a calculator?",
@@ -439,7 +439,7 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
       },
       {
         question: "Can I calculate square roots of decimals and fractions?",
-        answer: "Yes. Enter any decimal (like 2.25) or fraction, and the calculator computes the exact result using the quotient rule."
+        answer: "Yes. Enter a decimal (like 2.25) or fraction to see a numerical approximation. Some roots also have an exact symbolic value."
       },
       {
         question: "What is the principal square root?",
@@ -468,7 +468,7 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
     quickTryLabel: "Exemples Rapides à Tester :",
 
     s1Eyebrow: "Définition & Notions",
-    s1Title: "Qu'est-ce que la Racine Carrée (Square Root) ?",
+    s1Title: "Qu’est-ce que la racine carrée ?",
     s1P1: "Pour un nombre positif ou nul, la racine carrée principale est le nombre positif ou nul dont le carré donne le nombre de départ. Par exemple, √49 = 7, tandis que les solutions de l’équation x² = 49 sont 7 et −7.",
     s1P2: "La racine carrée d'un nombre est la valeur qui, multipliée par elle-même, redonne ce nombre de départ. Si vous multipliez 7 par 7, vous obtenez 49. Donc la racine carrée de 49 est 7. Cette opération inverse l'élévation au carré.",
     s1P3: "En termes mathématiques, la racine carrée d'un nombre x est le nombre y tel que y × y = x (ou y² = x).",
@@ -681,7 +681,7 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
       },
       {
         question: "Que signifie le terme « racine carrée » ?",
-        answer: "« Racine carrée » (square root en anglais) désigne l'opération inverse du carré d'un nombre : la valeur qui, multipliée par elle-même, redonne le nombre initial."
+        answer: "La racine carrée est la valeur non négative y qui, pour un nombre x positif ou nul, vérifie y × y = x."
       },
       {
         question: "Le calculateur peut-il traiter les nombres négatifs ?",

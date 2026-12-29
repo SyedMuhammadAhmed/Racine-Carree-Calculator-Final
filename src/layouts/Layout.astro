@@ -41,6 +41,7 @@ const {
   ogImage = site.ogImage,
 } = Astro.props;
 
+const effectiveRobots = ['en', 'fr'].includes(lang) ? robots : 'noindex, follow';
 const pageUrl = canonicalUrl || absoluteUrl('/');
 const absoluteOgImage = absoluteUrl(ogImage);
 const openGraphLocale = getOpenGraphLocale(lang);
@@ -286,8 +287,8 @@ const schemas = [orgSchema, webAppSchema, webSiteSchema, faqPageSchema].filter(B
     </script>
     <meta name="description" content={description}>
     <meta name="theme-color" content="#7c3aed">
-    <meta name="robots" content={robots}>
-    <meta name="googlebot" content={robots}>
+    <meta name="robots" content={effectiveRobots}>
+    <meta name="googlebot" content={effectiveRobots}>
     
     <!-- Open Graph & Twitter -->
     <meta property="og:title" content={title}>
@@ -308,7 +309,7 @@ const schemas = [orgSchema, webAppSchema, webSiteSchema, faqPageSchema].filter(B
     <meta name="twitter:image:alt" content={site.ogImageAlt}>
     
     <link rel="canonical" href={pageUrl}>
-    {alternateLinks.map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
+    {(['en', 'fr'].includes(lang) ? alternateLinks.filter(link => ['en', 'fr', 'x-default'].includes(link.hreflang)) : []).map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <title>{title}</title>
 

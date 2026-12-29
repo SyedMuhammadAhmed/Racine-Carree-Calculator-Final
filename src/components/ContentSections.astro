@@ -186,7 +186,7 @@ const displayFaqs = (faqs && faqs.length > 0) ? faqs : content.faqs;
                     </div>
                     <div class="notation-view" id="view-code">
                         <span class="math-formula">Math.sqrt(x) /* JavaScript */ &nbsp;|&nbsp; x ** 0.5 /* Python */</span>
-                        <span class="view-desc">Syntax used in programming and scientific calculators</span>
+                        <span class="view-desc">{lang === 'fr' ? "Syntaxe utilisée en programmation et sur les calculatrices scientifiques" : "Syntax used in programming and scientific calculators"}</span>
                     </div>
                 </div>
             </div>
@@ -221,7 +221,7 @@ const displayFaqs = (faqs && faqs.length > 0) ? faqs : content.faqs;
                 <p>{content.s4PrincipalText}</p>
                 <div class="principal-comparison">
                     <div class="comparison-pill positive">
-                        <span class="pill-label">Principal Root</span>
+                        <span class="pill-label">{lang === 'fr' ? "Racine principale" : "Principal Root"}</span>
                         <code>√25 = +5</code>
                     </div>
                     <div class="comparison-pill negative">
@@ -407,7 +407,7 @@ const displayFaqs = (faqs && faqs.length > 0) ? faqs : content.faqs;
             <p style="margin-top: 14px; font-weight: 500;">
                 {content.s7Conclusion}
                 &nbsp;Want to test any specific number? <a href={localizedUrl('/perfect-square-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-                    Check if any number is a perfect square using our checker &rarr;
+                    {lang === 'fr' ? "Vérifiez si un nombre est un carré parfait →" : "Check if any number is a perfect square using our checker →"}
                 </a>
             </p>
         </div>
@@ -508,7 +508,7 @@ const displayFaqs = (faqs && faqs.length > 0) ? faqs : content.faqs;
             <p class="reassurance-note">
                 {content.s10Conclusion}
                 &nbsp;Need real roots for negative numbers? <a href={localizedUrl('/racine-cubique-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-                    Calculate cube roots of negative numbers with real solutions &rarr;
+                    {lang === 'fr' ? "Calculez les racines cubiques de nombres négatifs dans les réels →" : "Calculate cube roots of negative numbers with real solutions →"}
                 </a>
             </p>
         </div>
@@ -773,15 +773,15 @@ const displayFaqs = (faqs && faqs.length > 0) ? faqs : content.faqs;
                 <div class="recap-bullets">
                     <div class="recap-bullet">
                         <span class="recap-bullet-icon">&check;</span>
-                        <span><strong>Definition:</strong> √x is the non-negative value y such that y² = x.</span>
+                        <span><strong>Definition:</strong> {lang === 'fr' ? "√x est la valeur non négative y telle que y² = x." : "√x is the non-negative value y such that y² = x."}</span>
                     </div>
                     <div class="recap-bullet">
                         <span class="recap-bullet-icon">&check;</span>
-                        <span><strong>Simplification:</strong> Factor out perfect square integers using √(a &times; b) = √a &times; √b.</span>
+                        <span><strong>Simplification:</strong> {lang === 'fr' ? "Extrayez les facteurs carrés parfaits à l’aide de √(a × b) = √a × √b." : "Factor out perfect square integers using √(a × b) = √a × √b."}</span>
                     </div>
                     <div class="recap-bullet">
                         <span class="recap-bullet-icon">&check;</span>
-                        <span><strong>Complex Numbers:</strong> Negative numbers evaluate cleanly via the imaginary unit i (√(&minus;a) = i√a).</span>
+                        <span><strong>Complex Numbers:</strong> {lang === 'fr' ? "Les racines carrées des nombres négatifs s’expriment avec l’unité imaginaire i (√(−a) = i√a, a > 0)." : "Negative numbers evaluate cleanly via the imaginary unit i (√(−a) = i√a)."}</span>
                     </div>
                 </div>
             </div>

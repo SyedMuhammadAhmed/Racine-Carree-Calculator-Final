@@ -195,7 +195,7 @@ export const NTH_BOILERPLATE: Record<string, NthBoilerplate> = {
   // 2. French (fr)
   fr: {
     s1Eyebrow: "Guide Complet",
-    s1Title: "Qu'est-ce qu'une racine n-ième (Nth Root) ?",
+    s1Title: "Qu’est-ce qu’une racine n-ième ?",
     s1P1: "Vous connaissez la racine carrée (indice 2) et la racine cubique (indice 3). Mais comment calculer la 4e racine, la 5e racine ou n'importe quel degré supérieur ? C'est précisément l'objet de cette calculatrice de racine n-ième.",
     s1P2: "La racine n-ième généralise le concept de racine à n multiplications. Elle répond à la question : quel nombre, multiplié n fois par lui-même, donne cette valeur ?",
     s1Cards: [

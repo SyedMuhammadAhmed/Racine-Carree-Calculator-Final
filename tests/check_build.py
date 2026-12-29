@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 root = Path('dist')
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 urls = [n.text for n in ET.parse(root / 'sitemap-0.xml').findall('s:url/s:loc', ns)]
-assert len(urls) == len(set(urls)) == 114
+assert len(urls) == len(set(urls)) == 18
 errors, pages, titles, descriptions = [], {}, {}, {}
 for url in urls:
     path = urlparse(url).path

@@ -138,7 +138,7 @@ export const CBRT_BOILERPLATE: Record<string, CbrtBoilerplate> = {
   en: {
     s1Eyebrow: "Complete Guide",
     s1Title: "What Is Racine Cubique (Cube Root)?",
-    s1P1: "Racine cubique is the French word for cube root, and just like its cousin \"racine carrée,\" it's a term people search in English all the time. If you landed here looking for a fast answer, the racine cubique calculator above will give you one instantly. Everything below explains what a cube root actually is, how to find one by hand, and where it shows up outside the classroom.",
+    s1P1: "A cube root is a number that, when used as a factor three times, gives the original number. The calculator above provides a result, and this guide explains how to find cube roots by hand and where they are used.",
     s1P2: "A cube root is a number that, when multiplied by itself three times, gives you another number. Multiply 3 by itself three times (3 × 3 × 3) and you get 27. So we say the cube root of 27 is 3.",
     s1P3: "That's the entire idea. Everything else on this page just builds on it.",
     s1Cards: [
@@ -228,7 +228,7 @@ export const CBRT_BOILERPLATE: Record<string, CbrtBoilerplate> = {
     ],
     s6M3Title: "3. Newton-Raphson Method (Best for Precision)",
     s6M3Text: "This is an approximation method used by computers and scientific calculators to home in on a very precise decimal answer through repeated refinement.",
-    s6M4Title: "4. Estimation Method (Fastest by Hand)",
+    s6M4Title: "3. Estimation Method (Fastest by Hand)",
     s6M4Intro: "Place the number between two known cubes:",
     s6M4ExTitle: "Example: Estimate ∛50",
     s6M4Steps: [
@@ -401,7 +401,7 @@ export const CBRT_BOILERPLATE: Record<string, CbrtBoilerplate> = {
     s6M2Steps: ["216 = 2 × 2 × 2 × 3 × 3 × 3", "Triplets : (2×2×2) × (3×3×3)", "Racine : 2 × 3 = 6"],
     s6M3Title: "3. Méthode de Newton-Raphson",
     s6M3Text: "Algorithme d'approximation itérative utilisé par les calculateurs scientifiques.",
-    s6M4Title: "4. Méthode par Estimation et Encadrement",
+    s6M4Title: "3. Méthode par estimation et encadrement",
     s6M4Intro: "Encadrez le nombre entre deux cubes parfaits connus.",
     s6M4ExTitle: "Exemple : Estimer ∛50",
     s6M4Steps: ["3³ = 27", "4³ = 64", "∛50 se situe entre 3 et 4 (environ 3,68)."],

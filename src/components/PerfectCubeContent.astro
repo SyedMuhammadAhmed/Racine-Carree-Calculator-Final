@@ -220,7 +220,7 @@ const currentUi = uiDict[lang] || uiDict['en'];
       <p class="article-lead">{content.s3.intro}</p>
 
       <div class="math-block" style="margin: 20px 0;">
-        <span class="math-formula">If &Sqrt;&oline;N&oline; = k &isin; &Zopf;, then N is a Perfect Cube (k &times; k &times; k = N)</span>
+        <span class="math-formula">{lang === 'fr' ? "Si ∛N = k ∈ ℤ, alors N est un cube parfait (k × k × k = N)" : "If √‾N‾ = k ∈ ℤ, then N is a Perfect Cube (k × k × k = N)"}</span>
       </div>
 
       <div class="cube-methods-grid" style="margin-top: 28px;">
@@ -301,7 +301,7 @@ const currentUi = uiDict[lang] || uiDict['en'];
         </span>
         Mental Math
       </div>
-      <h2 class="article-h2">Mental Math Shortcuts: The 1-to-1 Last-Digit Bijection</h2>
+      <h2 class="article-h2">{lang === 'fr' ? "Calcul mental : correspondance des derniers chiffres" : "Mental Math Shortcuts: The 1-to-1 Last-Digit Bijection"}</h2>
       <p class="article-lead">
         Unlike perfect squares (which can only end in 0, 1, 4, 5, 6, or 9), every digit from 0 to 9 can be the last digit of a perfect cube. In fact, there is a strict one-to-one bijection between the ones digit of a base integer and the ones digit of its cube:
       </p>
@@ -332,7 +332,7 @@ const currentUi = uiDict[lang] || uiDict['en'];
       <div class="tip-card" style="margin-top: 24px;">
         <div class="tip-card-header">
           <span class="tip-badge">PRO TRICK</span>
-          <h3 class="tip-card-title">Extracting Cube Roots of Large Numbers (Up to 1,000,000) in 3 Seconds</h3>
+          <h3 class="tip-card-title">{lang === 'fr' ? "Extraire des racines cubiques de grands nombres (jusqu’à 1 000 000)" : "Extracting Cube Roots of Large Numbers (Up to 1,000,000) in 3 Seconds"}</h3>
         </div>
         <p style="margin-top: 10px; color: var(--text-secondary); line-height: 1.7;">
           To find the cube root of <strong>175,616</strong>:
@@ -359,14 +359,14 @@ const currentUi = uiDict[lang] || uiDict['en'];
         </span>
         Special Cases
       </div>
-      <h2 class="article-h2">Edge Cases: Zero, Negative Cubes, Fractions, and Decimals</h2>
+      <h2 class="article-h2">{lang === 'fr' ? "Cas particuliers : zéro, cubes négatifs, fractions et décimaux" : "Edge Cases: Zero, Negative Cubes, Fractions, and Decimals"}</h2>
       <p class="article-lead">
-        Odd powers behave differently from even powers. Here is how special numeric sets are evaluated:
+        {lang === 'fr' ? "Les puissances impaires se comportent différemment des puissances paires. Voici quelques cas particuliers." : "Odd powers behave differently from even powers. Here is how special numeric sets are evaluated:"}
       </p>
 
       <div class="law-cards-grid" style="margin-top: 24px;">
         <div class="law-card">
-          <h3 class="law-title">1. Is Zero a Perfect Cube?</h3>
+          <h3 class="law-title">{lang === 'fr' ? "1. Zéro est-il un cube parfait ?" : "1. Is Zero a Perfect Cube?"}</h3>
           <p class="law-text">
             <strong>Yes.</strong> 0 is an integer, and 0 × 0 × 0 = 0 (0³ = 0). Its principal cube root is exactly 0.
           </p>
@@ -391,8 +391,8 @@ const currentUi = uiDict[lang] || uiDict['en'];
         </div>
       </div>
       <p style="margin-top: 16px; font-weight: 500;">
-        Comparing cubic numbers with square numbers? <a href={localizedUrl('/perfect-square-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-          Test whether an integer is a perfect square &rarr;
+        {lang === 'fr' ? "Vous souhaitez comparer les cubes et les carrés ?" : "Comparing cubic numbers with square numbers?"} <a href={localizedUrl('/perfect-square-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+          {lang === 'fr' ? "Vérifiez si un entier est un carré parfait →" : "Test whether an integer is a perfect square →"}
         </a>
       </p>
     </div>
@@ -438,8 +438,8 @@ const currentUi = uiDict[lang] || uiDict['en'];
         </table>
       </div>
       <p style="margin-top: 14px; font-weight: 500;">
-        When an integer is not a perfect cube, its root is an irrational decimal. <a href={localizedUrl('/racine-cubique-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-          Compute decimal approximation cube roots with radical steps &rarr;
+        {lang === 'fr' ? "Lorsqu’un entier n’est pas un cube parfait, sa racine cubique est irrationnelle." : "When an integer is not a perfect cube, its root is an irrational decimal."} <a href={localizedUrl('/racine-cubique-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+          {lang === 'fr' ? "Calculez des approximations de racines cubiques avec les étapes →" : "Compute decimal approximation cube roots with radical steps →"}
         </a>
       </p>
     </div>
@@ -460,14 +460,14 @@ const currentUi = uiDict[lang] || uiDict['en'];
         </span>
         Reference Table
       </div>
-      <h2 class="article-h2">The 10 Perfect Cubes from 1 to 1000 Reference Table</h2>
-      <p class="article-lead">Between 1 and 1000 inclusive, there are exactly 10 perfect cubes:</p>
+      <h2 class="article-h2">{lang === 'fr' ? "Tableau des 10 cubes parfaits de 1 à 1 000" : "The 10 Perfect Cubes from 1 to 1000 Reference Table"}</h2>
+      <p class="article-lead">{lang === 'fr' ? "De 1 à 1 000 inclus, il existe exactement 10 cubes parfaits." : "Between 1 and 1000 inclusive, there are exactly 10 perfect cubes:"}</p>
 
       <div class="table-scroll-wrapper" style="margin-top: 20px;">
         <table class="data-table">
           <thead>
             <tr>
-              <th scope="col">Base Root (k)</th>
+              <th scope="col">{lang === 'fr' ? "Racine de base (k)" : "Base Root (k)"}</th>
               <th scope="col">Formula (k × k × k)</th>
               <th scope="col">Perfect Cube (k³)</th>
               <th scope="col">Prime Factorization</th>
@@ -541,7 +541,7 @@ const currentUi = uiDict[lang] || uiDict['en'];
         </table>
       </div>
       <p style="margin-top: 14px; font-weight: 500;">
-        Evaluating higher powers beyond the 3rd degree? <a href={localizedUrl('/nth-root-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+        {lang === 'fr' ? "Vous souhaitez étudier des puissances supérieures à 3 ?" : "Evaluating higher powers beyond the 3rd degree?"} <a href={localizedUrl('/nth-root-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
           Evaluate arbitrary nth degree radical roots &rarr;
         </a>
       </p>
@@ -606,7 +606,7 @@ const currentUi = uiDict[lang] || uiDict['en'];
         <div class="law-card">
           <h3 class="law-title">US, UK, Canada &amp; Australia</h3>
           <p class="law-text">
-            <strong>Terminology:</strong> Perfect Cube or Cube Number.
+            <strong>Terminology:</strong> {lang === 'fr' ? "Cube parfait ou nombre cubique." : "Perfect Cube or Cube Number."}
           </p>
           <ul style="margin: 8px 0 0 16px; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6;">
             <li><strong>United States:</strong> Common Core standard CCSS.MATH.CONTENT.8.EE.A.2 (Grade 8).</li>
@@ -667,12 +667,12 @@ const currentUi = uiDict[lang] || uiDict['en'];
         </span>
         Mistakes to Avoid
       </div>
-      <h2 class="article-h2">Common Mistakes and Misconceptions to Avoid</h2>
+      <h2 class="article-h2">{lang === 'fr' ? "Erreurs fréquentes à éviter" : "Common Mistakes and Misconceptions to Avoid"}</h2>
 
       <div class="tip-card" style="margin: 20px 0; border-left: 4px solid var(--rose-500, #f43f5e);">
         <div class="tip-card-header">
           <span class="tip-badge" style="background: var(--rose-500, #f43f5e);">#1</span>
-          <h3 class="tip-card-title">Confusing Cubing with Multiplying by 3</h3>
+          <h3 class="tip-card-title">{lang === 'fr' ? "Confondre le cube et la multiplication par 3" : "Confusing Cubing with Multiplying by 3"}</h3>
         </div>
         <p style="margin-top: 10px; color: var(--text-secondary); line-height: 1.7;">
           Cubing a number means multiplying it by itself three times (4³ = 4 × 4 × 4 = 64), not multiplying it by three (4 × 3 = 12).

@@ -169,27 +169,26 @@ const milestoneSquares = Array.from({ length: 31 }, (_, i) => {
 
 // Century benchmarks from 100 to 1000
 const centuryBenchmarks = [
-  { num: 100, radical: '√100', simplified: '10', root: formatNum(10, 3), note: '10 × 1' },
-  { num: 200, radical: '√200', simplified: '10√2', root: formatNum(14.1421, 3), note: '10 × 1.414' },
-  { num: 300, radical: '√300', simplified: '10√3', root: formatNum(17.3205, 3), note: '10 × 1.732' },
-  { num: 400, radical: '√400', simplified: '20', root: formatNum(20, 3), note: '20 × 1' },
-  { num: 500, radical: '√500', simplified: '10√5', root: formatNum(22.3607, 3), note: '10 × 2.236' },
-  { num: 600, radical: '√600', simplified: '10√6', root: formatNum(24.4949, 3), note: '10 × 2.449' },
-  { num: 700, radical: '√700', simplified: '10√7', root: formatNum(26.4575, 3), note: '10 × 2.646' },
-  { num: 800, radical: '√800', simplified: '20√2', root: formatNum(28.2843, 3), note: '20 × 1.414' },
-  { num: 900, radical: '√900', simplified: '30', root: formatNum(30, 3), note: '30 × 1' },
-  { num: 1000, radical: '√1000', simplified: '10√10', root: formatNum(31.6228, 3), note: '10 × 3.162' }
+  { num: 100, radical: '√100', simplified: '10', root: formatNum(Math.sqrt(100), 3), note: '10 × 1' },
+  { num: 200, radical: '√200', simplified: '10√2', root: formatNum(Math.sqrt(200), 3), note: '10 × 1.414' },
+  { num: 300, radical: '√300', simplified: '10√3', root: formatNum(Math.sqrt(300), 3), note: '10 × 1.732' },
+  { num: 400, radical: '√400', simplified: '20', root: formatNum(Math.sqrt(400), 3), note: '20 × 1' },
+  { num: 500, radical: '√500', simplified: '10√5', root: formatNum(Math.sqrt(500), 3), note: '10 × 2.236' },
+  { num: 600, radical: '√600', simplified: '10√6', root: formatNum(Math.sqrt(600), 3), note: '10 × 2.449' },
+  { num: 700, radical: '√700', simplified: '10√7', root: formatNum(Math.sqrt(700), 3), note: '10 × 2.646' },
+  { num: 800, radical: '√800', simplified: '20√2', root: formatNum(Math.sqrt(800), 3), note: '20 × 1.414' },
+  { num: 900, radical: '√900', simplified: '30', root: formatNum(Math.sqrt(900), 3), note: '30 × 1' },
+  { num: 1000, radical: '√1000', simplified: '10√10', root: formatNum(Math.sqrt(1000), 3), note: '10 × 3.162' }
 ];
 
 // High-frequency non-perfect squares
 const nonPerfectExamples = [
-  { num: 2, radical: '√2', simplified: '√2', approx: formatNum(1.414214, 6), threeDec: formatNum(1.414, 3) },
-  { num: 3, radical: '√3', simplified: '√3', approx: formatNum(1.732051, 6), threeDec: formatNum(1.732, 3) },
-  { num: 5, radical: '√5', simplified: '√5', approx: formatNum(2.236068, 6), threeDec: formatNum(2.236, 3) },
-  { num: 10, radical: '√10', simplified: '√10', approx: formatNum(3.162278, 6), threeDec: formatNum(3.162, 3) },
-  { num: 50, radical: '√50', simplified: '5√2', approx: formatNum(7.071068, 6), threeDec: formatNum(7.071, 3) },
-  { num: 75, radical: '√75', simplified: '5√3', approx: formatNum(8.660254, 6), threeDec: formatNum(8.660, 3) }
-];
+  [2, '√2', '√2'], [3, '√3', '√3'], [5, '√5', '√5'],
+  [10, '√10', '√10'], [50, '√50', '5√2'], [75, '√75', '5√3'],
+].map(([num, radical, simplified]) => ({
+  num: Number(num), radical: String(radical), simplified: String(simplified),
+  approx: formatNum(Math.sqrt(Number(num)), 6), threeDec: formatNum(Math.sqrt(Number(num)), 3),
+}));
 ---
 
 <article class="seo-article" id="chart-guide">
@@ -298,7 +297,7 @@ const nonPerfectExamples = [
       </div>
 
       <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;" id="tableCounterDisplay">
-        Showing 100 of 100 rows
+        {lang === 'fr' ? "Affichage de 100 lignes sur 100" : "Showing 100 of 100 rows"}
       </div>
 
       <div class="table-scroll-wrapper table-scroll-wrapper--large" style="max-height: 560px;">
@@ -344,7 +343,7 @@ const nonPerfectExamples = [
       </div>
       <h2 class="article-h2">{currentUi.perfectSquaresTitle}</h2>
       <p class="article-lead">
-        A square root chart cleanly differentiates between rational numbers (integers) and irrational numbers (non-terminating decimal roots).
+        {lang === 'fr' ? "Un tableau distingue les racines rationnelles des racines irrationnelles dont le développement décimal est infini et non périodique." : "A square root chart cleanly differentiates between rational numbers (integers) and irrational numbers (non-terminating decimal roots)."}
       </p>
 
       <div class="table-scroll-wrapper" style="margin-top: 16px;">
@@ -372,8 +371,8 @@ const nonPerfectExamples = [
         </table>
       </div>
       <p style="margin-top: 14px; font-weight: 500;">
-        Testing whether a specific number is an exact square? <a href={localizedUrl('/perfect-square-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-          Check if any number is a perfect square with our instant checker &rarr;
+        {lang === 'fr' ? "Vous souhaitez vérifier si un nombre est un carré parfait ?" : "Testing whether a specific number is an exact square?"} <a href={localizedUrl('/perfect-square-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+          {lang === 'fr' ? "Vérifiez instantanément si un nombre est un carré parfait →" : "Check if any number is a perfect square with our instant checker →"}
         </a>
       </p>
 
@@ -403,8 +402,8 @@ const nonPerfectExamples = [
         </table>
       </div>
       <p style="margin-top: 14px; font-weight: 500;">
-        Need the complete step-by-step factorization proof for an individual root? <a href={localizedUrl('/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-          Calculate individual square roots with exact step-by-step proofs &rarr;
+        {lang === 'fr' ? "Vous souhaitez voir la décomposition détaillée d’une racine ?" : "Need the complete step-by-step factorization proof for an individual root?"} <a href={localizedUrl('/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+          {lang === 'fr' ? "Calculez une racine carrée avec les étapes de simplification →" : "Calculate individual square roots with exact step-by-step proofs →"}
         </a>
       </p>
     </div>
@@ -424,7 +423,7 @@ const nonPerfectExamples = [
       </div>
       <h2 class="article-h2">{currentUi.extended1000Title}</h2>
       <p class="article-lead">
-        Across the numbers 1 through 1000, there are exactly <strong>31 perfect squares</strong>, because 31² = 961 while 32² = 1024 exceeds 1000.
+        {lang === 'fr' ? "Parmi les nombres de 1 à 1 000, il y en a exactement" : "Across the numbers 1 through 1000, there are exactly"} <strong>31 perfect squares</strong>, because 31² = 961 while 32² = 1024 exceeds 1000.
       </p>
 
       <h3 class="article-h3" style="margin-top: 24px;">{currentUi.all31Squares}</h3>
@@ -532,7 +531,7 @@ const nonPerfectExamples = [
       </div>
       <p style="margin-top: 16px; font-weight: 500;">
         Exploring three-dimensional powers? <a href={localizedUrl('/racine-cubique-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-          Solve cube roots and explore cubic reference tables &rarr;
+          {lang === 'fr' ? "Calculez des racines cubiques et consultez les tableaux de cubes →" : "Solve cube roots and explore cubic reference tables →"}
         </a>
       </p>
     </div>

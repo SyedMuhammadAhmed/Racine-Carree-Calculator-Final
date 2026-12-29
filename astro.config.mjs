@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 import siteConfig from "./src/config/site.json" with { type: "json" };
+import { frenchDecimals } from "./scripts/french-decimals.mjs";
 
 const sitemapLocales = {
   en: "en",
@@ -42,6 +43,7 @@ Object.keys(sitemapLocales).filter(loc => loc !== 'en').forEach(loc => {
 });
 
 export default defineConfig({
+  integrations: [frenchDecimals()],
   site: siteConfig.siteUrl,
   trailingSlash: "always",
   output: "static",

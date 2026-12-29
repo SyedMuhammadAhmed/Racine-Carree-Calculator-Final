@@ -48,7 +48,7 @@ const squareWidgetI18n = getSquareWidgetI18n(lang);
             </span>
           </div>
           <div class="input-wrapper">
-            <input type="number" inputmode="numeric" id="perfectInput" class="calc-input" placeholder={squareWidgetI18n.placeholder} autocomplete="off" aria-label={t('perfect.calc.inputLabel', 'Number to check (n)')}>
+            <input type="text" inputmode="decimal" id="perfectInput" class="calc-input" placeholder={squareWidgetI18n.placeholder} autocomplete="off" aria-label={t('perfect.calc.inputLabel', 'Number to check (n)')}>
           </div>
         </div>
       </section>
@@ -284,7 +284,7 @@ const squareWidgetI18n = getSquareWidgetI18n(lang);
       if (Number.isInteger(num) && Math.abs(num) < 1e15) {
         return num.toLocaleString('en-US');
       }
-      return num.toString();
+      return document.documentElement.lang === 'fr' ? num.toString().replace('.', ',') : num.toString();
     }
 
     function getSimplifiedRadical(val) {
@@ -333,8 +333,8 @@ const squareWidgetI18n = getSquareWidgetI18n(lang);
         return;
       }
 
-      const n = Number(rawVal);
-      if (!/^[+-]?\d+$/.test(rawVal) || !Number.isSafeInteger(n) || Math.abs(n) > 1e12) {
+      const n = /^[+-]?\d+(?:[.,]\d+)?$/.test(rawVal) ? Number(rawVal.replace(',', '.')) : NaN;
+      if (!Number.isSafeInteger(n) || Math.abs(n) > 1e12) {
         showError(document.documentElement.lang === 'fr' ? 'Saisissez un entier compris entre −1 000 000 000 000 et 1 000 000 000 000.' : 'Enter a whole number from −1,000,000,000,000 to 1,000,000,000,000.');
         return;
       }
@@ -344,7 +344,7 @@ const squareWidgetI18n = getSquareWidgetI18n(lang);
         const absVal = Math.abs(n);
         const rootAbs = Math.sqrt(absVal);
         const isAbsPerfect = Number.isInteger(rootAbs);
-        const rootAbsStr = isAbsPerfect ? rootAbs.toString() : rootAbs.toFixed(4);
+        const rootAbsStr = isAbsPerfect ? rootAbs.toString() : rootAbs.toFixed(4).replace('.', document.documentElement.lang === 'fr' ? ',' : '.');
 
         const vPill = i18n.verdictNoPill || 'NEGATIVE INTEGER';
         const vTitle = i18n.verdictNoTitle ? i18n.verdictNoTitle.replace('{n}', formatNumber(n)) : `NO, ${formatNumber(n)} is NOT a Real Perfect Square`;
@@ -581,7 +581,7 @@ const squareWidgetI18n = getSquareWidgetI18n(lang);
         const closestSquare = distLower <= distHigher ? lowerSquare : higherSquare;
         const closestDist = Math.min(distLower, distHigher);
         const simplifiedRad = getSimplifiedRadical(n);
-        const decimalStr = root.toFixed(6);
+        const decimalStr = root.toFixed(6).replace('.', document.documentElement.lang === 'fr' ? ',' : '.');
 
         const vPill = i18n.verdictNoPill || 'NOT A PERFECT SQUARE';
         const vTitle = i18n.verdictNoTitle ? i18n.verdictNoTitle.replace('{n}', formatNumber(n)) : `NO, ${formatNumber(n)} is NOT a Perfect Square`;

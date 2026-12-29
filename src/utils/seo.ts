@@ -44,7 +44,7 @@ export function getHomeAlternateLinks(): AlternateLink[] {
 export function getPageAlternateLinks(path: string): AlternateLink[] {
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   return [
-    ...LOCALES.map((locale) => ({
+    ...(['en', 'fr'] as const).map((locale) => ({
       hreflang: locale,
       href: absoluteUrl(getLocalizedUrl(cleanPath, locale)),
     })),
@@ -59,10 +59,7 @@ export function getOpenGraphAlternateLocales(
   alternateLinks: AlternateLink[] = [],
   currentLocale: string,
 ): string[] {
-  return Array.from(new Set(
-    alternateLinks
-      .map(({ hreflang }) => hreflang)
-      .filter((hreflang) => hreflang !== 'x-default' && hreflang !== currentLocale)
-      .map(getOpenGraphLocale)
-  ));
+  if (currentLocale === 'en') return [openGraphLocales.fr];
+  if (currentLocale === 'fr') return [openGraphLocales.en];
+  return [];
 }

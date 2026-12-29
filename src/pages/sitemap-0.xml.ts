@@ -41,7 +41,7 @@ export async function GET() {
     const alternateTags = [
       `<xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${defaultPath}"/>`,
       `<xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${defaultPath}"/>`,
-      ...LOCALES.filter(l => l !== 'en').map(
+      ...(['fr'] as const).map(
         loc => `<xhtml:link rel="alternate" hreflang="${loc}" href="${baseUrl}/${loc}${defaultPath}"/>`
       )
     ].join('');
@@ -82,7 +82,7 @@ export async function GET() {
     });
 
     // 17 Localized editions
-    for (const loc of LOCALES.filter(l => l !== 'en')) {
+    for (const loc of ['fr']) {
       const locUrl = `${baseUrl}/${loc}${defaultPath}`;
       entries.push({
         url: locUrl,

@@ -322,8 +322,8 @@ const currentUi = uiDict[lang] || uiDict['en'];
         </table>
       </div>
       <p style="margin-top: 14px; font-weight: 500;">
-        When your number is not a perfect square, its root is an irrational decimal. <a href={localizedUrl('/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-          Calculate simplified radicals and decimal square roots &rarr;
+        {lang === 'fr' ? "Si un entier positif n’est pas un carré parfait, sa racine carrée est irrationnelle." : "When your number is not a perfect square, its root is an irrational decimal."} <a href={localizedUrl('/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+          {lang === 'fr' ? "Calculez des racines carrées et simplifiez les radicaux →" : "Calculate simplified radicals and decimal square roots →"}
         </a>
       </p>
     </div>
@@ -423,8 +423,8 @@ const currentUi = uiDict[lang] || uiDict['en'];
         </table>
       </div>
       <p style="margin-top: 14px; font-weight: 500;">
-        Need an expanded lookup list with decimal square roots for all integers up to 1000? <a href={localizedUrl('/square-root-chart/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-          Browse the complete square root chart from 1 to 1000 &rarr;
+        {lang === 'fr' ? "Vous souhaitez consulter les racines carrées des entiers jusqu’à 1 000 ?" : "Need an expanded lookup list with decimal square roots for all integers up to 1000?"} <a href={localizedUrl('/square-root-chart/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+          {lang === 'fr' ? "Consultez le tableau complet des racines carrées de 1 à 1 000 →" : "Browse the complete square root chart from 1 to 1000 →"}
         </a>
       </p>
     </div>
@@ -488,7 +488,7 @@ const currentUi = uiDict[lang] || uiDict['en'];
         <div class="law-card">
           <h3 class="law-title">US, UK, Canada &amp; Australia</h3>
           <p class="law-text">
-            <strong>Terminology:</strong> Perfect Square or Square Number.
+            <strong>Terminology:</strong> {lang === 'fr' ? "Carré parfait ou nombre carré." : "Perfect Square or Square Number."}
           </p>
           <ul style="margin: 8px 0 0 16px; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6;">
             <li><strong>United States:</strong> Common Core standard CCSS.MATH.CONTENT.8.EE.A.2.</li>
@@ -535,8 +535,8 @@ const currentUi = uiDict[lang] || uiDict['en'];
         ))}
       </div>
       <p style="margin-top: 16px; font-weight: 500;">
-        Expanding from two-dimensional squares to three-dimensional cubic geometry? <a href={localizedUrl('/perfect-cube-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
-          Check if a number is a perfect cube with prime triplets &rarr;
+        {lang === 'fr' ? "Vous souhaitez passer des carrés aux cubes ?" : "Expanding from two-dimensional squares to three-dimensional cubic geometry?"} <a href={localizedUrl('/perfect-cube-calculator/')} style="color: var(--primary-600); font-weight: 700; text-decoration: underline;">
+          {lang === 'fr' ? "Vérifiez si un nombre est un cube parfait en groupant ses facteurs premiers par trois →" : "Check if a number is a perfect cube with prime triplets →"}
         </a>
       </p>
     </div>
