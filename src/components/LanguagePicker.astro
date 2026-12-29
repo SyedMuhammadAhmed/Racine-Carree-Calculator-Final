@@ -59,7 +59,6 @@ function getLanguageUrl(locale: Locale) {
 
 <div class="lang-picker">
   <label class="sr-only" for={id}>Select language</label>
-  <svg class="lang-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
   <select id={id} class="lang-select notranslate" translate="no" data-language-select aria-label="Select language">
     {LOCALES.map((locale) => (
       <option value={getLanguageUrl(locale)} data-locale={locale} selected={activeLocale === locale}>
@@ -104,6 +103,19 @@ function getLanguageUrl(locale: Locale) {
   .lang-select:focus-visible {
     border-color: var(--primary-400);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  }
+
+  .lang-picker::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-500);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20'/%3E%3C/svg%3E") no-repeat center / contain;
+    pointer-events: none;
+    z-index: 1;
   }
 
   .lang-picker::after {

@@ -203,9 +203,6 @@ const nonPerfectExamples = [
     <span id="section-what-is-chart" style="display:block; position:relative; top:-80px; visibility:hidden;"></span>
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        </span>
         {content.s1.eyebrow}
       </div>
       <h2 class="article-h2">{content.s1.title}</h2>
@@ -241,9 +238,6 @@ const nonPerfectExamples = [
   <section class="article-section article-section--alt" id="section-how-to-use">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </span>
         {content.s2.eyebrow}
       </div>
       <h2 class="article-h2">{content.s2.title}</h2>
@@ -278,9 +272,6 @@ const nonPerfectExamples = [
     <span id="section-table-1-to-100" style="display:block; position:relative; top:-80px; visibility:hidden;"></span>
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        </span>
         {content.s6.eyebrow}
       </div>
       <h2 class="article-h2">{content.s6.title}</h2>
@@ -321,27 +312,22 @@ const nonPerfectExamples = [
             </tr>
           </thead>
           <tbody>
-            {full100Rows.map((row) => (
+            {full100Rows.slice(0, 50).map((row) => (
               <tr class={row.isPerfect ? 'tr-perfect' : 'tr-irrational'} data-num={row.num} data-root={row.root} data-perfect={row.isPerfect ? 'true' : 'false'}>
-                <td><strong>{row.num}</strong></td>
-                <td><code style="font-weight: 600; color: var(--text-primary);">{row.radical}</code></td>
-                <td>
-                  <span style={`font-family: var(--font-mono); font-weight: 700; color: ${row.isPerfect ? 'var(--primary-600)' : 'var(--text-primary)'};`}>
-                    {row.root}
-                  </span>
-                </td>
-                <td>
-                  {row.isPerfect ? (
-                    <span class="badge-perfect">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                      {content.s6.perfectBadge}
-                    </span>
-                  ) : (
-                    <span class="badge-irrational" style="display:inline-flex;align-items:center;padding:2px 8px;background:var(--neutral-100);color:var(--text-muted);border-radius:var(--radius-full);font-size:0.75rem;font-weight:600;">
-                      {content.s6.irrationalBadge}
-                    </span>
-                  )}
-                </td>
+                <td class="cell-num">{row.num}</td>
+                <td class="cell-mono">{row.radical}</td>
+                <td class={row.isPerfect ? 'cell-radical' : 'cell-mono'}>{row.root}</td>
+                <td class={row.isPerfect ? 'cell-perfect' : 'cell-irrational'}>{row.isPerfect ? `✓ ${content.s6.perfectBadge}` : content.s6.irrationalBadge}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tbody>
+            {full100Rows.slice(50).map((row) => (
+              <tr class={row.isPerfect ? 'tr-perfect' : 'tr-irrational'} data-num={row.num} data-root={row.root} data-perfect={row.isPerfect ? 'true' : 'false'}>
+                <td class="cell-num">{row.num}</td>
+                <td class="cell-mono">{row.radical}</td>
+                <td class={row.isPerfect ? 'cell-radical' : 'cell-mono'}>{row.root}</td>
+                <td class={row.isPerfect ? 'cell-perfect' : 'cell-irrational'}>{row.isPerfect ? `✓ ${content.s6.perfectBadge}` : content.s6.irrationalBadge}</td>
               </tr>
             ))}
           </tbody>
@@ -354,9 +340,6 @@ const nonPerfectExamples = [
   <section class="article-section article-section--alt" id="section-perfect-vs-nonperfect">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        </span>
         {currentUi.filterPerfect}
       </div>
       <h2 class="article-h2">{currentUi.perfectSquaresTitle}</h2>
@@ -375,16 +358,16 @@ const nonPerfectExamples = [
             </tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>1 × 1</td><td><strong>1</strong></td><td>{formatNum(1, 3)}</td></tr>
-            <tr><td>2</td><td>2 × 2</td><td><strong>4</strong></td><td>{formatNum(2, 3)}</td></tr>
-            <tr><td>3</td><td>3 × 3</td><td><strong>9</strong></td><td>{formatNum(3, 3)}</td></tr>
-            <tr><td>4</td><td>4 × 4</td><td><strong>16</strong></td><td>{formatNum(4, 3)}</td></tr>
-            <tr><td>5</td><td>5 × 5</td><td><strong>25</strong></td><td>{formatNum(5, 3)}</td></tr>
-            <tr><td>6</td><td>6 × 6</td><td><strong>36</strong></td><td>{formatNum(6, 3)}</td></tr>
-            <tr><td>7</td><td>7 × 7</td><td><strong>49</strong></td><td>{formatNum(7, 3)}</td></tr>
-            <tr><td>8</td><td>8 × 8</td><td><strong>64</strong></td><td>{formatNum(8, 3)}</td></tr>
-            <tr><td>9</td><td>9 × 9</td><td><strong>81</strong></td><td>{formatNum(9, 3)}</td></tr>
-            <tr><td>10</td><td>10 × 10</td><td><strong>100</strong></td><td>{formatNum(10, 3)}</td></tr>
+            <tr><td>1</td><td>1 × 1</td><td class="cell-num">1</td><td>{formatNum(1, 3)}</td></tr>
+            <tr><td>2</td><td>2 × 2</td><td class="cell-num">4</td><td>{formatNum(2, 3)}</td></tr>
+            <tr><td>3</td><td>3 × 3</td><td class="cell-num">9</td><td>{formatNum(3, 3)}</td></tr>
+            <tr><td>4</td><td>4 × 4</td><td class="cell-num">16</td><td>{formatNum(4, 3)}</td></tr>
+            <tr><td>5</td><td>5 × 5</td><td class="cell-num">25</td><td>{formatNum(5, 3)}</td></tr>
+            <tr><td>6</td><td>6 × 6</td><td class="cell-num">36</td><td>{formatNum(6, 3)}</td></tr>
+            <tr><td>7</td><td>7 × 7</td><td class="cell-num">49</td><td>{formatNum(7, 3)}</td></tr>
+            <tr><td>8</td><td>8 × 8</td><td class="cell-num">64</td><td>{formatNum(8, 3)}</td></tr>
+            <tr><td>9</td><td>9 × 9</td><td class="cell-num">81</td><td>{formatNum(9, 3)}</td></tr>
+            <tr><td>10</td><td>10 × 10</td><td class="cell-num">100</td><td>{formatNum(10, 3)}</td></tr>
           </tbody>
         </table>
       </div>
@@ -409,11 +392,11 @@ const nonPerfectExamples = [
           <tbody>
             {nonPerfectExamples.map((item) => (
               <tr>
-                <td><strong>{item.num}</strong></td>
-                <td><code>{item.radical}</code></td>
-                <td><code>{item.simplified}</code></td>
-                <td style="font-family: var(--font-mono); font-size: 0.88rem;">{item.approx}</td>
-                <td style="font-family: var(--font-mono); font-weight: 700; color: var(--primary-600);">{item.threeDec}</td>
+                <td class="cell-num">{item.num}</td>
+                <td class="cell-mono">{item.radical}</td>
+                <td class="cell-mono">{item.simplified}</td>
+                <td class="cell-mono">{item.approx}</td>
+                <td class="cell-radical">{item.threeDec}</td>
               </tr>
             ))}
           </tbody>
@@ -437,9 +420,6 @@ const nonPerfectExamples = [
   <section class="article-section" id="section-range-1000">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        </span>
         1 – 1000 Range
       </div>
       <h2 class="article-h2">{currentUi.extended1000Title}</h2>
@@ -464,12 +444,12 @@ const nonPerfectExamples = [
               const c3 = rowIdx + 23;
               return (
                 <tr>
-                  <td><strong>{c1}</strong></td><td>{c1 * c1}</td>
+                  <td class="cell-num">{c1}</td><td>{c1 * c1}</td>
                   {c2 <= 31 ? (
-                    <><td><strong>{c2}</strong></td><td>{c2 * c2}</td></>
+                    <><td class="cell-num">{c2}</td><td>{c2 * c2}</td></>
                   ) : (<td>-</td><td>-</td>)}
                   {c3 <= 31 ? (
-                    <><td><strong>{c3}</strong></td><td><strong>{c3 * c3}</strong></td></>
+                    <><td class="cell-num">{c3}</td><td class="cell-num">{c3 * c3}</td></>
                   ) : (<td>-</td><td>-</td>)}
                 </tr>
               );
@@ -495,10 +475,10 @@ const nonPerfectExamples = [
           <tbody>
             {centuryBenchmarks.map((bm) => (
               <tr>
-                <td><strong>{bm.num}</strong></td>
-                <td><code>{bm.radical}</code></td>
-                <td><code>{bm.simplified}</code></td>
-                <td style="font-family: var(--font-mono); font-weight: 700; color: var(--primary-600);">{bm.root}</td>
+                <td class="cell-num">{bm.num}</td>
+                <td class="cell-mono">{bm.radical}</td>
+                <td class="cell-mono">{bm.simplified}</td>
+                <td class="cell-radical">{bm.root}</td>
                 <td style="font-size: 0.86rem; color: var(--text-secondary);">{bm.note}</td>
               </tr>
             ))}
@@ -519,9 +499,6 @@ const nonPerfectExamples = [
     <span id="section-manual-methods" style="display:block; position:relative; top:-80px; visibility:hidden;"></span>
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        </span>
         {content.s5.eyebrow}
       </div>
       <h2 class="article-h2">{content.s5.title}</h2>
@@ -571,9 +548,6 @@ const nonPerfectExamples = [
   <section class="article-section" id="section-spreadsheets">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        </span>
         Excel & Sheets
       </div>
       <h2 class="article-h2">{currentUi.spreadsheetsTitle}</h2>
@@ -618,9 +592,6 @@ const nonPerfectExamples = [
   <section class="article-section article-section--alt" id="section-chart-vs-calc">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        </span>
         {content.s4.eyebrow}
       </div>
       <h2 class="article-h2">{content.s4.title}</h2>
@@ -650,9 +621,6 @@ const nonPerfectExamples = [
   <section class="article-section" id="section-read-chart">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        </span>
         {content.s7.eyebrow}
       </div>
       <h2 class="article-h2">{content.s7.title}</h2>
@@ -674,9 +642,6 @@ const nonPerfectExamples = [
   <section class="article-section article-section--alt" id="section-international-standards">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </span>
         ISO 80000-1
       </div>
       <h2 class="article-h2">{currentUi.internationalTitle}</h2>
@@ -699,9 +664,6 @@ const nonPerfectExamples = [
   <section class="article-section" id="section-applications">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-        </span>
         STEM
       </div>
       <h2 class="article-h2">{currentUi.applicationsTitle}</h2>
@@ -735,9 +697,6 @@ const nonPerfectExamples = [
   <section class="article-section article-section--alt" id="section-common-mistakes">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </span>
         {content.s8.eyebrow}
       </div>
       <h2 class="article-h2">{content.s8.title}</h2>
@@ -758,9 +717,6 @@ const nonPerfectExamples = [
   <section class="article-section" id="section-faqs">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </span>
         {content.s9.eyebrow}
       </div>
       <h2 class="article-h2">{content.s9.title}</h2>
@@ -777,7 +733,10 @@ const nonPerfectExamples = [
       <div class="article-header-meta" style="margin-top: 40px; margin-bottom: 0;">
         <div class="article-author-byline">
           <a href="/about-us/" class="author-avatar-link" aria-label="Syed Muhammad Ahmed, Founder and Creator">
-            <img src="/images/syed-muhammad-ahmed-racine-carree-calculator.jpg" alt="Syed Muhammad Ahmed, Founder and Creator of Racine Carree Calculator" width="44" height="44" loading="lazy" decoding="async" class="author-avatar" />
+            <picture>
+              <source type="image/avif" srcset="/images/syed-muhammad-ahmed-racine-carree-calculator-88.avif 88w, /images/syed-muhammad-ahmed-racine-carree-calculator-132.avif 132w" sizes="44px" />
+              <img src="/images/syed-muhammad-ahmed-racine-carree-calculator-88.webp" srcset="/images/syed-muhammad-ahmed-racine-carree-calculator-88.webp 88w, /images/syed-muhammad-ahmed-racine-carree-calculator-132.webp 132w" sizes="44px" alt="Syed Muhammad Ahmed, Founder and Creator of Racine Carree Calculator" width="44" height="44" loading="lazy" decoding="async" class="author-avatar" />
+            </picture>
           </a>
           <div class="author-details">
             <span class="author-verified-label">
@@ -796,9 +755,6 @@ const nonPerfectExamples = [
   <section class="article-section article-section--alt" id="section-recap">
     <div class="article-container">
       <div class="section-eyebrow">
-        <span class="eyebrow-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </span>
         {content.s10.eyebrow}
       </div>
       <h2 class="article-h2">{content.s10.title}</h2>

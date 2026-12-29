@@ -72,14 +72,11 @@ const quickNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
             {quickNumbers.map(n => (
                 <button
                     type="button"
-                    class="quick-calc-chip"
+                    class="quick-calc-chip quick-calc-chip--compact"
                     data-value={n}
+                    data-eq="= ?"
                     aria-label={`Calculate square root of ${n}`}
-                    
-                >
-                    <span class="quick-chip-num">{n}</span>
-                    <span class="quick-chip-eq" aria-hidden="true">= ?</span>
-                </button>
+                >{n}</button>
             ))}
         </div>
     </div>

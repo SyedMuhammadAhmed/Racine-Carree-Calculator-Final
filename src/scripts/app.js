@@ -472,6 +472,9 @@ function initQuickCalc() {
             if (eqEl && resultStr) {
                 eqEl.textContent = `= ${resultStr}`;
                 eqEl.setAttribute('aria-label', `equals ${resultStr}`);
+            } else if (chip.hasAttribute('data-eq') && resultStr) {
+                chip.setAttribute('data-eq', `= ${resultStr}`);
+                chip.setAttribute('aria-label', `Square root of ${val} equals ${resultStr}`);
             }
 
             // Scroll result into view smoothly

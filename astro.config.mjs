@@ -45,6 +45,9 @@ export default defineConfig({
   site: siteConfig.siteUrl,
   trailingSlash: "always",
   output: "static",
+  build: {
+    inlineStylesheets: "always",
+  },
   redirects: localeRedirects,
   vite: {
     plugins: [tailwindcss()],
