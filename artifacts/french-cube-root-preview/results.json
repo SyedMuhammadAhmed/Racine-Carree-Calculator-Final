@@ -1,0 +1,276 @@
+{
+  "results": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "meta": {
+        "title": "Racine cubique : calculatrice en ligne avec étapes",
+        "description": "Calculez la racine cubique d’un nombre positif ou négatif, avec la forme simplifiée, la valeur décimale et les étapes. Gratuit, sans inscription.",
+        "canonical": "https://www.racinecarreecalculatorr.com/fr/racine-cubique-calculator/",
+        "alternates": [
+          [
+            "en",
+            "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+          ],
+          [
+            "fr",
+            "https://www.racinecarreecalculatorr.com/fr/racine-cubique-calculator/"
+          ],
+          [
+            "x-default",
+            "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+          ]
+        ],
+        "h1": [
+          "Calculatrice de racine cubique"
+        ],
+        "faq": [
+          [
+            "Quelle est la différence entre racine carrée et racine cubique ?",
+            "La racine carrée correspond à deux facteurs égaux. La racine cubique en demande trois."
+          ],
+          [
+            "Comment vérifier un résultat ?",
+            "Élevez-le au cube. Vous devez retrouver le nombre de départ, ou une valeur très proche si vous avez arrondi."
+          ],
+          [
+            "À quoi sert une racine cubique ?",
+            "Elle donne l’arête d’un cube à partir de son volume. Un cube de 125 cm³ a une arête de 5 cm."
+          ]
+        ],
+        "schema": [
+          [
+            "Quelle est la différence entre racine carrée et racine cubique ?",
+            "La racine carrée correspond à deux facteurs égaux. La racine cubique en demande trois."
+          ],
+          [
+            "Comment vérifier un résultat ?",
+            "Élevez-le au cube. Vous devez retrouver le nombre de départ, ou une valeur très proche si vous avez arrondi."
+          ],
+          [
+            "À quoi sert une racine cubique ?",
+            "Elle donne l’arête d’un cube à partir de son volume. Un cube de 125 cm³ a une arête de 5 cm."
+          ]
+        ],
+        "links": [
+          "/fr/",
+          "/fr/nth-root-calculator/",
+          "/fr/perfect-cube-calculator/"
+        ],
+        "author": "Par Syed Muhammad Ahmed",
+        "authorHref": "/about-us/",
+        "lang": "fr",
+        "overflow": false,
+        "oldTable": false,
+        "english": []
+      },
+      "tested": [
+        {
+          "input": "54",
+          "answer": "3,77976314968",
+          "simplified": "3∛2",
+          "decimal": null,
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(54)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Décomposition en facteurs premiers\n                            54 = 2 × 3 × 3 × 3\n                        \n                    \n                \n                    \n                        3\n                        \n                            Extraire les groupes complets de facteurs\n                            ∛(54) = 3∛2\n                        \n                    \n                \n                    \n                        4\n                        \n                            Calculer une approximation décimale\n                            ∛(54) ≈ 3,77976314968"
+        },
+        {
+          "input": "3375",
+          "answer": "15",
+          "simplified": null,
+          "decimal": null,
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(3375)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Décomposition en facteurs premiers\n                            3375 = 3 × 3 × 3 × 5 × 5 × 5\n                        \n                    \n                \n                    \n                        3\n                        \n                            Racine\n                            ∛(3375) = 15\n                        \n                    \n                \n                    \n                        4\n                        \n                            Vérifier par élévation à la puissance de l’indice\n                            (15)^3 = 3375"
+        },
+        {
+          "input": "-64",
+          "answer": "-4",
+          "simplified": null,
+          "decimal": null,
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(-64)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Décomposition en facteurs premiers\n                            64 = 2 × 2 × 2 × 2 × 2 × 2\n                        \n                    \n                \n                    \n                        3\n                        \n                            Racine\n                            ∛(-64) = -4\n                        \n                    \n                \n                    \n                        4\n                        \n                            Vérifier par élévation à la puissance de l’indice\n                            (-4)^3 = -64"
+        },
+        {
+          "input": "0,008",
+          "answer": "0,2",
+          "simplified": null,
+          "decimal": null,
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(0,008)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Racine\n                            ∛(0,008) = 0,2\n                        \n                    \n                \n                    \n                        3\n                        \n                            Vérifier par élévation à la puissance de l’indice\n                            (0,2)^3 = 0,008"
+        },
+        {
+          "input": "8/27",
+          "answer": "2/3",
+          "simplified": null,
+          "decimal": "Valeur décimale: ≈ 0,666666666667",
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(8/27)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Extraire les groupes complets de facteurs\n                            ∛(8/27) = ∛(8 × 27²) / 27 = ∛5832 / 27\n                        \n                    \n                \n                    \n                        3\n                        \n                            Extraire les groupes complets de facteurs\n                            ∛5832 / 27 = 18 / 27 = 2/3"
+        },
+        {
+          "input": "2/3",
+          "answer": "∛18/3",
+          "simplified": null,
+          "decimal": "Valeur décimale: ≈ 0,873580464736",
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(2/3)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Extraire les groupes complets de facteurs\n                            ∛(2/3) = ∛(2 × 3²) / 3 = ∛18 / 3"
+        },
+        {
+          "input": "1/0",
+          "error": "Le dénominateur d’une fraction ne peut pas être nul."
+        },
+        {
+          "input": "",
+          "error": "Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+        },
+        {
+          "input": "letters",
+          "error": "Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "meta": {
+        "title": "Racine cubique : calculatrice en ligne avec étapes",
+        "description": "Calculez la racine cubique d’un nombre positif ou négatif, avec la forme simplifiée, la valeur décimale et les étapes. Gratuit, sans inscription.",
+        "canonical": "https://www.racinecarreecalculatorr.com/fr/racine-cubique-calculator/",
+        "alternates": [
+          [
+            "en",
+            "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+          ],
+          [
+            "fr",
+            "https://www.racinecarreecalculatorr.com/fr/racine-cubique-calculator/"
+          ],
+          [
+            "x-default",
+            "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+          ]
+        ],
+        "h1": [
+          "Calculatrice de racine cubique"
+        ],
+        "faq": [
+          [
+            "Quelle est la différence entre racine carrée et racine cubique ?",
+            "La racine carrée correspond à deux facteurs égaux. La racine cubique en demande trois."
+          ],
+          [
+            "Comment vérifier un résultat ?",
+            "Élevez-le au cube. Vous devez retrouver le nombre de départ, ou une valeur très proche si vous avez arrondi."
+          ],
+          [
+            "À quoi sert une racine cubique ?",
+            "Elle donne l’arête d’un cube à partir de son volume. Un cube de 125 cm³ a une arête de 5 cm."
+          ]
+        ],
+        "schema": [
+          [
+            "Quelle est la différence entre racine carrée et racine cubique ?",
+            "La racine carrée correspond à deux facteurs égaux. La racine cubique en demande trois."
+          ],
+          [
+            "Comment vérifier un résultat ?",
+            "Élevez-le au cube. Vous devez retrouver le nombre de départ, ou une valeur très proche si vous avez arrondi."
+          ],
+          [
+            "À quoi sert une racine cubique ?",
+            "Elle donne l’arête d’un cube à partir de son volume. Un cube de 125 cm³ a une arête de 5 cm."
+          ]
+        ],
+        "links": [
+          "/fr/",
+          "/fr/nth-root-calculator/",
+          "/fr/perfect-cube-calculator/"
+        ],
+        "author": "Par Syed Muhammad Ahmed",
+        "authorHref": "/about-us/",
+        "lang": "fr",
+        "overflow": false,
+        "oldTable": false,
+        "english": []
+      },
+      "tested": [
+        {
+          "input": "54",
+          "answer": "3,77976314968",
+          "simplified": "3∛2",
+          "decimal": null,
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(54)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Décomposition en facteurs premiers\n                            54 = 2 × 3 × 3 × 3\n                        \n                    \n                \n                    \n                        3\n                        \n                            Extraire les groupes complets de facteurs\n                            ∛(54) = 3∛2\n                        \n                    \n                \n                    \n                        4\n                        \n                            Calculer une approximation décimale\n                            ∛(54) ≈ 3,77976314968"
+        },
+        {
+          "input": "3375",
+          "answer": "15",
+          "simplified": null,
+          "decimal": null,
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(3375)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Décomposition en facteurs premiers\n                            3375 = 3 × 3 × 3 × 5 × 5 × 5\n                        \n                    \n                \n                    \n                        3\n                        \n                            Racine\n                            ∛(3375) = 15\n                        \n                    \n                \n                    \n                        4\n                        \n                            Vérifier par élévation à la puissance de l’indice\n                            (15)^3 = 3375"
+        },
+        {
+          "input": "-64",
+          "answer": "-4",
+          "simplified": null,
+          "decimal": null,
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(-64)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Décomposition en facteurs premiers\n                            64 = 2 × 2 × 2 × 2 × 2 × 2\n                        \n                    \n                \n                    \n                        3\n                        \n                            Racine\n                            ∛(-64) = -4\n                        \n                    \n                \n                    \n                        4\n                        \n                            Vérifier par élévation à la puissance de l’indice\n                            (-4)^3 = -64"
+        },
+        {
+          "input": "0,008",
+          "answer": "0,2",
+          "simplified": null,
+          "decimal": null,
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(0,008)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Racine\n                            ∛(0,008) = 0,2\n                        \n                    \n                \n                    \n                        3\n                        \n                            Vérifier par élévation à la puissance de l’indice\n                            (0,2)^3 = 0,008"
+        },
+        {
+          "input": "8/27",
+          "answer": "2/3",
+          "simplified": null,
+          "decimal": "Valeur décimale: ≈ 0,666666666667",
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(8/27)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Extraire les groupes complets de facteurs\n                            ∛(8/27) = ∛(8 × 27²) / 27 = ∛5832 / 27\n                        \n                    \n                \n                    \n                        3\n                        \n                            Extraire les groupes complets de facteurs\n                            ∛5832 / 27 = 18 / 27 = 2/3"
+        },
+        {
+          "input": "2/3",
+          "answer": "∛18/3",
+          "simplified": null,
+          "decimal": "Valeur décimale: ≈ 0,873580464736",
+          "error": null,
+          "steps": "1\n                        \n                            Écrire la racine\n                            ∛(2/3)\n                        \n                    \n                \n                    \n                        2\n                        \n                            Extraire les groupes complets de facteurs\n                            ∛(2/3) = ∛(2 × 3²) / 3 = ∛18 / 3"
+        },
+        {
+          "input": "1/0",
+          "error": "Le dénominateur d’une fraction ne peut pas être nul."
+        },
+        {
+          "input": "",
+          "error": "Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+        },
+        {
+          "input": "letters",
+          "error": "Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+        }
+      ]
+    }
+  ],
+  "linkStatuses": [
+    [
+      "/fr/",
+      200
+    ],
+    [
+      "/fr/nth-root-calculator/",
+      200
+    ],
+    [
+      "/fr/perfect-cube-calculator/",
+      200
+    ]
+  ]
+}
