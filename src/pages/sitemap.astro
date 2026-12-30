@@ -7,7 +7,7 @@ import { absoluteUrl } from '../utils/seo';
 
 const lang = 'en';
 const title = "Sitemap";
-const description = "Explore the complete Racine Carrée Calculator sitemap including square root, cube root, and nth root calculators across 18 languages.";
+const description = "Explore the English and French calculators and site information.";
 const canonicalUrl = `${site.siteUrl}/sitemap/`;
 const alternateLinks = [
   { hreflang: 'en', href: absoluteUrl('/sitemap/') },
@@ -21,9 +21,9 @@ const mainPages = [
   { label: "Square Root Chart Generator", href: "/square-root-chart/", desc: "Generate custom, interactive square root tables with simplified radicals" },
   { label: "Perfect Square Calculator", href: "/perfect-square-calculator/", desc: "Check if any number is a perfect square with prime factors and nearest squares" },
   { label: "Perfect Cube Calculator", href: "/perfect-cube-calculator/", desc: "Check if any number is a perfect cube with prime factors, roots, and bounding cubes" },
-  { label: "About Us", href: "/about-us/", desc: "About our mission, methodology, and calculator precision" },
+  { label: "About Us", href: "/about-us/", desc: "Site creator, available tools, and calculation methods" },
   { label: "Contact Us", href: "/contact-us/", desc: "Get in touch with support and submit feedback" },
-  { label: "Privacy Policy", href: "/privacy/", desc: "Our commitment to user privacy and data handling" },
+  { label: "Privacy Policy", href: "/privacy/", desc: "Privacy policy" },
   { label: "Terms & Conditions", href: "/terms/", desc: "Website usage terms and conditions" },
   { label: "Disclaimer", href: "/disclaimer/", desc: "Educational disclaimer and calculation accuracy details" },
   { label: "XML Sitemap", href: "/sitemap.xml", desc: "Machine-readable search engine XML sitemap with interactive stylesheet" }
@@ -49,16 +49,16 @@ const languageData: Record<Exclude<Locale, 'en'>, { name: string; nativeName: st
   sv: { name: 'Swedish', nativeName: 'Svenska' },
 };
 
-const localizedEditions = (LOCALES.filter(l => l !== 'en') as Array<Exclude<Locale, 'en'>>).map(loc => ({
+const localizedEditions = (LOCALES.filter(l => l === 'fr') as Array<Exclude<Locale, 'en'>>).map(loc => ({
   code: loc,
   ...languageData[loc],
   pages: [
-    { label: "Square Root", href: `/${loc}/` },
-    { label: "Cube Root", href: `/${loc}/racine-cubique-calculator/` },
-    { label: "Nth Root", href: `/${loc}/nth-root-calculator/` },
-    { label: "Square Root Chart", href: `/${loc}/square-root-chart/` },
-    { label: "Perfect Square", href: `/${loc}/perfect-square-calculator/` },
-    { label: "Perfect Cube", href: `/${loc}/perfect-cube-calculator/` }
+    { label: "Racine carrée", href: `/${loc}/` },
+    { label: "Racine cubique", href: `/${loc}/racine-cubique-calculator/` },
+    { label: "Racine n-ième", href: `/${loc}/nth-root-calculator/` },
+    { label: "Tableau des racines carrées", href: `/${loc}/square-root-chart/` },
+    { label: "Vérificateur de carré parfait", href: `/${loc}/perfect-square-calculator/` },
+    { label: "Vérificateur de cube parfait", href: `/${loc}/perfect-cube-calculator/` }
   ]
 }));
 ---
@@ -98,8 +98,7 @@ const localizedEditions = (LOCALES.filter(l => l !== 'en') as Array<Exclude<Loca
 
                 <!-- Localized Language Editions -->
                 <div style="margin-bottom: 40px;">
-                    <h2 class="article-h3" style="margin-bottom: 12px;">Multilingual Editions (18 Languages)</h2>
-                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Each language edition features full localization including titles, descriptions, dedicated calculators, step-by-step guides, and FAQ structured data.</p>
+                    <h2 class="article-h3" style="margin-bottom: 12px;">French calculators</h2>
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
                         {localizedEditions.map(edition => (
                             <div class="law-card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px;">

@@ -38,6 +38,16 @@ const french = activeLocale === 'fr';
 const brand = t('footer.brand', 'Racine Carrée Calculator');
 const description = t('site.description', 'Free online Racine Carrée Calculator. Calculate square roots with decimal approximations, simplified radicals, step-by-step workings, and reference tables.');
 const year = new Date().getFullYear();
+const toolPaths = ['/', '/racine-cubique-calculator/', '/nth-root-calculator/', '/square-root-chart/', '/perfect-square-calculator/', '/perfect-cube-calculator/'];
+const toolNames = french
+  ? ['Calculatrice de racine carrée', 'Calculatrice de racine cubique', 'Calculatrice de racine n-ième', 'Tableau des racines carrées', 'Vérificateur de carré parfait', 'Vérificateur de cube parfait']
+  : ['Square root calculator', 'Cube root calculator', 'Nth root calculator', 'Square root chart', 'Perfect square checker', 'Perfect cube checker'];
+const currentTool = toolPaths.indexOf(currentPathWithoutLocale);
+const relatedTools = currentTool === 0
+  ? [1, 2, 3, 4, 5]
+  : currentTool > 0
+    ? [0, ...[1, 2, 3, 4, 5].filter(index => index !== currentTool).slice(0, 3)]
+    : [0, 1, 2, 3, 4, 5];
 ---
 
 <footer class="footer-redesign" id="footer">
@@ -96,12 +106,7 @@ const year = new Date().getFullYear();
       <div class="footer-redesign__col">
         <h3 class="footer-redesign__col-title">{t('nav.calculators', 'Calculators')}</h3>
         <nav class="footer-redesign__links" aria-label={french ? 'Liens vers les calculatrices' : 'Calculator links'}>
-          <a href={sectionHref('hero')}>{brand}</a>
-          <a href={getLocalizedUrl('/racine-cubique-calculator/', activeLocale)}>{t('nav.cbrt', 'Racine Cubique Calculator')}</a>
-          <a href={getLocalizedUrl('/nth-root-calculator/', activeLocale)}>{t('nav.nth', 'Nth Root Calculator')}</a>
-          <a href={getLocalizedUrl('/square-root-chart/', activeLocale)}>{t('nav.chart', 'Square Root Chart Generator')}</a>
-          <a href={getLocalizedUrl('/perfect-square-calculator/', activeLocale)}>{t('nav.perfect', 'Perfect Square Calculator')}</a>
-          <a href={getLocalizedUrl('/perfect-cube-calculator/', activeLocale)}>{t('nav.cube', 'Perfect Cube Calculator')}</a>
+          {relatedTools.map(index => <a href={getLocalizedUrl(toolPaths[index], activeLocale)}>{toolNames[index]}</a>)}
         </nav>
       </div>
 

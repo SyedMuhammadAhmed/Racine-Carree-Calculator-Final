@@ -10,6 +10,13 @@ const { lang = 'en' } = Astro.props;
 const t = await useTranslations(lang);
 const cubeWidgetI18n = getCubeWidgetI18n(lang);
 const widgetI18n = cubeWidgetI18n;
+const isFrench = lang === 'fr';
+const widgetTitle = isFrench ? 'Vérificateur de cube parfait' : t('cube.calc.title', 'Perfect Cube Calculator & Checker');
+const widgetDescription = isFrench ? 'Vérifiez si un nombre entier est un cube parfait. Affichez sa racine et les cubes qui l’encadrent.' : t('cube.calc.desc', 'Check if any number (positive or negative) is a perfect cube. See cube roots, prime powers, and bounding cubes.');
+const inputLabel = isFrench ? 'Nombre à vérifier' : t('cube.calc.inputLabel', 'Number to check (n)');
+const checkLabel = isFrench ? 'Vérifier le cube parfait' : 'Check if Perfect Cube';
+const checkButton = isFrench ? 'Vérifier' : t('cube.calc.btn', 'Check Perfect Cube');
+const quickTestLabel = isFrench ? 'Exemples' : t('cube.calc.quickTest', 'Quick Test:');
 ---
 
 <div class="calc-panel active" id="panelPerfectCube" data-calc="perfect-cube" data-i18n={JSON.stringify(widgetI18n)}>
@@ -23,16 +30,16 @@ const widgetI18n = cubeWidgetI18n;
         </svg>
       </span>
       <div class="calc-widget-head-text">
-        <h2 class="calc-widget-title">{t('cube.calc.title', 'Perfect Cube Calculator & Checker')}</h2>
-        <p class="calc-widget-desc">{t('cube.calc.desc', 'Check if any number (positive or negative) is a perfect cube. See cube roots, prime powers, and bounding cubes.')}</p>
+        <h2 class="calc-widget-title">{widgetTitle}</h2>
+        <p class="calc-widget-desc">{widgetDescription}</p>
       </div>
     </header>
 
     <div class="calc-widget-flow">
       <!-- ── Quick Test Chips ── -->
       <div class="perfect-presets-wrap">
-        <span class="perfect-presets-label">{t('cube.calc.quickTest', 'Quick Test:')}</span>
-        <div class="perfect-presets-chips" role="group" aria-label="Quick test numbers">
+        <span class="perfect-presets-label">{quickTestLabel}</span>
+        <div class="perfect-presets-chips" role="group" aria-label={isFrench ? 'Nombres exemples' : 'Quick test numbers'}>
           {[-125, -27, -8, 0, 1, 8, 27, 64, 125, 216, 343, 500, 729, 1000, 1331].map(n => (
             <button type="button" class="preset-chip" data-val={n}>{n}</button>
           ))}
@@ -40,33 +47,33 @@ const widgetI18n = cubeWidgetI18n;
       </div>
 
       <!-- ── Input Section ── -->
-      <section class="calc-step" aria-label="Number input">
+      <section class="calc-step" aria-label={isFrench ? 'Saisie du nombre' : 'Number input'}>
         <div class="input-group">
           <div class="calc-tooltip">
-            <label class="input-label" for="cubeInput">{t('cube.calc.inputLabel', 'Number to check (n)')}</label>
-            <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label="Input instructions" aria-describedby="cubeInput-tooltip">
+            <label class="input-label" for="cubeInput">{inputLabel}</label>
+            <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label={isFrench ? 'Consigne de saisie' : 'Input instructions'} aria-describedby="cubeInput-tooltip">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               <span class="tooltip-text" id="cubeInput-tooltip" role="tooltip">{cubeWidgetI18n.tooltip}</span>
             </span>
           </div>
           <div class="input-wrapper">
-            <input type="text" inputmode="decimal" id="cubeInput" class="calc-input" placeholder={cubeWidgetI18n.placeholder} autocomplete="off" aria-label={t('cube.calc.inputLabel', 'Number to check (n)')}>
+            <input type="text" inputmode="decimal" id="cubeInput" class="calc-input" placeholder={cubeWidgetI18n.placeholder} autocomplete="off" aria-label={inputLabel}>
           </div>
         </div>
       </section>
 
       <!-- ── Calculate Action ── -->
-      <section class="calc-step calc-step--action" aria-label="Calculate action">
-        <button class="btn-calc-primary" id="cubeCalcBtn" type="button" aria-label="Check if Perfect Cube">
+      <section class="calc-step calc-step--action" aria-label={isFrench ? 'Action de vérification' : 'Calculate action'}>
+        <button class="btn-calc-primary" id="cubeCalcBtn" type="button" aria-label={checkLabel}>
           <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="20 6 9 17 4 12"/>
           </svg>
-          <span>{t('cube.calc.btn', 'Check Perfect Cube')}</span>
+          <span>{checkButton}</span>
         </button>
       </section>
 
       <!-- ── Results Section (Hidden until user clicks Check) ── -->
-      <section class="calc-step calc-step--results" aria-label="Calculation results">
+      <section class="calc-step calc-step--results" aria-label={isFrench ? 'Résultat du calcul' : 'Calculation results'}>
         <div class="result-panel" id="cubeResult" aria-live="polite" aria-atomic="true"></div>
       </section>
     </div>
@@ -625,15 +632,6 @@ const widgetI18n = cubeWidgetI18n;
                 <span class="pc-bound-box">${formatNumber(higherCube)} <small style="opacity:0.75;">(${ceilRoot}³)</small></span>
               </div>
               <p class="pc-bounding-notes">${document.documentElement.lang === 'fr' ? 'Cube parfait le plus proche' : 'Nearest perfect cube'}: ${formatNumber(closestCube)} (${document.documentElement.lang === 'fr' ? 'distance' : 'distance'} ${formatNumber(closestDist)}).</p>
-            </div>
-
-            <!-- Breakdown Grid (Balanced 3x2) -->
-            <div class="result-breakdown">
-              <div class="result-stat">
-                <span class="result-stat-label">${i18n.statBaseRoot || 'Base Cube Root'}</span>
-                <span class="result-stat-value">≈ ${decimalStr}</span>
-              </div>
-              <div class="result-stat">
             </div>
 
             <div class="result-summary">

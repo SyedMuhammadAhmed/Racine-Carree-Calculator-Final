@@ -1,0 +1,79 @@
+---
+interface Props { faqs: { question: string; answer: string }[] }
+const { faqs } = Astro.props;
+const cubes = Array.from({ length: 20 }, (_, i) => (i + 1) ** 3);
+---
+
+<article class="content-container perfect-cube-article">
+  <section class="article-section" id="section-what-is-perfect-cube">
+    <h2>What is a perfect cube?</h2>
+    <p>A perfect cube is a whole number multiplied by itself, and then by itself once more. In short, it is n × n × n.</p>
+    <p>For example, 1728 is a perfect cube because 12 × 12 × 12 = 1728.</p>
+    <p>0 and 1 are perfect cubes. Negative numbers can be too: (−7)³ = −343.</p>
+  </section>
+
+  <section class="article-section" id="section-how-to-use">
+    <h2>How to use the checker</h2>
+    <ol><li>Enter a whole number.</li><li>Press the check button.</li><li>Read the answer.</li></ol>
+  </section>
+
+  <section class="article-section" id="section-how-to-check-by-hand">
+    <h2>How to check by hand</h2>
+    <h3>Find the cubes around your number</h3>
+    <p>Is 100 a perfect cube? 4³ = 64 and 5³ = 125. Since 100 lies between them, <strong>100 is not a perfect cube</strong>. The nearest cube is 125.</p>
+    <h3>Use prime factors</h3>
+    <p>A positive whole number is a perfect cube when its prime factors form groups of three.</p>
+    <p>1728 = 2 × 2 × 2 × 2 × 2 × 2 × 3 × 3 × 3</p>
+    <p>There are two groups of 2s and one group of 3s. Take one from each group: 2 × 2 × 3 = 12. So <strong>1728 = 12³</strong>.</p>
+    <p>500 = 2 × 2 × 5 × 5 × 5. The two 2s do not make a group of three, so 500 is not a perfect cube.</p>
+    <h3>Add the digits</h3>
+    <p>Add the digits again and again until one digit is left. For a positive perfect cube, that digit is <strong>1, 8 or 9</strong>.</p>
+    <p>This test only rules numbers out. 100 gives 1, but it is not a cube.</p>
+  </section>
+
+  <section class="article-section" id="section-root-from-last-digit">
+    <h2>Find a cube root from the last digit</h2>
+    <p>If you already know a number is a perfect cube, its last digit tells you the last digit of its root.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Cube ends in</th>{Array.from({length:10},(_,i)=><th scope="col">{i}</th>)}</tr></thead><tbody><tr><th scope="row">Root ends in</th>{[0,1,8,7,4,5,6,3,2,9].map(n=><td>{n}</td>)}</tr></tbody></table></div>
+    <p>Take the perfect cube 17576. It lies between 20³ = 8000 and 30³ = 27000. It ends in 6, so the root ends in 6. The root is <strong>26</strong>.</p>
+  </section>
+
+  <section class="article-section" id="section-first-20-cubes">
+    <h2>Perfect cubes from 1 to 20</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">n</th><th scope="col">n³</th><th scope="col">n</th><th scope="col">n³</th></tr></thead><tbody>{Array.from({length:10},(_,i)=><tr><td>{i+1}</td><td>{cubes[i]}</td><td>{i+11}</td><td>{cubes[i+10]}</td></tr>)}</tbody></table></div>
+  </section>
+
+  <section class="article-section" id="section-faqs">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">{faqs.map((faq)=><details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+  </section>
+
+  <section class="article-section" id="related-calculators">
+    <h2>Related calculators</h2>
+    <ul>
+      <li><a href="/racine-cubique-calculator/">Cube root calculator</a></li>
+      <li><a href="/perfect-square-calculator/">Perfect square checker</a></li>
+      <li><a href="/nth-root-calculator/">Nth root calculator</a></li>
+      <li><a href="/">Square root calculator</a></li>
+    </ul>
+    <p class="article-author">By <a href="/about-us/">Syed Muhammad Ahmed</a></p>
+  </section>
+</article>
+
+<style>
+  .perfect-cube-article { max-width: 860px; margin: 0 auto; padding: 20px 24px 64px; color: var(--text-primary); line-height: 1.75; }
+  .article-section { margin: 42px 0; scroll-margin-top: 100px; }
+  .article-section h2 { margin: 0 0 14px; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.25; }
+  .article-section h3 { margin: 24px 0 8px; font-size: 1.15rem; }
+  .article-section p, .article-section li { color: var(--text-secondary); }
+  .table-wrap { overflow-x: auto; margin: 18px 0; }
+  .article-section table { width: 100%; border-collapse: collapse; text-align: center; }
+  .article-section th, .article-section td { padding: 9px 12px; border: 1px solid var(--border-default); }
+  .article-section th { background: var(--bg-hover-subtle); color: var(--text-primary); }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item { border: 1px solid var(--border-default); border-radius: 12px; padding: 14px 18px; background: var(--bg-surface); }
+  .faq-item summary { cursor: pointer; font-weight: 700; }
+  .faq-item p { margin-bottom: 0; }
+  .article-author { padding-top: 18px; }
+  @media (max-width: 600px) { .perfect-cube-article { padding-inline: 18px; } .article-section th, .article-section td { padding: 7px 9px; } }
+</style>
