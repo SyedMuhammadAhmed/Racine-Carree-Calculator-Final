@@ -1,42 +1,77 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
 import Calculator from '../components/Calculator.astro';
-import ContentSections from '../components/ContentSections.astro';
 import Footer from '../components/Footer.astro';
-import { getHtmlDir } from '../../theme/i18n/utils';
-import { useTranslations } from '../../theme/i18n/translations';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import article from '../../homepage.md?raw';
 import site from '../config/site.json';
 import { getHomeAlternateLinks } from '../utils/seo';
-import { getHomeContent } from '../data/i18n/content/homeContent';
 
-const lang = 'en';
-const t = await useTranslations(lang);
-const content = getHomeContent(lang);
-const title = t('site.title', 'Racine Carree Calculator | Online Square Root Calculator');
-const description = t('site.description', 'Free online Racine Carree Calculator. Calculate square roots instantly with decimal approximations, simplified radicals, and step-by-step mathematical solutions.');
-const alternateLinks = getHomeAlternateLinks();
+const title = 'Racine Carrée (Square Root) Calculator: √72 = 6√2';
+const description = 'Find square roots with simplified radicals, decimal answers and steps. Try fractions, decimals and negative numbers. Free, no sign-up.';
+const [intro, body] = article.split('[Calculator goes here]');
+const markdown = await createMarkdownProcessor();
+const introHtml = (await markdown.render(intro)).code;
+const bodyHtml = (await markdown.render(body)).code;
+const faqSource = body.split('## Frequently asked questions')[1].split('## Related calculators')[0];
+const faqs = [...faqSource.matchAll(/^### (.+)\r?\n\s*([^\r\n]+)/gm)]
+  .map(([, question, answer]) => ({ question, answer }));
 ---
 
 <Layout
   title={title}
   description={description}
-  lang={lang}
-  dir={getHtmlDir(lang)}
+  lang="en"
   canonicalUrl={`${site.siteUrl}/`}
-  alternateLinks={alternateLinks}
-  faqItems={content.faqs}
+  alternateLinks={getHomeAlternateLinks()}
+  faqItems={faqs}
 >
-  <Navbar lang={lang} />
+  <Navbar lang="en" />
   <main id="main-content">
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
-        <Hero lang={lang} />
-        <Calculator lang={lang} />
+        <header class="homepage-intro" set:html={introHtml} />
+        <Calculator lang="en" />
       </div>
     </section>
-    <ContentSections lang={lang} faqs={content.faqs} />
+    <article class="homepage-article" id="what-is-racine">
+      <div class="article-copy" set:html={bodyHtml} />
+      <aside class="site-author" aria-label="Site information">
+        <img src="/images/syed-muhammad-ahmed-racine-carree-calculator-88.webp" width="44" height="44" alt="" loading="lazy" />
+        <div>
+          <span>Site creator</span>
+          <a href="/about-us/">Syed Muhammad Ahmed</a>
+        </div>
+      </aside>
+    </article>
   </main>
-  <Footer lang={lang} />
+  <Footer lang="en" />
 </Layout>
+
+<style>
+  .homepage-intro { text-align: center; padding: 1.5rem 1rem 0; }
+  .homepage-intro :global(h1) {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text-primary);
+    letter-spacing: -0.035em;
+  }
+  .homepage-intro :global(p) { color: var(--text-secondary); margin-top: 0.8rem; font-size: 1.1rem; }
+  .homepage-article { max-width: 850px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .article-copy :global(h2) { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 750; color: var(--text-primary); margin: 2.5rem 0 1rem; line-height: 1.25; }
+  .article-copy :global(h3) { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin: 1.5rem 0 0.65rem; }
+  .article-copy :global(p), .article-copy :global(li) { color: var(--text-secondary); line-height: 1.75; }
+  .article-copy :global(p) { margin: 0.75rem 0; }
+  .article-copy :global(ol), .article-copy :global(ul) { padding-left: 1.6rem; margin: 0.8rem 0; }
+  .article-copy :global(ol) { list-style: decimal; }
+  .article-copy :global(ul) { list-style: disc; }
+  .article-copy :global(a), .site-author a { color: var(--primary-500); text-decoration: underline; text-underline-offset: 3px; }
+  .article-copy :global(table) { width: 100%; margin: 1rem 0; text-align: left; }
+  .article-copy :global(th), .article-copy :global(td) { padding: 0.65rem; border-bottom: 1px solid var(--border-default); }
+  .site-author { display: flex; align-items: center; gap: 0.8rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-default); }
+  .site-author img { border-radius: 50%; }
+  .site-author span, .site-author a { display: block; }
+  .site-author span { font-size: 0.85rem; color: var(--text-muted); }
+</style>
