@@ -1,0 +1,70 @@
+---
+const quickCubeNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 27, 64, 125, 216, 343, 512, 729, 1000];
+---
+
+<section class="calc-stage" id="calculators" aria-label="Cube Root Calculator">
+  <div class="calc-stage-glow" aria-hidden="true"></div>
+  <div class="calc-suite" id="calcSuite">
+    <div class="calc-panel active" id="panelCubeRoot" data-calc="cube-root">
+      <article class="calc-widget">
+        <header class="calc-widget-head">
+          <span class="calc-widget-symbol" aria-hidden="true">∛</span>
+          <div class="calc-widget-head-text">
+            <h2 class="calc-widget-title">Cube Root Calculator</h2>
+            <p class="calc-widget-desc">Find ∛x for any number, including negatives</p>
+          </div>
+        </header>
+        <div class="calc-widget-flow">
+          <section class="calc-step" aria-label="Input field">
+            <div class="input-group">
+              <div class="calc-tooltip">
+                <label class="input-label" for="cbrtInput">Number to calculate</label>
+                <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label="Input instructions" aria-describedby="cbrtInput-tooltip">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span class="tooltip-text" id="cbrtInput-tooltip" role="tooltip">Enter any number (positive or negative) to find its cube root. Unlike square roots, cube roots work with negative numbers too.</span>
+                </span>
+              </div>
+              <div class="input-wrapper">
+                <span class="input-prefix" aria-hidden="true">∛</span>
+                <input type="text" inputmode="text" id="cbrtInput" class="calc-input" placeholder="27, -8, 8/27" autocomplete="off" aria-label="Number to calculate">
+              </div>
+              <p class="input-format-help">Use a point or comma as the decimal separator. Do not use thousands separators.</p>
+            </div>
+          </section>
+          <section class="calc-step calc-step--action" aria-label="Calculate action">
+            <button class="btn-calc-primary" id="cbrtCalcBtn" type="button" aria-label="Calculate Cube Root">
+              <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              <span>Calculate Cube Root</span>
+            </button>
+          </section>
+          <section class="calc-step calc-step--results" aria-label="Calculation results">
+            <div class="result-panel" id="cbrtResult" aria-live="polite" aria-atomic="true"></div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="quick-calc-section" id="quickCalcCbrtSection" aria-label="Instant cube root reference">
+    <div class="quick-calc-header">
+      <span class="quick-calc-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </span>
+      <div class="quick-calc-header-text">
+        <span class="quick-calc-label">Instant Cube Root</span>
+        <span class="quick-calc-sublabel">Click any number for an instant result</span>
+      </div>
+    </div>
+    <div class="quick-calc-chips" role="group" id="cbrtChips">
+      {quickCubeNumbers.map(n => (
+        <button type="button" class="quick-calc-chip" data-value={n} data-calc-type="cbrt" aria-label={`Calculate cube root of ${n}`}>
+          <span class="quick-chip-num">{n}</span>
+          <span class="quick-chip-eq" aria-hidden="true">= ?</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .calc-stage { overflow-x: clip; }
+</style>

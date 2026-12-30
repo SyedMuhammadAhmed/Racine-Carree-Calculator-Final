@@ -1,6 +1,7 @@
 const english = {
     decimalValue: 'Decimal value',
     fractionLimit: 'The reduced numerator times denominator exceeds the factoring limit of 1,000,000,000,000. Only a decimal approximation is shown.',
+    cubeFractionLimit: 'The reduced numerator times denominator squared exceeds the factoring limit of 1,000,000,000,000. Only a decimal approximation is shown.',
     result: 'Result', copy: 'Copy', copied: 'Copied!', copyFailed: 'Copy unavailable',
     simplified: 'Simplified radical', steps: 'Calculation steps',
     input: 'Input', degree: 'Degree', root: 'Root', check: 'Verification', precision: 'Precision',
@@ -21,6 +22,7 @@ const english = {
 const french = {
     decimalValue: 'Valeur décimale',
     fractionLimit: 'Le produit du numérateur et du dénominateur réduits dépasse la limite de factorisation de 1 000 000 000 000. Seule une approximation décimale est affichée.',
+    cubeFractionLimit: 'Le produit du numérateur réduit par le carré du dénominateur dépasse la limite de factorisation de 1 000 000 000 000. Seule une approximation décimale est affichée.',
     result: 'Résultat', copy: 'Copier', copied: 'Copié !', copyFailed: 'Copie indisponible',
     simplified: 'Radical simplifié', steps: 'Étapes du calcul',
     input: 'Nombre saisi', degree: 'Indice', root: 'Racine', check: 'Vérification', precision: 'Précision',

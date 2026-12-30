@@ -51,6 +51,61 @@ export function squareRootFraction(raw) {
     return { ...base, exact, k, m, denominator, outside };
 }
 
+// For a reduced fraction a/b, rewrite the cube root as ∛(a × b²) / b.
+// Keep the sign outside the radical and only factor bounded integer products.
+export function cubeRootFraction(raw) {
+    const match = String(raw).trim().replaceAll('−', '-').match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);
+    if (!match) return null;
+    if (match[1].length > 513 || match[2].length > 513) throw new Error('range');
+    let numerator = BigInt(match[1]), denominator = BigInt(match[2]);
+    if (denominator === 0n) throw new Error('zeroDenominator');
+    const negative = (numerator < 0n) !== (denominator < 0n) && numerator !== 0n;
+    numerator = numerator < 0n ? -numerator : numerator;
+    denominator = denominator < 0n ? -denominator : denominator;
+    const unreducedNumerator = numerator, unreducedDenominator = denominator;
+    const gcd = (a, b) => b === 0n ? a : gcd(b, a % b);
+    const common = gcd(numerator, denominator);
+    numerator /= common;
+    denominator /= common;
+    const wasReduced = numerator !== unreducedNumerator || denominator !== unreducedDenominator;
+
+    const magnitude = n => {
+        const digits = String(n);
+        return [Number(digits.slice(0, 16)) / 10 ** (Math.min(digits.length, 16) - 1), digits.length - 1];
+    };
+    let decimal = 0;
+    if (numerator !== 0n) {
+        const [nm, ne] = magnitude(numerator), [dm, de] = magnitude(denominator);
+        decimal = Math.cbrt(nm / dm) * 10 ** ((ne - de) / 3);
+        if (!Number.isFinite(decimal) || decimal === 0) throw new Error('range');
+    }
+    if (negative) decimal = -decimal;
+    const base = { numerator, denominator, negative, decimal, wasReduced };
+    if (numerator === 0n) {
+        return { ...base, exact: '0', radicand: 0n, outside: 0n, inside: 1n, coefficient: 0n, reducedDenominator: 1n };
+    }
+
+    const radicand = numerator * denominator * denominator;
+    if (radicand > BigInt(FACTOR_LIMIT)) return { ...base, exact: null, radicand, outside: null, inside: null, coefficient: null, reducedDenominator: null };
+    const factors = factorInteger(Number(radicand));
+    let outside = 1n, inside = 1n;
+    for (let i = 0; i < factors.length;) {
+        const prime = factors[i];
+        let count = 0;
+        while (factors[i] === prime) { count++; i++; }
+        outside *= BigInt(prime) ** BigInt(Math.floor(count / 3));
+        inside *= BigInt(prime) ** BigInt(count % 3);
+    }
+    const cancel = gcd(outside, denominator);
+    const coefficient = outside / cancel;
+    const reducedDenominator = denominator / cancel;
+    const sign = negative ? '−' : '';
+    const radical = inside === 1n ? '' : `∛${inside}`;
+    const exactNumerator = `${sign}${coefficient === 1n && radical ? '' : coefficient}${radical}`;
+    const exact = exactNumerator + (reducedDenominator === 1n ? '' : `/${reducedDenominator}`);
+    return { ...base, exact, radicand, outside, inside, coefficient, reducedDenominator };
+}
+
 export function parseNumericInput(raw) {
     const text = String(raw).trim().replaceAll('−', '-');
     const parts = text.split('/');

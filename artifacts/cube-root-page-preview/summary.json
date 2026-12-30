@@ -1,0 +1,336 @@
+{
+  "report": [
+    {
+      "meta": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "title": "Cube Root Calculator with Steps: ∛54 = 3∛2",
+        "description": "Find cube roots of positive and negative numbers, with simplified radicals, decimal answers and steps. Free, no sign-up.",
+        "canonical": "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/",
+        "alternates": [
+          [
+            "en",
+            "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+          ],
+          [
+            "fr",
+            "https://www.racinecarreecalculatorr.com/fr/racine-cubique-calculator/"
+          ],
+          [
+            "x-default",
+            "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+          ]
+        ],
+        "h1": [
+          "Cube Root Calculator (Racine Cubique)"
+        ],
+        "faqVisible": [
+          [
+            "What is the difference between a square root and a cube root?",
+            "A square root uses two equal factors. A cube root uses three."
+          ],
+          [
+            "How do I check a cube root?",
+            "Cube your answer. You should get the starting number. A rounded decimal gives a value very close to it."
+          ],
+          [
+            "Is ∛2 rational?",
+            "No. ∛2 is irrational, so its decimals never end or repeat in a pattern."
+          ],
+          [
+            "Where are cube roots used?",
+            "They find the side of a cube from its volume. A cube of 125 cm³ has sides of 5 cm."
+          ]
+        ],
+        "faqSchema": [
+          [
+            "What is the difference between a square root and a cube root?",
+            "A square root uses two equal factors. A cube root uses three."
+          ],
+          [
+            "How do I check a cube root?",
+            "Cube your answer. You should get the starting number. A rounded decimal gives a value very close to it."
+          ],
+          [
+            "Is ∛2 rational?",
+            "No. ∛2 is irrational, so its decimals never end or repeat in a pattern."
+          ],
+          [
+            "Where are cube roots used?",
+            "They find the side of a cube from its volume. A cube of 125 cm³ has sides of 5 cm."
+          ]
+        ],
+        "oldTable": false,
+        "author": false,
+        "ids": [
+          "what-is-a-cube-root",
+          "how-to-use-the-calculator",
+          "how-to-simplify-a-cube-root",
+          "using-prime-factors",
+          "cube-roots-of-negative-numbers",
+          "decimals-and-fractions",
+          "how-to-estimate-a-cube-root",
+          "common-mistakes",
+          "perfect-cubes-from-1-to-10",
+          "common-simplified-cube-roots",
+          "frequently-asked-questions",
+          "related-calculators"
+        ],
+        "faqMatches": true,
+        "errors": []
+      },
+      "results": [
+        {
+          "input": "54",
+          "status": "APPROXIMATION",
+          "answer": "3.77976314968",
+          "simplified": "Simplified radical:\n3∛2",
+          "error": null
+        },
+        {
+          "input": "3375",
+          "status": "EXACT RESULT",
+          "answer": "15",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "-64",
+          "status": "EXACT RESULT",
+          "answer": "-4",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "0.008",
+          "status": "EXACT RESULT",
+          "answer": "0.2",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "0,008",
+          "status": "EXACT RESULT",
+          "answer": "0.2",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "8/27",
+          "status": "EXACT RESULT",
+          "answer": "2/3",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "2/3",
+          "status": "APPROXIMATION",
+          "answer": "0.873580464736",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "0",
+          "status": "EXACT RESULT",
+          "answer": "0",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "1/0",
+          "status": null,
+          "answer": null,
+          "simplified": null,
+          "error": "A fraction cannot have a zero denominator."
+        },
+        {
+          "input": "",
+          "status": null,
+          "answer": null,
+          "simplified": null,
+          "error": "Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators."
+        },
+        {
+          "input": "letters",
+          "status": null,
+          "answer": null,
+          "simplified": null,
+          "error": "Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators."
+        }
+      ]
+    },
+    {
+      "meta": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "title": "Cube Root Calculator with Steps: ∛54 = 3∛2",
+        "description": "Find cube roots of positive and negative numbers, with simplified radicals, decimal answers and steps. Free, no sign-up.",
+        "canonical": "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/",
+        "alternates": [
+          [
+            "en",
+            "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+          ],
+          [
+            "fr",
+            "https://www.racinecarreecalculatorr.com/fr/racine-cubique-calculator/"
+          ],
+          [
+            "x-default",
+            "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+          ]
+        ],
+        "h1": [
+          "Cube Root Calculator (Racine Cubique)"
+        ],
+        "faqVisible": [
+          [
+            "What is the difference between a square root and a cube root?",
+            "A square root uses two equal factors. A cube root uses three."
+          ],
+          [
+            "How do I check a cube root?",
+            "Cube your answer. You should get the starting number. A rounded decimal gives a value very close to it."
+          ],
+          [
+            "Is ∛2 rational?",
+            "No. ∛2 is irrational, so its decimals never end or repeat in a pattern."
+          ],
+          [
+            "Where are cube roots used?",
+            "They find the side of a cube from its volume. A cube of 125 cm³ has sides of 5 cm."
+          ]
+        ],
+        "faqSchema": [
+          [
+            "What is the difference between a square root and a cube root?",
+            "A square root uses two equal factors. A cube root uses three."
+          ],
+          [
+            "How do I check a cube root?",
+            "Cube your answer. You should get the starting number. A rounded decimal gives a value very close to it."
+          ],
+          [
+            "Is ∛2 rational?",
+            "No. ∛2 is irrational, so its decimals never end or repeat in a pattern."
+          ],
+          [
+            "Where are cube roots used?",
+            "They find the side of a cube from its volume. A cube of 125 cm³ has sides of 5 cm."
+          ]
+        ],
+        "oldTable": false,
+        "author": false,
+        "ids": [
+          "what-is-a-cube-root",
+          "how-to-use-the-calculator",
+          "how-to-simplify-a-cube-root",
+          "using-prime-factors",
+          "cube-roots-of-negative-numbers",
+          "decimals-and-fractions",
+          "how-to-estimate-a-cube-root",
+          "common-mistakes",
+          "perfect-cubes-from-1-to-10",
+          "common-simplified-cube-roots",
+          "frequently-asked-questions",
+          "related-calculators"
+        ],
+        "faqMatches": true,
+        "errors": []
+      },
+      "results": [
+        {
+          "input": "54",
+          "status": "APPROXIMATION",
+          "answer": "3.77976314968",
+          "simplified": "Simplified radical:\n3∛2",
+          "error": null
+        },
+        {
+          "input": "3375",
+          "status": "EXACT RESULT",
+          "answer": "15",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "-64",
+          "status": "EXACT RESULT",
+          "answer": "-4",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "0.008",
+          "status": "EXACT RESULT",
+          "answer": "0.2",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "0,008",
+          "status": "EXACT RESULT",
+          "answer": "0.2",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "8/27",
+          "status": "EXACT RESULT",
+          "answer": "2/3",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "2/3",
+          "status": "APPROXIMATION",
+          "answer": "0.873580464736",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "0",
+          "status": "EXACT RESULT",
+          "answer": "0",
+          "simplified": null,
+          "error": null
+        },
+        {
+          "input": "1/0",
+          "status": null,
+          "answer": null,
+          "simplified": null,
+          "error": "A fraction cannot have a zero denominator."
+        },
+        {
+          "input": "",
+          "status": null,
+          "answer": null,
+          "simplified": null,
+          "error": "Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators."
+        },
+        {
+          "input": "letters",
+          "status": null,
+          "answer": null,
+          "simplified": null,
+          "error": "Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators."
+        }
+      ]
+    }
+  ],
+  "related": [
+    [
+      "/",
+      200
+    ],
+    [
+      "/nth-root-calculator/",
+      200
+    ],
+    [
+      "/perfect-cube-calculator/",
+      200
+    ]
+  ]
+}

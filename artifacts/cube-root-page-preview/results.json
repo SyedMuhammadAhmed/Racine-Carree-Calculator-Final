@@ -1,0 +1,356 @@
+[
+  {
+    "width": 1440,
+    "meta": {
+      "title": "Cube Root Calculator with Steps: ∛54 = 3∛2",
+      "description": "Find cube roots of positive and negative numbers, with simplified radicals, decimal answers and steps. Free, no sign-up.",
+      "canonical": "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/",
+      "alternates": [
+        [
+          "en",
+          "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+        ],
+        [
+          "fr",
+          "https://www.racinecarreecalculatorr.com/fr/racine-cubique-calculator/"
+        ],
+        [
+          "x-default",
+          "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+        ]
+      ],
+      "h1": [
+        "Cube Root Calculator (Racine Cubique)"
+      ],
+      "faqVisible": [
+        [
+          "What is the difference between a square root and a cube root?",
+          "A square root uses two equal factors. A cube root uses three."
+        ],
+        [
+          "How do I check a cube root?",
+          "Cube your answer. You should get the starting number. A rounded decimal gives a value very close to it."
+        ],
+        [
+          "Is ∛2 rational?",
+          "No. ∛2 is irrational, so its decimals never end or repeat in a pattern."
+        ],
+        [
+          "Where are cube roots used?",
+          "They find the side of a cube from its volume. A cube of 125 cm³ has sides of 5 cm."
+        ]
+      ],
+      "faqSchema": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a square root and a cube root?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A square root uses two equal factors. A cube root uses three."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check a cube root?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cube your answer. You should get the starting number. A rounded decimal gives a value very close to it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ∛2 rational?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ∛2 is irrational, so its decimals never end or repeat in a pattern."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are cube roots used?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They find the side of a cube from its volume. A cube of 125 cm³ has sides of 5 cm."
+          }
+        }
+      ],
+      "oldTable": false,
+      "author": false,
+      "overflow": true,
+      "related": [
+        "/",
+        "/nth-root-calculator/",
+        "/perfect-cube-calculator/"
+      ],
+      "faqMatches": true,
+      "errors": []
+    },
+    "results": [
+      {
+        "input": "54",
+        "text": "RESULT\nAPPROXIMATION\n∛(54) ≈\n3.77976314968\nCopy\nSimplified radical:\n3∛2\nINPUT\n54\nDEGREE\n3\nPRECISION\nApproximation\nRounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic.\nCALCULATION STEPS",
+        "answer": "3.77976314968",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": false
+      },
+      {
+        "input": "3375",
+        "text": "RESULT\nEXACT RESULT\n∛(3375) =\n15\nCopy\nINPUT\n3375\nDEGREE\n3\nPRECISION\nExact result\nCALCULATION STEPS",
+        "answer": "15",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "-64",
+        "text": "RESULT\nEXACT RESULT\n∛(-64) =\n-4\nCopy\nINPUT\n-64\nDEGREE\n3\nPRECISION\nExact result\nCALCULATION STEPS",
+        "answer": "-4",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "0.008",
+        "text": "RESULT\nEXACT RESULT\n∛(0.008) =\n0.2\nCopy\nINPUT\n0.008\nDEGREE\n3\nPRECISION\nExact result\nExact radical simplification is available for integer radicands up to 1,000,000,000,000.\nCALCULATION STEPS",
+        "answer": "0.2",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "0,008",
+        "text": "RESULT\nEXACT RESULT\n∛(0,008) =\n0.2\nCopy\nINPUT\n0.008\nDEGREE\n3\nPRECISION\nExact result\nExact radical simplification is available for integer radicands up to 1,000,000,000,000.\nCALCULATION STEPS",
+        "answer": "0.2",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "8/27",
+        "text": "RESULT\nEXACT RESULT\n∛(8/27) =\n2/3\nCopy\nINPUT\n0.2962962962962963\nDEGREE\n3\nPRECISION\nExact result\nExact radical simplification is available for integer radicands up to 1,000,000,000,000.\nCALCULATION STEPS",
+        "answer": "2/3",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "2/3",
+        "text": "RESULT\nAPPROXIMATION\n∛(2/3) ≈\n0.873580464736\nCopy\nINPUT\n0.6666666666666666\nDEGREE\n3\nPRECISION\nApproximation\nRounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. Exact radical simplification is available for integer radicands up to 1,000,000,000,000.\nCALCULATION STEPS",
+        "answer": "0.873580464736",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": false
+      },
+      {
+        "input": "0",
+        "text": "RESULT\nEXACT RESULT\n∛(0) =\n0\nCopy\nINPUT\n0\nDEGREE\n3\nPRECISION\nExact result\nCALCULATION STEPS",
+        "answer": "0",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "1/0",
+        "text": "!\n\nA fraction cannot have a zero denominator.",
+        "answer": null,
+        "decimal": null,
+        "error": "A fraction cannot have a zero denominator.",
+        "matchesArticle": true
+      },
+      {
+        "input": "",
+        "text": "!\n\nEnter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators.",
+        "answer": null,
+        "decimal": null,
+        "error": "Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators.",
+        "matchesArticle": true
+      },
+      {
+        "input": "letters",
+        "text": "!\n\nEnter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators.",
+        "answer": null,
+        "decimal": null,
+        "error": "Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators.",
+        "matchesArticle": true
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "meta": {
+      "title": "Cube Root Calculator with Steps: ∛54 = 3∛2",
+      "description": "Find cube roots of positive and negative numbers, with simplified radicals, decimal answers and steps. Free, no sign-up.",
+      "canonical": "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/",
+      "alternates": [
+        [
+          "en",
+          "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+        ],
+        [
+          "fr",
+          "https://www.racinecarreecalculatorr.com/fr/racine-cubique-calculator/"
+        ],
+        [
+          "x-default",
+          "https://www.racinecarreecalculatorr.com/racine-cubique-calculator/"
+        ]
+      ],
+      "h1": [
+        "Cube Root Calculator (Racine Cubique)"
+      ],
+      "faqVisible": [
+        [
+          "What is the difference between a square root and a cube root?",
+          "A square root uses two equal factors. A cube root uses three."
+        ],
+        [
+          "How do I check a cube root?",
+          "Cube your answer. You should get the starting number. A rounded decimal gives a value very close to it."
+        ],
+        [
+          "Is ∛2 rational?",
+          "No. ∛2 is irrational, so its decimals never end or repeat in a pattern."
+        ],
+        [
+          "Where are cube roots used?",
+          "They find the side of a cube from its volume. A cube of 125 cm³ has sides of 5 cm."
+        ]
+      ],
+      "faqSchema": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a square root and a cube root?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A square root uses two equal factors. A cube root uses three."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check a cube root?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cube your answer. You should get the starting number. A rounded decimal gives a value very close to it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ∛2 rational?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ∛2 is irrational, so its decimals never end or repeat in a pattern."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are cube roots used?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They find the side of a cube from its volume. A cube of 125 cm³ has sides of 5 cm."
+          }
+        }
+      ],
+      "oldTable": false,
+      "author": false,
+      "overflow": true,
+      "related": [
+        "/",
+        "/nth-root-calculator/",
+        "/perfect-cube-calculator/"
+      ],
+      "faqMatches": true,
+      "errors": []
+    },
+    "results": [
+      {
+        "input": "54",
+        "text": "RESULT\nAPPROXIMATION\n∛(54) ≈\n3.77976314968\nCopy\nSimplified radical:\n3∛2\nINPUT\n54\nDEGREE\n3\nPRECISION\nApproximation\nRounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic.\nCALCULATION STEPS",
+        "answer": "3.77976314968",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": false
+      },
+      {
+        "input": "3375",
+        "text": "RESULT\nEXACT RESULT\n∛(3375) =\n15\nCopy\nINPUT\n3375\nDEGREE\n3\nPRECISION\nExact result\nCALCULATION STEPS",
+        "answer": "15",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "-64",
+        "text": "RESULT\nEXACT RESULT\n∛(-64) =\n-4\nCopy\nINPUT\n-64\nDEGREE\n3\nPRECISION\nExact result\nCALCULATION STEPS",
+        "answer": "-4",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "0.008",
+        "text": "RESULT\nEXACT RESULT\n∛(0.008) =\n0.2\nCopy\nINPUT\n0.008\nDEGREE\n3\nPRECISION\nExact result\nExact radical simplification is available for integer radicands up to 1,000,000,000,000.\nCALCULATION STEPS",
+        "answer": "0.2",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "0,008",
+        "text": "RESULT\nEXACT RESULT\n∛(0,008) =\n0.2\nCopy\nINPUT\n0.008\nDEGREE\n3\nPRECISION\nExact result\nExact radical simplification is available for integer radicands up to 1,000,000,000,000.\nCALCULATION STEPS",
+        "answer": "0.2",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "8/27",
+        "text": "RESULT\nEXACT RESULT\n∛(8/27) =\n2/3\nCopy\nINPUT\n0.2962962962962963\nDEGREE\n3\nPRECISION\nExact result\nExact radical simplification is available for integer radicands up to 1,000,000,000,000.\nCALCULATION STEPS",
+        "answer": "2/3",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "2/3",
+        "text": "RESULT\nAPPROXIMATION\n∛(2/3) ≈\n0.873580464736\nCopy\nINPUT\n0.6666666666666666\nDEGREE\n3\nPRECISION\nApproximation\nRounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. Exact radical simplification is available for integer radicands up to 1,000,000,000,000.\nCALCULATION STEPS",
+        "answer": "0.873580464736",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": false
+      },
+      {
+        "input": "0",
+        "text": "RESULT\nEXACT RESULT\n∛(0) =\n0\nCopy\nINPUT\n0\nDEGREE\n3\nPRECISION\nExact result\nCALCULATION STEPS",
+        "answer": "0",
+        "decimal": null,
+        "error": null,
+        "matchesArticle": true
+      },
+      {
+        "input": "1/0",
+        "text": "!\n\nA fraction cannot have a zero denominator.",
+        "answer": null,
+        "decimal": null,
+        "error": "A fraction cannot have a zero denominator.",
+        "matchesArticle": true
+      },
+      {
+        "input": "",
+        "text": "!\n\nEnter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators.",
+        "answer": null,
+        "decimal": null,
+        "error": "Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators.",
+        "matchesArticle": true
+      },
+      {
+        "input": "letters",
+        "text": "!\n\nEnter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators.",
+        "answer": null,
+        "decimal": null,
+        "error": "Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators.",
+        "matchesArticle": true
+      }
+    ]
+  }
+]

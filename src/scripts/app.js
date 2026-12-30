@@ -1,4 +1,4 @@
-import { parseNumericInput, realRoot, factorInteger, simplifyRoot, exactRationalRoot, formatRationalRoot, squareRootFraction } from '../lib/rootMath.js';
+import { parseNumericInput, realRoot, factorInteger, simplifyRoot, exactRationalRoot, formatRationalRoot, squareRootFraction, cubeRootFraction } from '../lib/rootMath.js';
 import { rootCopy } from '../lib/rootCopy.js';
 const resultLocale = document.documentElement.lang || 'en';
 const copy = rootCopy(resultLocale);
@@ -404,6 +404,85 @@ function calculateRoot(kind) {
             });
             addHistory(kind, expression, exact);
             return;
+        }
+        if (kind === 'cbrt') {
+            const fraction = cubeRootFraction(input.value);
+            if (fraction) {
+                const { numerator, denominator, negative, decimal, exact, radicand, outside, inside, coefficient, reducedDenominator, wasReduced } = fraction;
+                const decimalText = new Intl.NumberFormat(resultLocale, {
+                    maximumSignificantDigits: 12, useGrouping: false,
+                    notation: decimal !== 0 && (Math.abs(decimal) < 1e-6 || Math.abs(decimal) >= 1e12) ? 'scientific' : 'standard',
+                }).format(decimal);
+                const decimalAnswer = decimalText;
+                const rawExpression = input.value.trim().replaceAll('−', '-');
+                const inputExpression = resultLocale === 'fr'
+                    ? rawExpression.replace(/(\d)\.(?=\d)/g, '$1,') : rawExpression;
+                const expression = `∛(${inputExpression})`;
+                const sign = negative ? '−' : '';
+                const reducedExpression = `${sign}∛(${numerator}/${denominator})`;
+                const steps = [{ title: copy.setup, math: expression }];
+                if (wasReduced) steps.push({ title: copy.simplify, math: `${expression} = ${reducedExpression}` });
+                if (negative && !wasReduced) steps.push({ title: copy.simplify, math: `${expression} = −∛(${numerator}/${denominator})` });
+
+                if (exact === null) {
+                    const perfectRational = exactRationalRoot(input.value, 3);
+                    if (perfectRational !== null) {
+                        const rendered = formatRationalRoot(perfectRational, resultLocale);
+                        const displayed = exactRationalRoot(decimalText, 1);
+                        const decimalIsExact = displayed !== null
+                            && displayed.numerator * perfectRational.denominator === perfectRational.numerator * displayed.denominator;
+                        steps.push({ title: copy.root, math: `${expression} = ${rendered}` });
+                        steps.push({ title: copy.verify, math: `(${rendered})³ = ${inputExpression}` });
+                        showResult(area, {
+                            formula: `${expression} =`, value: rendered, badge: 'Exact',
+                            breakdown: [
+                                { label: copy.input, value: formatNum(decimal) },
+                                { label: copy.degree, value: '3' },
+                                { label: copy.precision, value: copy.exact },
+                            ],
+                            steps,
+                            decimalLine: `${copy.decimalValue}: ${decimalIsExact ? '=' : '≈'} ${decimalAnswer}`,
+                        });
+                        addHistory(kind, expression, rendered);
+                        return;
+                    }
+                    showResult(area, {
+                        formula: `${expression} ≈`, value: decimalAnswer, badge: 'Approximation',
+                        summary: copy.cubeFractionLimit || copy.fractionLimit,
+                        steps: [...steps, { title: copy.decimal, math: `${expression} ≈ ${decimalAnswer}` }],
+                    });
+                    addHistory(kind, expression, decimalAnswer);
+                    return;
+                }
+
+                const denominatorText = denominator === 1n ? '' : ` / ${denominator}`;
+                const productRoot = denominator === 1n ? `∛${radicand}` : `∛${radicand}${denominatorText}`;
+                const formulaLine = `${reducedExpression} = ${sign}∛(${numerator} × ${denominator}²)${denominatorText} = ${sign}${productRoot}`;
+                steps.push({ title: copy.simplify, math: formulaLine });
+                const factoredNumerator = inside === 1n ? String(outside)
+                    : `${outside === 1n ? '' : outside}∛${inside}`;
+                const factoredFraction = `${sign}${factoredNumerator}${denominatorText}`;
+                if (outside !== 1n || reducedDenominator !== denominator) {
+                    steps.push({ title: copy.simplify,
+                        math: `${sign}∛${radicand}${denominatorText} = ${factoredFraction}`
+                            + (reducedDenominator !== denominator ? ` = ${exact}` : '') });
+                }
+                const displayed = exactRationalRoot(decimalText, 1);
+                const decimalIsExact = inside === 1n && displayed !== null
+                    && displayed.numerator * reducedDenominator === (negative ? -coefficient : coefficient) * displayed.denominator;
+                showResult(area, {
+                    formula: `${expression} =`, value: exact, badge: 'Exact',
+                    breakdown: [
+                        { label: copy.input, value: formatNum(decimal) },
+                        { label: copy.degree, value: '3' },
+                        { label: copy.precision, value: copy.exact },
+                    ],
+                    steps,
+                    decimalLine: `${copy.decimalValue}: ${decimalIsExact ? '=' : '≈'} ${decimalAnswer}`,
+                });
+                addHistory(kind, expression, exact);
+                return;
+            }
         }
         const value = parseNumericInput(input.value);
         let degree = kind === 'sqrt' ? 2 : 3;
