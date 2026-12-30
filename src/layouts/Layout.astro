@@ -48,27 +48,28 @@ const openGraphLocale = getOpenGraphLocale(lang);
 const openGraphAlternateLocales = getOpenGraphAlternateLocales(alternateLinks, lang);
 
 const socialLinks = Object.values(social).filter(Boolean);
+const displaySiteName = lang === 'fr' ? 'Calculatrice Racine Carrée' : site.siteName;
 
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${site.siteUrl}/#organization`,
-  name: site.siteName,
+  name: displaySiteName,
   url: absoluteUrl('/'),
-  legalName: site.siteName,
+  ...(lang === 'fr' ? {} : { legalName: site.siteName }),
   logo: {
     "@type": "ImageObject",
     url: absoluteUrl('/logo.png'),
-    caption: site.siteName,
+    caption: displaySiteName,
     width: 512,
     height: 512
   },
   image: absoluteUrl('/og-image.png'),
-  description: site.siteDescription,
+  description: lang === 'fr' ? 'Calculatrices de racines et tableaux de référence en ligne.' : site.siteDescription,
   founder: {
     "@type": "Person",
     name: "Syed Muhammad Ahmed",
-    jobTitle: "Founder & Creator",
+    jobTitle: lang === 'fr' ? 'Fondateur et créateur' : 'Founder & Creator',
     url: absoluteUrl('/about-us/'),
     image: absoluteUrl('/images/syed-muhammad-ahmed-racine-carree-calculator.jpg'),
     sameAs: [
@@ -80,7 +81,7 @@ const orgSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     email: site.contactEmail,
-    contactType: "customer support"
+    contactType: lang === 'fr' ? 'assistance' : 'customer support'
   }
 };
 
@@ -223,9 +224,9 @@ const webAppSchema = {
   "description": description,
   "inLanguage": lang,
   "applicationCategory": "EducationalApplication",
-  "applicationSubCategory": "Math Calculator",
-  "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5 web browser.",
+  "applicationSubCategory": lang === 'fr' ? 'Calculatrice mathématique' : 'Math Calculator',
+  "operatingSystem": lang === 'fr' ? 'Tous' : 'All',
+  "browserRequirements": lang === 'fr' ? 'JavaScript et un navigateur compatible HTML5 sont nécessaires.' : 'Requires JavaScript. Requires HTML5 web browser.',
   "softwareVersion": "2.0.0",
   "publisher": {
     "@id": `${site.siteUrl}/#organization`
@@ -244,9 +245,9 @@ const webSiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${site.siteUrl}/#website`,
-  "name": site.siteName,
+  "name": displaySiteName,
   "url": absoluteUrl('/'),
-  "description": site.siteDescription,
+  "description": lang === 'fr' ? 'Calculatrices de racines et tableaux de référence en ligne.' : site.siteDescription,
   "publisher": {
     "@id": `${site.siteUrl}/#organization`
   }
@@ -295,18 +296,18 @@ const schemas = [orgSchema, webAppSchema, webSiteSchema, faqPageSchema].filter(B
     <meta property="og:description" content={description}>
     <meta property="og:type" content="website">
     <meta property="og:url" content={pageUrl}>
-    <meta property="og:site_name" content={site.siteName}>
+    <meta property="og:site_name" content={lang === 'fr' ? 'Calculatrice Racine Carrée' : site.siteName}>
     <meta property="og:locale" content={openGraphLocale}>
     {openGraphAlternateLocales.map((locale) => <meta property="og:locale:alternate" content={locale} />)}
     <meta property="og:image" content={absoluteOgImage}>
     <meta property="og:image:width" content={site.ogImageWidth.toString()}>
     <meta property="og:image:height" content={site.ogImageHeight.toString()}>
-    <meta property="og:image:alt" content={site.ogImageAlt}>
+    <meta property="og:image:alt" content={lang === 'fr' ? 'Aperçu de la calculatrice de racine carrée' : site.ogImageAlt}>
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content={title}>
     <meta name="twitter:description" content={description}>
     <meta name="twitter:image" content={absoluteOgImage}>
-    <meta name="twitter:image:alt" content={site.ogImageAlt}>
+    <meta name="twitter:image:alt" content={lang === 'fr' ? 'Aperçu de la calculatrice de racine carrée' : site.ogImageAlt}>
     
     <link rel="canonical" href={pageUrl}>
     {(['en', 'fr'].includes(lang) ? alternateLinks.filter(link => ['en', 'fr', 'x-default'].includes(link.hreflang)) : []).map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
@@ -324,7 +325,7 @@ const schemas = [orgSchema, webAppSchema, webSiteSchema, faqPageSchema].filter(B
     ))}
 </head>
 <body>
-    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+    <a href="#main-content" class="skip-to-content">{lang === 'fr' ? 'Aller au contenu principal' : 'Skip to main content'}</a>
     <div class="bg-orbs" aria-hidden="true">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
@@ -333,7 +334,7 @@ const schemas = [orgSchema, webAppSchema, webSiteSchema, faqPageSchema].filter(B
         <div class="orb orb-5"></div>
     </div>
     <slot />
-    <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top" type="button">
+    <button id="backToTop" class="back-to-top" aria-label={lang === 'fr' ? 'Retour en haut' : 'Back to top'} title={lang === 'fr' ? 'Retour en haut' : 'Back to top'} type="button">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
     </button>
     <script src="../scripts/app.js"></script>

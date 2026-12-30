@@ -58,11 +58,11 @@ function getLanguageUrl(locale: Locale) {
 ---
 
 <div class="lang-picker">
-  <label class="sr-only" for={id}>Select language</label>
-  <select id={id} class="lang-select notranslate" translate="no" data-language-select aria-label="Select language">
+  <label class="sr-only" for={id}>{activeLocale === 'fr' ? 'Choisir la langue' : 'Select language'}</label>
+  <select id={id} class="lang-select notranslate" translate="no" data-language-select aria-label={activeLocale === 'fr' ? 'Choisir la langue' : 'Select language'}>
     {LOCALES.map((locale) => (
       <option value={getLanguageUrl(locale)} data-locale={locale} selected={activeLocale === locale}>
-        {languageNames[locale]}
+        {activeLocale === 'fr' && locale === 'en' ? 'Anglais' : languageNames[locale]}
       </option>
     ))}
   </select>

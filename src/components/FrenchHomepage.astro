@@ -1,0 +1,59 @@
+---
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import article from '../../homepage-fr.md?raw';
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import Calculator from './Calculator.astro';
+import Footer from './Footer.astro';
+import site from '../config/site.json';
+import { getHomeAlternateLinks } from '../utils/seo';
+
+const [intro, body] = article.split('**[Calculatrice ici]**');
+const markdown = await createMarkdownProcessor();
+const introHtml = (await markdown.render(intro)).code;
+const bodyHtml = (await markdown.render(body)).code;
+const faqSource = body.split('## Questions fréquentes')[1].split('## Autres calculatrices')[0];
+const faqs = [...faqSource.matchAll(/^### (.+)\r?\n\s*([^\r\n]+)/gm)]
+  .map(([, question, answer]) => ({ question, answer }));
+---
+
+<Layout
+  title="Racine carrée : calculatrice en ligne avec étapes"
+  description="Calculez une racine carrée avec la forme simplifiée, la valeur décimale et les étapes. Entiers, décimaux et fractions. Gratuit, sans inscription."
+  lang="fr"
+  canonicalUrl={`${site.siteUrl}/fr/`}
+  alternateLinks={getHomeAlternateLinks()}
+  faqItems={faqs}
+>
+  <Navbar lang="fr" />
+  <main id="main-content">
+    <section class="above-fold" id="hero">
+      <div class="above-fold-stack">
+        <header class="homepage-intro" set:html={introHtml} />
+        <Calculator lang="fr" showQuick={false} />
+      </div>
+    </section>
+    <article class="homepage-article">
+      <div class="article-copy" set:html={bodyHtml} />
+    </article>
+  </main>
+  <Footer lang="fr" />
+</Layout>
+
+<style>
+  .above-fold { min-height: auto; padding-bottom: var(--space-lg); }
+  .homepage-intro { text-align: center; padding: 1.5rem 1rem 0; }
+  .homepage-intro :global(h1) { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 800; line-height: 1.15; color: var(--text-primary); letter-spacing: -0.035em; }
+  .homepage-intro :global(p) { color: var(--text-secondary); margin-top: 0.8rem; font-size: 1.1rem; }
+  .homepage-article { max-width: 850px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .article-copy :global(h2) { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 750; color: var(--text-primary); margin: 2.5rem 0 1rem; line-height: 1.25; }
+  .article-copy :global(h3) { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin: 1.5rem 0 0.65rem; }
+  .article-copy :global(p), .article-copy :global(li) { color: var(--text-secondary); line-height: 1.75; }
+  .article-copy :global(p) { margin: 0.75rem 0; }
+  .article-copy :global(ol), .article-copy :global(ul) { padding-left: 1.6rem; margin: 0.8rem 0; }
+  .article-copy :global(ol) { list-style: decimal; }
+  .article-copy :global(ul) { list-style: disc; }
+  .article-copy :global(a) { color: var(--primary-500); text-decoration: underline; text-underline-offset: 3px; }
+  .article-copy :global(table) { width: 100%; margin: 1rem 0; text-align: left; }
+  .article-copy :global(th), .article-copy :global(td) { padding: 0.65rem; border-bottom: 1px solid var(--border-default); }
+</style>

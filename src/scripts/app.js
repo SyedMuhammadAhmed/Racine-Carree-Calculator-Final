@@ -120,9 +120,12 @@ function initTheme() {
         } catch (e) {}
         if (toggle) {
             const isDark = theme === 'dark';
-            toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            const label = resultLocale === 'fr'
+                ? (isDark ? 'Passer au thème clair' : 'Passer au thème sombre')
+                : (isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            toggle.setAttribute('aria-label', label);
             toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-            toggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+            toggle.title = label;
         }
     }
 
@@ -419,11 +422,13 @@ function calculateRoot(kind) {
         const symbol = degree === 2 ? '√' : degree === 3 ? '∛' : `${degree}√`;
         const suffix = imaginary ? 'i' : '';
         const rendered = `${exact ? formatRationalRoot(rational, resultLocale) : formatResult(result)}${suffix}`;
-        const inputExpression = input.value.trim().replaceAll('−', '-');
+        const rawExpression = input.value.trim().replaceAll('−', '-');
+        const inputExpression = resultLocale === 'fr'
+            ? rawExpression.replace(/(\d)\.(?=\d)/g, '$1,') : rawExpression;
         const radical = literalInteger ? simplifyRoot(radicand, degree, symbol) : null;
         const simplified = radical ? `${radical}${suffix}` : null;
         const factors = literalInteger ? factorInteger(radicand) : null;
-        const steps = [{ title: copy.setup, math: `${symbol}(${input.value.trim()})` }];
+        const steps = [{ title: copy.setup, math: `${symbol}(${inputExpression})` }];
         if (imaginary) steps.push({ title: copy.complex, math: `√(${formatNum(value)}) = i × √(${formatNum(radicand)})` });
         if (factors?.length) steps.push({ title: copy.factors, math: `${formatNum(Math.abs(radicand))} = ${factors.join(' × ')}` });
         if (simplified) steps.push({ title: copy.simplify, math: `${symbol}(${formatNum(value)}) = ${simplified}` });
@@ -520,10 +525,10 @@ function initQuickCalc() {
             const eqEl = chip.querySelector('.quick-chip-eq');
             if (eqEl && resultStr) {
                 eqEl.textContent = `= ${resultStr}`;
-                eqEl.setAttribute('aria-label', `equals ${resultStr}`);
+                eqEl.setAttribute('aria-label', resultLocale === 'fr' ? `égale ${resultStr}` : `equals ${resultStr}`);
             } else if (chip.hasAttribute('data-eq') && resultStr) {
                 chip.setAttribute('data-eq', `= ${resultStr}`);
-                chip.setAttribute('aria-label', `Square root of ${val} equals ${resultStr}`);
+                chip.setAttribute('aria-label', resultLocale === 'fr' ? `Racine carrée de ${val} égale ${resultStr}` : `Square root of ${val} equals ${resultStr}`);
             }
 
             // Scroll result into view smoothly
@@ -708,7 +713,7 @@ function renderHistory(type) {
                 entry.type = 'button';
                 entry.className = 'history-item';
                 entry.style.animationDelay = `${i * 50}ms`;
-                entry.setAttribute('aria-label', `Recall calculation: ${item.expression} = ${item.result}`);
+                entry.setAttribute('aria-label', `${resultLocale === 'fr' ? 'Reprendre le calcul' : 'Recall calculation'} : ${item.expression} = ${item.result}`);
                 const expression = document.createElement('span');
                 expression.className = 'history-expression';
                 expression.textContent = item.expression;

@@ -34,6 +34,7 @@ const homeUrl = getLocalizedUrl('/', activeLocale);
 const sectionHref = (id: string) => isHomePath ? `#${id}` : `${homeUrl}#${id}`;
 const pageHref = (path: string) => path;
 const t = await useTranslations(contentLocale);
+const french = activeLocale === 'fr';
 const brand = t('footer.brand', 'Racine Carrée Calculator');
 const description = t('site.description', 'Free online Racine Carrée Calculator. Calculate square roots with decimal approximations, simplified radicals, step-by-step workings, and reference tables.');
 const year = new Date().getFullYear();
@@ -45,7 +46,7 @@ const year = new Date().getFullYear();
     <!-- Top section: Brand + Description on left, Social on right -->
     <div class="footer-redesign__top">
       <div class="footer-redesign__brand-block">
-        <a href={homeUrl} class="footer-redesign__logo" aria-label="Home">
+        <a href={homeUrl} class="footer-redesign__logo" aria-label={french ? 'Accueil' : 'Home'}>
           <span class="footer-redesign__logo-icon">√</span>
           <span class="footer-redesign__logo-text">{brand}</span>
         </a>
@@ -94,7 +95,7 @@ const year = new Date().getFullYear();
     <div class="footer-redesign__columns">
       <div class="footer-redesign__col">
         <h3 class="footer-redesign__col-title">{t('nav.calculators', 'Calculators')}</h3>
-        <nav class="footer-redesign__links" aria-label="Calculator links">
+        <nav class="footer-redesign__links" aria-label={french ? 'Liens vers les calculatrices' : 'Calculator links'}>
           <a href={sectionHref('hero')}>{brand}</a>
           <a href={getLocalizedUrl('/racine-cubique-calculator/', activeLocale)}>{t('nav.cbrt', 'Racine Cubique Calculator')}</a>
           <a href={getLocalizedUrl('/nth-root-calculator/', activeLocale)}>{t('nav.nth', 'Nth Root Calculator')}</a>
@@ -106,20 +107,20 @@ const year = new Date().getFullYear();
 
       <div class="footer-redesign__col">
         <h3 class="footer-redesign__col-title">{t('footer.company', 'Company')}</h3>
-        <nav class="footer-redesign__links" aria-label="Company links">
-          <a href={pageHref('/about-us/')}>{t('nav.about', 'About Us')}{activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
-          <a href={pageHref('/contact-us/')}>{t('nav.contact', 'Contact Us')}{activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
-          <a href={pageHref('/sitemap/')}>{t('nav.sitemap', 'Sitemap')}{activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
+        <nav class="footer-redesign__links" aria-label={french ? 'Liens sur le site' : 'Company links'}>
+          <a href={pageHref('/about-us/')}>{t('nav.about', 'About Us')}{french ? ' (en anglais)' : activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
+          <a href={pageHref('/contact-us/')}>{t('nav.contact', 'Contact Us')}{french ? ' (en anglais)' : activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
+          <a href={pageHref('/sitemap/')}>{t('nav.sitemap', 'Sitemap')}{french ? ' (en anglais)' : activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
         </nav>
       </div>
 
       <div class="footer-redesign__col">
         <h3 class="footer-redesign__col-title">{t('footer.legal', 'Legal')}</h3>
-        <nav class="footer-redesign__links" aria-label="Legal links">
-          <a href={pageHref('/privacy/')}>{t('nav.privacy', 'Privacy Policy')}{activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
-          <a href={pageHref('/terms/')}>{t('nav.terms', 'Terms & Conditions')}{activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
-          <a href={pageHref('/disclaimer/')}>{t('nav.disclaimer', 'Disclaimer')}{activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
-          <a href="https://www.dmca.com/Protection/Status.aspx?url=https://www.racinecarreecalculatorr.com" target="_blank" rel="noopener noreferrer" class="dmca-legal-link">DMCA Protection</a>
+        <nav class="footer-redesign__links" aria-label={french ? 'Liens juridiques' : 'Legal links'}>
+          <a href={pageHref('/privacy/')}>{t('nav.privacy', 'Privacy Policy')}{french ? ' (en anglais)' : activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
+          <a href={pageHref('/terms/')}>{t('nav.terms', 'Terms & Conditions')}{french ? ' (en anglais)' : activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
+          <a href={pageHref('/disclaimer/')}>{t('nav.disclaimer', 'Disclaimer')}{french ? ' (en anglais)' : activeLocale !== DEFAULT_LOCALE ? ' (EN)' : ''}</a>
+          <a href="https://www.dmca.com/Protection/Status.aspx?url=https://www.racinecarreecalculatorr.com" target="_blank" rel="noopener noreferrer" class="dmca-legal-link">{french ? 'Protection DMCA' : 'DMCA Protection'}</a>
         </nav>
       </div>
 
@@ -135,9 +136,9 @@ const year = new Date().getFullYear();
         &copy; {year} {brand}. {t('footer.rights', 'All rights reserved.')}
       </p>
       <div class="footer-redesign__badges">
-        <a href="https://www.dmca.com/Protection/Status.aspx?url=https://www.racinecarreecalculatorr.com" target="_blank" rel="noopener noreferrer" class="dmca-badge" title="DMCA.com Protection Status" aria-label="DMCA.com Protection Status">
+        <a href="https://www.dmca.com/Protection/Status.aspx?url=https://www.racinecarreecalculatorr.com" target="_blank" rel="noopener noreferrer" class="dmca-badge" title={french ? 'État de la protection DMCA.com' : 'DMCA.com Protection Status'} aria-label={french ? 'État de la protection DMCA.com' : 'DMCA.com Protection Status'}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span>DMCA PROTECTED</span>
+          <span>{french ? 'PROTECTION DMCA' : 'DMCA PROTECTED'}</span>
         </a>
       </div>
       <p class="footer-redesign__tagline">{t('footer.made', 'Made for mathematics')}</p>
