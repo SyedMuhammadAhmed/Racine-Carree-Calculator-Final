@@ -1,0 +1,253 @@
+{
+  "viewports": [
+    {
+      "viewport": "desktop",
+      "initial": {
+        "title": "Racine n-ième : calculatrice en ligne avec étapes",
+        "description": "Calculez la racine n-ième d’un nombre, avec les étapes de simplification. Comprenez la règle des indices pairs et impairs. Gratuit.",
+        "h1": [
+          "Calculatrice de\nracine n-ième"
+        ],
+        "canonical": "https://www.racinecarreecalculatorr.com/fr/nth-root-calculator/",
+        "hreflang": [
+          "en",
+          "fr",
+          "x-default"
+        ],
+        "language": "fr",
+        "overflow": false
+      },
+      "results": [
+        {
+          "degree": "4",
+          "value": "81",
+          "expected": "3",
+          "text": "RÉSULTAT RÉSULTAT EXACT ⁴√(81) = 3 Copier NOMBRE SAISI 81 INDICE 4 PRÉCISION Résultat exact ÉTAPES DU CALCUL",
+          "radical": null,
+          "answer": "3"
+        },
+        {
+          "degree": "4",
+          "value": "32",
+          "expected": "2·⁴√2",
+          "text": "RÉSULTAT APPROXIMATION ⁴√(32) ≈ 2,37841423001 Copier Radical simplifié: 2·4√2 NOMBRE SAISI 32 INDICE 4 PRÉCISION Approximation Affichage arrondi à 12 chiffres significatifs au maximum. Les fractions et décimaux utilisent une arithmétique à virgule flottante. ÉTAPES DU CALCUL",
+          "radical": "2·⁴√2",
+          "answer": "2,37841423001"
+        },
+        {
+          "degree": "5",
+          "value": "96",
+          "expected": "2·⁵√3",
+          "text": "RÉSULTAT APPROXIMATION ⁵√(96) ≈ 2,49146187923 Copier Radical simplifié: 2·5√3 NOMBRE SAISI 96 INDICE 5 PRÉCISION Approximation Affichage arrondi à 12 chiffres significatifs au maximum. Les fractions et décimaux utilisent une arithmétique à virgule flottante. ÉTAPES DU CALCUL",
+          "radical": "2·⁵√3",
+          "answer": "2,49146187923"
+        },
+        {
+          "degree": "5",
+          "value": "-32",
+          "expected": "-2",
+          "text": "RÉSULTAT RÉSULTAT EXACT ⁵√(-32) = -2 Copier NOMBRE SAISI -32 INDICE 5 PRÉCISION Résultat exact ÉTAPES DU CALCUL",
+          "radical": null,
+          "answer": "-2"
+        },
+        {
+          "degree": "4",
+          "value": "-16",
+          "expected": "error",
+          "text": "! Une racine d’indice pair d’un nombre négatif n’a pas de résultat réel. Utilisez la calculatrice de racine carrée pour sa racine complexe principale.",
+          "radical": null,
+          "answer": null
+        },
+        {
+          "degree": "5",
+          "value": "100",
+          "expected": "approx",
+          "text": "RÉSULTAT APPROXIMATION ⁵√(100) ≈ 2,51188643151 Copier Radical simplifié: 5√100 NOMBRE SAISI 100 INDICE 5 PRÉCISION Approximation Affichage arrondi à 12 chiffres significatifs au maximum. Les fractions et décimaux utilisent une arithmétique à virgule flottante. ÉTAPES DU CALCUL",
+          "radical": "⁵√100",
+          "answer": "2,51188643151"
+        },
+        {
+          "degree": "0",
+          "value": "5",
+          "expected": "error",
+          "text": "! L’indice de la racine doit être un entier compris entre 1 et 10 000.",
+          "radical": null,
+          "answer": null
+        }
+      ],
+      "invalid": [
+        {
+          "name": "empty degree",
+          "text": "! L’indice de la racine doit être un entier compris entre 1 et 10 000."
+        },
+        {
+          "name": "empty number",
+          "text": "! Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+        },
+        {
+          "name": "letters",
+          "text": "! Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+        }
+      ],
+      "faq": {
+        "visible": [
+          {
+            "q": "Que signifie l’indice ?",
+            "a": "Il indique le nombre de facteurs égaux."
+          },
+          {
+            "q": "Le nombre peut-il être négatif ?",
+            "a": "Oui, si l’indice est impair. Avec un indice pair, il n’y a pas de racine réelle."
+          },
+          {
+            "q": "Comment vérifier un résultat ?",
+            "a": "Élevez-le à la puissance n. Vous devez retrouver le nombre de départ, ou une valeur très proche si vous avez arrondi."
+          }
+        ],
+        "schema": [
+          {
+            "q": "Que signifie l’indice ?",
+            "a": "Il indique le nombre de facteurs égaux."
+          },
+          {
+            "q": "Le nombre peut-il être négatif ?",
+            "a": "Oui, si l’indice est impair. Avec un indice pair, il n’y a pas de racine réelle."
+          },
+          {
+            "q": "Comment vérifier un résultat ?",
+            "a": "Élevez-le à la puissance n. Vous devez retrouver le nombre de départ, ou une valeur très proche si vous avez arrondi."
+          }
+        ],
+        "match": true
+      },
+      "englishHits": [
+        "Calculate"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "initial": {
+        "title": "Racine n-ième : calculatrice en ligne avec étapes",
+        "description": "Calculez la racine n-ième d’un nombre, avec les étapes de simplification. Comprenez la règle des indices pairs et impairs. Gratuit.",
+        "h1": [
+          "Calculatrice de\nracine n-ième"
+        ],
+        "canonical": "https://www.racinecarreecalculatorr.com/fr/nth-root-calculator/",
+        "hreflang": [
+          "en",
+          "fr",
+          "x-default"
+        ],
+        "language": "fr",
+        "overflow": false
+      },
+      "results": [
+        {
+          "degree": "4",
+          "value": "81",
+          "expected": "3",
+          "text": "RÉSULTAT RÉSULTAT EXACT ⁴√(81) = 3 Copier NOMBRE SAISI 81 INDICE 4 PRÉCISION Résultat exact ÉTAPES DU CALCUL",
+          "radical": null,
+          "answer": "3"
+        },
+        {
+          "degree": "4",
+          "value": "32",
+          "expected": "2·⁴√2",
+          "text": "RÉSULTAT APPROXIMATION ⁴√(32) ≈ 2,37841423001 Copier Radical simplifié: 2·4√2 NOMBRE SAISI 32 INDICE 4 PRÉCISION Approximation Affichage arrondi à 12 chiffres significatifs au maximum. Les fractions et décimaux utilisent une arithmétique à virgule flottante. ÉTAPES DU CALCUL",
+          "radical": "2·⁴√2",
+          "answer": "2,37841423001"
+        },
+        {
+          "degree": "5",
+          "value": "96",
+          "expected": "2·⁵√3",
+          "text": "RÉSULTAT APPROXIMATION ⁵√(96) ≈ 2,49146187923 Copier Radical simplifié: 2·5√3 NOMBRE SAISI 96 INDICE 5 PRÉCISION Approximation Affichage arrondi à 12 chiffres significatifs au maximum. Les fractions et décimaux utilisent une arithmétique à virgule flottante. ÉTAPES DU CALCUL",
+          "radical": "2·⁵√3",
+          "answer": "2,49146187923"
+        },
+        {
+          "degree": "5",
+          "value": "-32",
+          "expected": "-2",
+          "text": "RÉSULTAT RÉSULTAT EXACT ⁵√(-32) = -2 Copier NOMBRE SAISI -32 INDICE 5 PRÉCISION Résultat exact ÉTAPES DU CALCUL",
+          "radical": null,
+          "answer": "-2"
+        },
+        {
+          "degree": "4",
+          "value": "-16",
+          "expected": "error",
+          "text": "! Une racine d’indice pair d’un nombre négatif n’a pas de résultat réel. Utilisez la calculatrice de racine carrée pour sa racine complexe principale.",
+          "radical": null,
+          "answer": null
+        },
+        {
+          "degree": "5",
+          "value": "100",
+          "expected": "approx",
+          "text": "RÉSULTAT APPROXIMATION ⁵√(100) ≈ 2,51188643151 Copier Radical simplifié: 5√100 NOMBRE SAISI 100 INDICE 5 PRÉCISION Approximation Affichage arrondi à 12 chiffres significatifs au maximum. Les fractions et décimaux utilisent une arithmétique à virgule flottante. ÉTAPES DU CALCUL",
+          "radical": "⁵√100",
+          "answer": "2,51188643151"
+        },
+        {
+          "degree": "0",
+          "value": "5",
+          "expected": "error",
+          "text": "! L’indice de la racine doit être un entier compris entre 1 et 10 000.",
+          "radical": null,
+          "answer": null
+        }
+      ],
+      "invalid": [
+        {
+          "name": "empty degree",
+          "text": "! L’indice de la racine doit être un entier compris entre 1 et 10 000."
+        },
+        {
+          "name": "empty number",
+          "text": "! Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+        },
+        {
+          "name": "letters",
+          "text": "! Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+        }
+      ],
+      "faq": {
+        "visible": [
+          {
+            "q": "Que signifie l’indice ?",
+            "a": "Il indique le nombre de facteurs égaux."
+          },
+          {
+            "q": "Le nombre peut-il être négatif ?",
+            "a": "Oui, si l’indice est impair. Avec un indice pair, il n’y a pas de racine réelle."
+          },
+          {
+            "q": "Comment vérifier un résultat ?",
+            "a": "Élevez-le à la puissance n. Vous devez retrouver le nombre de départ, ou une valeur très proche si vous avez arrondi."
+          }
+        ],
+        "schema": [
+          {
+            "q": "Que signifie l’indice ?",
+            "a": "Il indique le nombre de facteurs égaux."
+          },
+          {
+            "q": "Le nombre peut-il être négatif ?",
+            "a": "Oui, si l’indice est impair. Avec un indice pair, il n’y a pas de racine réelle."
+          },
+          {
+            "q": "Comment vérifier un résultat ?",
+            "a": "Élevez-le à la puissance n. Vous devez retrouver le nombre de départ, ou une valeur très proche si vous avez arrondi."
+          }
+        ],
+        "match": true
+      },
+      "englishHits": [
+        "Calculate"
+      ]
+    }
+  ],
+  "errors": []
+}
