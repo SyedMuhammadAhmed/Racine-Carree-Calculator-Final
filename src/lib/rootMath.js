@@ -240,3 +240,34 @@ export function simplifyRoot(value, degree, symbol) {
     if (outside === 1 || inside === 1) return null;
     return `${value < 0 ? '−' : ''}${outside}${symbol}${inside}`;
 }
+
+const superscriptDigits = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+
+export function formatRootSymbol(degree) {
+    if (!Number.isInteger(degree) || degree < 1 || degree > 10000) return null;
+    if (degree === 2) return '√';
+    if (degree === 3) return '∛';
+    return `${String(degree).split('').map(digit => superscriptDigits[Number(digit)]).join('')}√`;
+}
+
+// Return the nth-root simplification as separate semantic pieces so the UI can
+// keep the coefficient, raised index, and radicand distinct. The sign remains
+// outside the radical for odd roots of negative integers.
+export function simplifyNthRoot(value, degree) {
+    if (!Number.isSafeInteger(value) || !Number.isInteger(degree) || degree < 1 || degree > 10000) return null;
+    if (value < 0 && degree % 2 === 0) return null;
+    const factors = factorInteger(Math.abs(value));
+    if (!factors?.length) return null;
+    const counts = new Map();
+    for (const factor of factors) counts.set(factor, (counts.get(factor) || 0) + 1);
+    let coefficient = 1, radicand = 1;
+    for (const [factor, count] of counts) {
+        coefficient *= factor ** Math.floor(count / degree);
+        radicand *= factor ** (count % degree);
+    }
+    if (radicand === 1) return null;
+    const sign = value < 0 ? '-' : '';
+    const rootSymbol = formatRootSymbol(degree);
+    const text = `${sign}${coefficient > 1 ? `${coefficient}·` : ''}${rootSymbol}${radicand}`;
+    return { sign, coefficient, degree, radicand, text };
+}

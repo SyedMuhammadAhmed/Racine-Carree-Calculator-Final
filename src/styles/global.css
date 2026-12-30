@@ -1327,6 +1327,12 @@ body::before {
     text-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
 }
 
+.nth-radical-symbol sup {
+    font-size: 0.62em;
+    line-height: 0;
+    vertical-align: super;
+}
+
 .result-breakdown {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

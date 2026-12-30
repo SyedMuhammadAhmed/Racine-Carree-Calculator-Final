@@ -1,4 +1,4 @@
-import { parseNumericInput, realRoot, factorInteger, simplifyRoot, exactRationalRoot, formatRationalRoot, squareRootFraction, cubeRootFraction } from '../lib/rootMath.js';
+import { parseNumericInput, realRoot, factorInteger, simplifyRoot, simplifyNthRoot, formatRootSymbol, exactRationalRoot, formatRationalRoot, squareRootFraction, cubeRootFraction } from '../lib/rootMath.js';
 import { rootCopy } from '../lib/rootCopy.js';
 const resultLocale = document.documentElement.lang || 'en';
 const copy = rootCopy(resultLocale);
@@ -498,13 +498,15 @@ function calculateRoot(kind) {
         const literalInteger = /^[+-]?\d+$/.test(input.value.trim().replaceAll('−', '-'));
         const rational = exactRationalRoot(input.value, degree, imaginary);
         const exact = rational !== null;
-        const symbol = degree === 2 ? '√' : degree === 3 ? '∛' : `${degree}√`;
+        const symbol = kind === 'nth' ? formatRootSymbol(degree) : degree === 2 ? '√' : '∛';
         const suffix = imaginary ? 'i' : '';
         const rendered = `${exact ? formatRationalRoot(rational, resultLocale) : formatResult(result)}${suffix}`;
         const rawExpression = input.value.trim().replaceAll('−', '-');
         const inputExpression = resultLocale === 'fr'
             ? rawExpression.replace(/(\d)\.(?=\d)/g, '$1,') : rawExpression;
-        const radical = literalInteger ? simplifyRoot(radicand, degree, symbol) : null;
+        const nthSimplification = kind === 'nth' && literalInteger && !exact
+            ? simplifyNthRoot(value, degree) : null;
+        const radical = nthSimplification?.text ?? (kind !== 'nth' && literalInteger ? simplifyRoot(radicand, degree, symbol) : null);
         const simplified = radical ? `${radical}${suffix}` : null;
         const factors = literalInteger ? factorInteger(radicand) : null;
         const steps = [{ title: copy.setup, math: `${symbol}(${inputExpression})` }];
@@ -519,6 +521,9 @@ function calculateRoot(kind) {
             value: rendered,
             badge: imaginary ? 'Imaginary Number' : exact ? 'Exact' : 'Approximation',
             simplifiedRadical: simplified,
+            simplifiedRadicalParts: nthSimplification,
+            copyText: nthSimplification?.text ?? rendered,
+            copyLabel: nthSimplification?.text ?? rendered,
             breakdown: [
                 { label: copy.input, value: formatNum(value) },
                 { label: copy.degree, value: String(degree) },
@@ -633,7 +638,7 @@ function escapeHtml(str) {
 }
 const STEPS_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`;
 
-function showResult(area, { formula, value, badge, breakdown, summary, steps, simplifiedRadical, decimalLine }) {
+function showResult(area, { formula, value, badge, breakdown, summary, steps, simplifiedRadical, simplifiedRadicalParts, copyText, copyLabel, decimalLine }) {
     area.classList.add('has-result');
     area.classList.remove('error');
 
@@ -682,9 +687,19 @@ function showResult(area, { formula, value, badge, breakdown, summary, steps, si
 
     const safeFormula = escapeHtml(formula);
     const safeValue = escapeHtml(value);
+    const safeCopyLabel = escapeHtml(copyLabel ?? copyText ?? value);
     const safeSummary = escapeHtml(summary);
     const safeBadge = escapeHtml(({ Exact: copy.exact, Approximation: copy.approx, 'Imaginary Number': copy.imaginary })[badge] || copy.result);
     const safeSimplified = simplifiedRadical ? escapeHtml(simplifiedRadical) : null;
+    const simplifiedRadicalHtml = simplifiedRadicalParts ? (() => {
+        const { sign, coefficient, degree, radicand } = simplifiedRadicalParts;
+        const index = degree === 2 ? '' : degree === 3 ? '' : `<sup aria-hidden="true">${degree}</sup>`;
+        const rootGlyph = degree === 3 ? '∛' : '√';
+        return `<strong class="nth-radical-expression" aria-label="${escapeHtml(simplifiedRadical)}">`
+            + `<span aria-hidden="true">${escapeHtml(sign)}</span>`
+            + (coefficient > 1 ? `<span class="nth-radical-coefficient" aria-hidden="true">${coefficient}</span><span class="nth-radical-times" aria-hidden="true">·</span>` : '')
+            + `<span class="nth-radical-symbol" aria-hidden="true">${index}${rootGlyph}${radicand}</span></strong>`;
+    })() : safeSimplified;
 
     area.innerHTML = `
         <div class="result-filled">
@@ -698,7 +713,7 @@ function showResult(area, { formula, value, badge, breakdown, summary, steps, si
             <div class="result-expression">${safeFormula}</div>
             <div class="result-answer" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
                 <span>${safeValue}</span>
-                <button type="button" class="btn-copy-result" aria-label="${escapeHtml(copy.copy)} ${safeValue}" title="${escapeHtml(copy.copy)}" style="background:var(--bg-glass-strong);border:1px solid var(--border-default);border-radius:6px;padding:4px 8px;font-size:0.75rem;font-weight:600;color:var(--text-secondary);cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all 0.2s;">
+                <button type="button" class="btn-copy-result" aria-label="${escapeHtml(copy.copy)} ${safeCopyLabel}" title="${escapeHtml(copy.copy)} ${safeCopyLabel}" style="background:var(--bg-glass-strong);border:1px solid var(--border-default);border-radius:6px;padding:4px 8px;font-size:0.75rem;font-weight:600;color:var(--text-secondary);cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all 0.2s;">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                     <span>${escapeHtml(copy.copy)}</span>
                 </button>
@@ -707,7 +722,7 @@ function showResult(area, { formula, value, badge, breakdown, summary, steps, si
             ${safeSimplified ? `
                 <div class="result-simplified-banner" style="margin: 8px auto 14px; padding: 6px 14px; background: rgba(124, 58, 237, 0.12); border: 1px solid rgba(124, 58, 237, 0.35); border-radius: 8px; font-size: 0.95rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%;">
                     <span style="color: var(--primary-400); font-weight: 600;">${escapeHtml(copy.simplified)}:</span>
-                    <strong style="font-family: var(--font-mono, monospace); font-size: 1.05rem; color: var(--text-primary);">${safeSimplified}</strong>
+                    <span class="result-simplified-value" style="font-family: var(--font-mono, monospace); font-size: 1.05rem; color: var(--text-primary);">${simplifiedRadicalHtml}</span>
                 </div>
             ` : ''}
             ${breakdownHtml ? `<div class="result-breakdown">${breakdownHtml}</div>` : ''}
@@ -724,7 +739,7 @@ function showResult(area, { formula, value, badge, breakdown, summary, steps, si
     `;
 
     area.querySelector('.btn-copy-result')?.addEventListener('click', event => {
-        copyResultText(event.currentTarget, value);
+        copyResultText(event.currentTarget, copyText ?? value);
     });
 
     area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

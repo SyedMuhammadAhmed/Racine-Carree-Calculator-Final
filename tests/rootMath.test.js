@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseNumericInput, realRoot, exactIntegerRoot, simplifyRoot, factorInteger } from '../src/lib/rootMath.js';
+import { parseNumericInput, realRoot, exactIntegerRoot, simplifyRoot, simplifyNthRoot, formatRootSymbol, factorInteger } from '../src/lib/rootMath.js';
 
 test('accepts complete decimal, scientific and fraction inputs, including French commas', () => {
     for (const [text, value] of [['9/16', .5625], ['2,25', 2.25], ['−16', -16], ['-8/27', -8/27], [' 1.44e2 ', 144], ['0', 0]]) {
@@ -31,6 +31,34 @@ test('recognizes perfect integer powers despite floating-point exponent errors',
             }
         }
     }
+});
+
+test('formats nth-root coefficients, multiplication dots, and raised indices separately', () => {
+    const cases = [
+        [32, 4, '2·⁴√2', 2, 2],
+        [48, 4, '2·⁴√3', 2, 3],
+        [162, 4, '3·⁴√2', 3, 2],
+        [96, 5, '2·⁵√3', 2, 3],
+        [128, 6, '2·⁶√2', 2, 2],
+        [2048, 10, '2·¹⁰√2', 2, 2],
+        [2, 4, '⁴√2', 1, 2],
+        [-96, 5, '-2·⁵√3', 2, 3],
+        [54, 3, '3·∛2', 3, 2],
+    ];
+    for (const [input, degree, text, coefficient, remainder] of cases) {
+        const simplified = simplifyNthRoot(input, degree);
+        assert.deepEqual(simplified, {
+            sign: input < 0 ? '-' : '', coefficient, degree, radicand: remainder, text,
+        }, `${degree}th root of ${input}`);
+        assert.equal((input < 0 ? -1 : 1) * coefficient ** degree * remainder, input,
+            `the extracted factors must reconstruct ${input}`);
+    }
+    assert.equal(formatRootSymbol(2), '√');
+    assert.equal(formatRootSymbol(3), '∛');
+    assert.equal(formatRootSymbol(4), '⁴√');
+    assert.equal(formatRootSymbol(10), '¹⁰√');
+    assert.equal(simplifyNthRoot(81, 4), null);
+    assert.equal(realRoot(81, 4) ** 4, 81);
 });
 test('handles domain boundaries, tiny roots and degree limits', () => {
     assert.equal(realRoot(0, 10000), 0);

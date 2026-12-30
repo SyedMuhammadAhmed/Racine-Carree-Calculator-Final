@@ -1,0 +1,185 @@
+{
+  "viewports": [
+    {
+      "viewport": "desktop",
+      "layout": {
+        "viewport": 1440,
+        "document": 1440,
+        "hasOldPhrase": false
+      },
+      "outputs": [
+        {
+          "degree": 4,
+          "value": "81",
+          "result": "RESULT EXACT RESULT 4√(81) = 3 Copy INPUT 81 DEGREE 4 PRECISION Exact result CALCULATION STEPS"
+        },
+        {
+          "degree": 4,
+          "value": "32",
+          "result": "RESULT APPROXIMATION 4√(32) ≈ 2.37841423001 Copy Simplified radical: 24√2 INPUT 32 DEGREE 4 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. CALCULATION STEPS"
+        },
+        {
+          "degree": 5,
+          "value": "96",
+          "result": "RESULT APPROXIMATION 5√(96) ≈ 2.49146187923 Copy Simplified radical: 25√3 INPUT 96 DEGREE 5 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. CALCULATION STEPS"
+        },
+        {
+          "degree": 5,
+          "value": "-32",
+          "result": "RESULT EXACT RESULT 5√(-32) = -2 Copy INPUT -32 DEGREE 5 PRECISION Exact result CALCULATION STEPS"
+        },
+        {
+          "degree": 4,
+          "value": "-16",
+          "result": "! An even root of a negative number has no real result. Use the square-root tool for a principal complex square root."
+        },
+        {
+          "degree": 4,
+          "value": "1/16",
+          "result": "RESULT EXACT RESULT 4√(1/16) = 0.5 Copy INPUT 0.0625 DEGREE 4 PRECISION Exact result Exact radical simplification is available for integer radicands up to 1,000,000,000,000. CALCULATION STEPS"
+        },
+        {
+          "degree": 5,
+          "value": "100",
+          "result": "RESULT APPROXIMATION 5√(100) ≈ 2.51188643151 Copy INPUT 100 DEGREE 5 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. CALCULATION STEPS"
+        },
+        {
+          "degree": 2,
+          "value": "2/3",
+          "result": "RESULT APPROXIMATION √(2/3) ≈ 0.816496580928 Copy INPUT 0.6666666666666666 DEGREE 2 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. Exact radical simplification is available for integer radicands up to 1,000,000,000,000. CALCULATION STEPS"
+        },
+        {
+          "degree": 3,
+          "value": "2/3",
+          "result": "RESULT APPROXIMATION ∛(2/3) ≈ 0.873580464736 Copy INPUT 0.6666666666666666 DEGREE 3 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. Exact radical simplification is available for integer radicands up to 1,000,000,000,000. CALCULATION STEPS"
+        },
+        {
+          "degree": 1,
+          "value": "7",
+          "result": "RESULT EXACT RESULT 1√(7) = 7 Copy INPUT 7 DEGREE 1 PRECISION Exact result CALCULATION STEPS"
+        },
+        {
+          "degree": 0,
+          "value": "5",
+          "result": "! Root degree must be a whole number from 1 to 10,000."
+        },
+        {
+          "degree": 2.5,
+          "value": "9",
+          "result": "! Root degree must be a whole number from 1 to 10,000."
+        },
+        {
+          "degree": 10001,
+          "value": "2",
+          "result": "! Root degree must be a whole number from 1 to 10,000."
+        },
+        {
+          "degree": "",
+          "value": "5",
+          "result": "! Root degree must be a whole number from 1 to 10,000."
+        },
+        {
+          "degree": "2",
+          "value": "",
+          "result": "! Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators."
+        },
+        {
+          "degree": "2",
+          "value": "letters",
+          "result": "! Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators."
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "layout": {
+        "viewport": 390,
+        "document": 390,
+        "hasOldPhrase": false
+      },
+      "outputs": [
+        {
+          "degree": 4,
+          "value": "81",
+          "result": "RESULT EXACT RESULT 4√(81) = 3 Copy INPUT 81 DEGREE 4 PRECISION Exact result CALCULATION STEPS"
+        },
+        {
+          "degree": 4,
+          "value": "32",
+          "result": "RESULT APPROXIMATION 4√(32) ≈ 2.37841423001 Copy Simplified radical: 24√2 INPUT 32 DEGREE 4 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. CALCULATION STEPS"
+        },
+        {
+          "degree": 5,
+          "value": "96",
+          "result": "RESULT APPROXIMATION 5√(96) ≈ 2.49146187923 Copy Simplified radical: 25√3 INPUT 96 DEGREE 5 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. CALCULATION STEPS"
+        },
+        {
+          "degree": 5,
+          "value": "-32",
+          "result": "RESULT EXACT RESULT 5√(-32) = -2 Copy INPUT -32 DEGREE 5 PRECISION Exact result CALCULATION STEPS"
+        },
+        {
+          "degree": 4,
+          "value": "-16",
+          "result": "! An even root of a negative number has no real result. Use the square-root tool for a principal complex square root."
+        },
+        {
+          "degree": 4,
+          "value": "1/16",
+          "result": "RESULT EXACT RESULT 4√(1/16) = 0.5 Copy INPUT 0.0625 DEGREE 4 PRECISION Exact result Exact radical simplification is available for integer radicands up to 1,000,000,000,000. CALCULATION STEPS"
+        },
+        {
+          "degree": 5,
+          "value": "100",
+          "result": "RESULT APPROXIMATION 5√(100) ≈ 2.51188643151 Copy INPUT 100 DEGREE 5 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. CALCULATION STEPS"
+        },
+        {
+          "degree": 2,
+          "value": "2/3",
+          "result": "RESULT APPROXIMATION √(2/3) ≈ 0.816496580928 Copy INPUT 0.6666666666666666 DEGREE 2 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. Exact radical simplification is available for integer radicands up to 1,000,000,000,000. CALCULATION STEPS"
+        },
+        {
+          "degree": 3,
+          "value": "2/3",
+          "result": "RESULT APPROXIMATION ∛(2/3) ≈ 0.873580464736 Copy INPUT 0.6666666666666666 DEGREE 3 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. Exact radical simplification is available for integer radicands up to 1,000,000,000,000. CALCULATION STEPS"
+        },
+        {
+          "degree": 1,
+          "value": "7",
+          "result": "RESULT EXACT RESULT 1√(7) = 7 Copy INPUT 7 DEGREE 1 PRECISION Exact result CALCULATION STEPS"
+        },
+        {
+          "degree": 0,
+          "value": "5",
+          "result": "! Root degree must be a whole number from 1 to 10,000."
+        },
+        {
+          "degree": 2.5,
+          "value": "9",
+          "result": "! Root degree must be a whole number from 1 to 10,000."
+        },
+        {
+          "degree": 10001,
+          "value": "2",
+          "result": "! Root degree must be a whole number from 1 to 10,000."
+        },
+        {
+          "degree": "",
+          "value": "5",
+          "result": "! Root degree must be a whole number from 1 to 10,000."
+        },
+        {
+          "degree": "2",
+          "value": "",
+          "result": "! Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators."
+        },
+        {
+          "degree": "2",
+          "value": "letters",
+          "result": "! Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators."
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
