@@ -1,4 +1,4 @@
-import { parseNumericInput, realRoot, exactIntegerRoot, factorInteger, simplifyRoot } from '../lib/rootMath.js';
+import { parseNumericInput, realRoot, factorInteger, simplifyRoot, exactRationalRoot, formatRationalRoot, squareRootFraction } from '../lib/rootMath.js';
 import { rootCopy } from '../lib/rootCopy.js';
 const resultLocale = document.documentElement.lang || 'en';
 const copy = rootCopy(resultLocale);
@@ -355,6 +355,53 @@ function calculateRoot(kind) {
     if (!input || !area) return;
     pulseCalcButton(document.getElementById(panelId));
     try {
+        const fraction = kind === 'sqrt' ? squareRootFraction(input.value) : null;
+        if (fraction) {
+            const { a, b, imaginary, decimal, exact, k, m, denominator, outside } = fraction;
+            const decimalText = new Intl.NumberFormat(resultLocale, {
+                maximumSignificantDigits: 12, useGrouping: false,
+                notation: decimal !== 0 && (decimal < 1e-6 || decimal >= 1e12) ? 'scientific' : 'standard',
+            }).format(decimal);
+            const decimalAnswer = decimalText + (imaginary ? 'i' : '');
+            const displayed = exactRationalRoot(decimalText, 1);
+            const decimalIsExact = exact !== null && m === 1n && displayed !== null
+                && displayed.numerator * denominator === k * displayed.denominator;
+            const expression = `√(${input.value.trim()})`;
+            if (exact === null) {
+                showResult(area, {
+                    formula: expression + ' ≈', value: decimalAnswer, badge: 'Approximation',
+                    summary: copy.fractionLimit,
+                    steps: [{ title: copy.decimal, math: `${expression} ≈ ${decimalAnswer}` }],
+                });
+                addHistory(kind, expression, decimalAnswer);
+                return;
+            }
+            const positive = b === 1n ? `√${a}` : `√(${a}/${b})`;
+            const product = a * b;
+            const prefix = imaginary ? 'i' : '';
+            const steps = [{ title: copy.setup, math: expression + (imaginary ? ` = i${positive}` : '') }];
+            if (!imaginary && expression !== positive) {
+                steps.push({ title: copy.simplify, math: `${expression} = ${positive}` });
+            }
+            if (b !== 1n) {
+                steps.push({ title: copy.simplify,
+                    math: `${prefix}${positive} = ${prefix}√${product} / √${b * b} = ${prefix}√${product} / ${b}` });
+            }
+            const extracted = (outside === 1n && (imaginary || m !== 1n) ? '' : String(outside)) + prefix
+                + (m === 1n ? '' : `√${m}`);
+            if (outside !== 1n || m === 1n || denominator !== b) {
+                const divisor = b === 1n ? '' : ` / ${b}`;
+                steps.push({ title: copy.simplify,
+                    math: `${prefix}√${product}${divisor} = ${extracted}${divisor}`
+                        + (denominator !== b ? ` = ${exact}` : '') });
+            }
+            showResult(area, {
+                formula: expression + ' =', value: exact, badge: 'Exact', steps,
+                decimalLine: `${copy.decimalValue}: ${decimalIsExact ? '=' : '≈'} ${decimalAnswer}`,
+            });
+            addHistory(kind, expression, exact);
+            return;
+        }
         const value = parseNumericInput(input.value);
         let degree = kind === 'sqrt' ? 2 : 3;
         if (kind === 'nth') {
@@ -367,10 +414,12 @@ function calculateRoot(kind) {
         const radicand = imaginary ? Math.abs(value) : value;
         const result = realRoot(radicand, degree);
         const literalInteger = /^[+-]?\d+$/.test(input.value.trim().replaceAll('−', '-'));
-        const exact = literalInteger && exactIntegerRoot(radicand, degree) !== null;
+        const rational = exactRationalRoot(input.value, degree, imaginary);
+        const exact = rational !== null;
         const symbol = degree === 2 ? '√' : degree === 3 ? '∛' : `${degree}√`;
         const suffix = imaginary ? 'i' : '';
-        const rendered = `${formatResult(result)}${suffix}`;
+        const rendered = `${exact ? formatRationalRoot(rational, resultLocale) : formatResult(result)}${suffix}`;
+        const inputExpression = input.value.trim().replaceAll('−', '-');
         const radical = literalInteger ? simplifyRoot(radicand, degree, symbol) : null;
         const simplified = radical ? `${radical}${suffix}` : null;
         const factors = literalInteger ? factorInteger(radicand) : null;
@@ -378,11 +427,11 @@ function calculateRoot(kind) {
         if (imaginary) steps.push({ title: copy.complex, math: `√(${formatNum(value)}) = i × √(${formatNum(radicand)})` });
         if (factors?.length) steps.push({ title: copy.factors, math: `${formatNum(Math.abs(radicand))} = ${factors.join(' × ')}` });
         if (simplified) steps.push({ title: copy.simplify, math: `${symbol}(${formatNum(value)}) = ${simplified}` });
-        steps.push({ title: exact ? copy.root : copy.decimal, math: `${symbol}(${formatNum(value)}) ${exact ? '=' : '≈'} ${rendered}` });
-        if (exact) steps.push({ title: copy.verify, math: `(${rendered})^${degree} = ${formatNum(value)}` });
+        steps.push({ title: exact ? copy.root : copy.decimal, math: `${symbol}(${inputExpression}) ${exact ? '=' : '≈'} ${rendered}` });
+        if (exact) steps.push({ title: copy.verify, math: `(${rendered})^${degree} = ${inputExpression}` });
         const notes = [exact ? '' : copy.rounded, factors === null ? copy.factorLimit : '', imaginary ? copy.complexNote : kind === 'sqrt' ? copy.rootNote : ''].filter(Boolean);
         showResult(area, {
-            formula: `${symbol}(${formatNum(value)}) ${exact ? '=' : '≈'}`,
+            formula: `${symbol}(${inputExpression}) ${exact ? '=' : '≈'}`,
             value: rendered,
             badge: imaginary ? 'Imaginary Number' : exact ? 'Exact' : 'Approximation',
             simplifiedRadical: simplified,
@@ -500,7 +549,7 @@ function escapeHtml(str) {
 }
 const STEPS_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`;
 
-function showResult(area, { formula, value, badge, breakdown, summary, steps, simplifiedRadical }) {
+function showResult(area, { formula, value, badge, breakdown, summary, steps, simplifiedRadical, decimalLine }) {
     area.classList.add('has-result');
     area.classList.remove('error');
 
@@ -570,6 +619,7 @@ function showResult(area, { formula, value, badge, breakdown, summary, steps, si
                     <span>${escapeHtml(copy.copy)}</span>
                 </button>
             </div>
+            ${decimalLine ? `<div class="result-decimal-line" style="text-align:center; margin:8px 0 16px; color:var(--text-secondary);">${escapeHtml(decimalLine)}</div>` : ''}
             ${safeSimplified ? `
                 <div class="result-simplified-banner" style="margin: 8px auto 14px; padding: 6px 14px; background: rgba(124, 58, 237, 0.12); border: 1px solid rgba(124, 58, 237, 0.35); border-radius: 8px; font-size: 0.95rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%;">
                     <span style="color: var(--primary-400); font-weight: 600;">${escapeHtml(copy.simplified)}:</span>

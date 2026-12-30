@@ -144,7 +144,7 @@ export const learningGuides: Record<GuideKey, LearningGuide> = {
       { question: 'What is the cube root of 0?', answer: 'It is 0 because 0³ = 0.' },
       { question: 'Is the cube root of a negative number real?', answer: 'Yes. For example, ∛(−27) = −3 because (−3)³ = −27.' },
       { question: 'Is ∛2 an exact answer?', answer: 'Yes. The radical ∛2 is exact. Its finite decimal display is rounded.' },
-      { question: 'How is a cube root different from a square root?', answer: 'A cube root reverses multiplication by the same number three times. A square root reverses multiplication by the same number twice. Negative real numbers have real cube roots, but no real square roots.' },
+      { question: 'How is a cube root different from a square root?', answer: 'A cube root gives three equal factors (y × y × y = x). A square root gives two equal factors (y × y = x). Negative real numbers have real cube roots, but no real square roots.' },
       { question: 'Does this tool list every complex cube root?', answer: 'No. It returns the real cube root. Finding all complex roots requires a different calculation.' },
     ],
     related: [

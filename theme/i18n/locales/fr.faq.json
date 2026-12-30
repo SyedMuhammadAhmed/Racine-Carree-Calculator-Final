@@ -13,7 +13,7 @@
   },
   {
     "question": "Quelle est la différence entre racine carrée et racine cubique ?",
-    "answer": "La racine carrée recherche le nombre qui multiplié par lui-même 2 fois donne x (indice 2). La racine cubique recherche le nombre multiplié par lui-même 3 fois (indice 3). Contrairement aux racines carrées, les racines cubiques de nombres négatifs ont des solutions réelles.",
+    "answer": "Une racine carrée est un nombre y qui donne deux facteurs égaux (y × y = x). Une racine cubique donne trois facteurs égaux (y × y × y = x). Contrairement aux racines carrées, les racines cubiques de nombres négatifs ont des solutions réelles.",
     "display": true,
     "category": "general"
   },

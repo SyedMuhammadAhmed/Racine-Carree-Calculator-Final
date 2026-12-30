@@ -95,7 +95,7 @@ export const CUBE_BOILERPLATE: Record<string, CubeBoilerplate> = {
     ]
   },
   fr: {
-    s1Lead: "Un cube parfait est un nombre entier obtenu en multipliant un entier par lui-même deux fois : n = k × k × k = k³. Le nombre k est appelé la racine cubique de n (notée ∛n).",
+    s1Lead: "Un cube parfait est un nombre entier obtenu par le produit de trois facteurs entiers égaux : n = k × k × k = k³. Le nombre k est appelé la racine cubique de n (notée ∛n).",
     s1P1: "Par exemple, 27 est un cube parfait car 3 × 3 × 3 = 27 (donc ∛27 = 3). De même, 125 = 5³ et -64 = (-4)³. En revanche, 50 n'est pas un cube parfait car ∛50 ≈ 3,684.",
     s1P2: "Le terme provient de la géométrie 3D : avec 27 petits cubes unitaires, vous pouvez bâtir un cube plein de 3×3×3 sans aucun vide ni reste.",
     s1Cards: [

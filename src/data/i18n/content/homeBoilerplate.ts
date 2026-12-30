@@ -573,21 +573,21 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
       "4. Multipliez entre eux les facteurs sortis"
     ],
     s6M3Title: "Méthode 3 : Méthode de la Potence / Division Longue",
-    s6M3Intro: "Algorithme systématique pour calculer une racine carrée manuellement avec une précision infinie.",
+    s6M3Intro: "Méthode systématique pour calculer une racine carrée à la main, jusqu’au nombre de décimales souhaité.",
     s6M3Steps: [
       "1. Séparez les chiffres par paires de part et d'autre de la virgule",
       "2. Trouvez le plus grand entier dont le carré est inférieur ou égal à la première tranche",
       "3. Soustrayez, abaissez la tranche suivante et doublez la racine provisoire",
       "4. Déterminez le chiffre suivant et répétez le processus"
     ],
-    s6M3Text: "Cette méthode manuelle permet d'extraire la racine de tout nombre décimal sans calculatrice.",
+    s6M3Text: "Pour une racine irrationnelle, cette méthode donne une approximation au nombre de décimales choisi. Le résultat peut être exact si le développement décimal se termine.",
     s6M4Title: "Méthode 4 : Méthode d'Estimation (Calcul Mental Rapide)",
     s6M4Intro: "Pour obtenir rapidement un ordre de grandeur sans outil électronique :",
     s6M4ExTitle: "Exemple : Estimer √50",
     s6M4Steps: [
       "1. Repérez les deux carrés parfaits encadrants : 49 < 50 < 64 (donc 7 < √50 < 8)",
       "2. 50 étant très proche de 49, √50 est très légèrement supérieur à 7",
-      "3. Estimation : environ 7,07 (valeur exacte : 7,0711...)"
+      "3. Estimation : environ 7,07 (valeur approchée : 7,0711)"
     ],
     s6M4Note: "Cette approche est à la base de la méthode babylonienne (algorithme de Héron / Newton-Raphson).",
 
@@ -622,7 +622,7 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
     s10P3: "Ces nombres appartiennent à l'ensemble des nombres complexes (a + bi), indispensables en électricité, en physique quantique et en traitement du signal.",
     s10ExTitle: "Exemples avec Nombres Négatifs",
     s10ExStep: "√(-1) = i, √(-4) = 2i, √(-9) = 3i, √(-16) = 4i, √(-81) = 9i",
-    s10Conclusion: "Notre calculateur traite automatiquement les nombres négatifs et donne le résultat imaginaire exact.",
+    s10Conclusion: "Notre calculateur traite automatiquement les nombres négatifs et affiche leur racine carrée complexe.",
 
     s11Eyebrow: "Opérations Inverses",
     s11Title: "Différence Entre Carré et Racine Carrée",
@@ -689,7 +689,7 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
       },
       {
         question: "Quelle est la différence entre racine carrée et racine cubique ?",
-        answer: "La racine carrée recherche le nombre multiplié par lui-même 2 fois (indice 2). La racine cubique recherche le nombre multiplié 3 fois (indice 3), et admet des solutions réelles pour les nombres négatifs."
+        answer: "La racine carrée correspond à deux facteurs égaux (y × y = x). La racine cubique correspond à trois facteurs égaux (y × y × y = x) et admet des solutions réelles pour les nombres négatifs."
       },
       {
         question: "Comment calculer une racine carrée sans calculatrice ?",
@@ -709,7 +709,7 @@ export const HOME_BOILERPLATE: Record<string, HomeBoilerplate> = {
       },
       {
         question: "Peut-on calculer la racine de nombres décimaux et de fractions ?",
-        answer: "Oui. Saisissez n'importe quel décimal ou fraction : le calculateur applique les règles algébriques pour afficher le résultat exact."
+        answer: "Oui. Vous pouvez saisir un nombre décimal ou une fraction. Certains résultats sont arrondis, notamment lorsque la racine est irrationnelle."
       },
       {
         question: "Qu'est-ce que la racine carrée principale ?",

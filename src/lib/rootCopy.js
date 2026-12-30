@@ -1,8 +1,10 @@
 const english = {
+    decimalValue: 'Decimal value',
+    fractionLimit: 'The reduced numerator times denominator exceeds the factoring limit of 1,000,000,000,000. Only a decimal approximation is shown.',
     result: 'Result', copy: 'Copy', copied: 'Copied!', copyFailed: 'Copy unavailable',
     simplified: 'Simplified radical', steps: 'Calculation steps',
     input: 'Input', degree: 'Degree', root: 'Root', check: 'Verification', precision: 'Precision',
-    exact: 'Exact integer', approx: 'Approximation', imaginary: 'Principal complex root',
+    exact: 'Exact result', approx: 'Approximation', imaginary: 'Principal complex root',
     setup: 'Write the root', factors: 'Prime factorization', simplify: 'Extract complete groups of factors',
     decimal: 'Compute the decimal approximation', verify: 'Verify by raising to the root degree',
     complex: 'Use the principal complex square root',
@@ -17,10 +19,12 @@ const english = {
     realDomain: 'An even root of a negative number has no real result. Use the square-root tool for a principal complex square root.',
 };
 const french = {
+    decimalValue: 'Valeur décimale',
+    fractionLimit: 'Le produit du numérateur et du dénominateur réduits dépasse la limite de factorisation de 1 000 000 000 000. Seule une approximation décimale est affichée.',
     result: 'Résultat', copy: 'Copier', copied: 'Copié !', copyFailed: 'Copie indisponible',
     simplified: 'Radical simplifié', steps: 'Étapes du calcul',
     input: 'Nombre saisi', degree: 'Indice', root: 'Racine', check: 'Vérification', precision: 'Précision',
-    exact: 'Entier exact', approx: 'Approximation', imaginary: 'Racine complexe principale',
+    exact: 'Résultat exact', approx: 'Approximation', imaginary: 'Racine complexe principale',
     setup: 'Écrire la racine', factors: 'Décomposition en facteurs premiers', simplify: 'Extraire les groupes complets de facteurs',
     decimal: 'Calculer une approximation décimale', verify: 'Vérifier par élévation à la puissance de l’indice',
     complex: 'Utiliser la racine carrée complexe principale',

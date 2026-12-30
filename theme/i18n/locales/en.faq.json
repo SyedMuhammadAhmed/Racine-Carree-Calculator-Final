@@ -13,7 +13,7 @@
   },
   {
     "question": "What is the difference between a square root and a cube root?",
-    "answer": "A square root asks what number multiplied by itself twice produces x (index 2). A cube root asks what number multiplied by itself three times produces x (index 3). Unlike square roots, cube roots of negative numbers have real solutions.",
+    "answer": "A square root is a number y that gives two equal factors (y × y = x). A cube root gives three equal factors (y × y × y = x). Unlike square roots, cube roots of negative numbers have real solutions.",
     "display": true,
     "category": "general"
   },

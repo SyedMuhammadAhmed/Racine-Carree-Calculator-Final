@@ -47,7 +47,7 @@ try {
         text: document.querySelector('#sqrtResult').innerText,
       }), input));
     }
-    assert.deepEqual(results.map(r => r.answer?.split(' ')[0]), ['8.48528137424', '12', '0.816496580928', '0.75', '1.5', '1.5', '4i']);
+    assert.deepEqual(results.map(r => r.answer?.split(' ')[0]), ['8.48528137424', '12', '√6/3', '3/4', '1.5', '1.5', '4i']);
     assert.equal(results[0].simplified, '6√2');
     assert.equal(results[2].simplified, null);
     assert.deepEqual(errors, []);

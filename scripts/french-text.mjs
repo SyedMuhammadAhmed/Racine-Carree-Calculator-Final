@@ -1,5 +1,41 @@
 // Text shared by the English and French calculator templates.
 export const frenchText = new Map([
+  ['Property / Feature', 'Propriété / caractéristique'],
+  ['Exponent Form', 'Forme exponentielle'],
+  ['Graph Symmetry', 'Symétrie du graphique'],
+  ['Output Sign', 'Signe du résultat'],
+  ['GCSE Mathematics Subject Content 8,01 (Edexcel, AQA, OCR non-calculator paper).', 'Programme de mathématiques du GCSE 8,01 (épreuve sans calculatrice : Edexcel, AQA, OCR).'],
+  ['Skip to main content', 'Aller au contenu principal'],
+  ['Standard mathematical radical sign', 'Signe radical mathématique standard'],
+  ['Need real roots for negative numbers?', 'Besoin de racines réelles pour les nombres négatifs ?'],
+  ['Common Core standard CCSS.MATH.CONTENT.8.EE.A.2 (Grade 8).', 'Norme Common Core CCSS.MATH.CONTENT.8.EE.A.2 (niveau 8).'],
+  ['Common Core standard CCSS.MATH.CONTENT.8.EE.A.2.', 'Norme Common Core CCSS.MATH.CONTENT.8.EE.A.2.'],
+  ['GCSE Mathematics Subject Content 8,01 (Edexcel, AQA, OCR non-calculator paper).', 'Programme de mathématiques du GCSE 8,01 (épreuve sans calculatrice : Edexcel, AQA, OCR).'],
+  ['Uses decimal comma notation', 'Utilise la virgule décimale'],
+  ['Step-by-Step Proofs', 'Démonstrations étape par étape'],
+  ['Mistakes to Avoid', 'Erreurs à éviter'],
+  ['Cube Calculation (k³ mod 10)', 'Calcul du cube (k³ modulo 10)'],
+  ['Cube Last Digit (k³)', 'Dernier chiffre du cube (k³)'],
+  ['Standard in JavaScript, Python (', 'Standard en JavaScript, Python ('],
+  ['On Windows: type 221B then press Alt+X. On Mac: Cmd+Ctrl+Space. HTML:', 'Sous Windows, saisissez 221B puis Alt+X. Sur Mac, utilisez Cmd+Ctrl+Espace. En HTML :'],
+  ['Extended Example: Find ∛3375', 'Exemple détaillé : calculer ∛3375'],
+  ['Decompose into prime factors: 3375 = 3 × 3 × 3 × 5 × 5 × 5', 'Décomposez en facteurs premiers : 3375 = 3 × 3 × 3 × 5 × 5 × 5'],
+  ['Therefore, ∛3375 = 15.', 'Donc, ∛3375 = 15.'],
+  ['Method 1', 'Méthode 1'],
+  ['Method 2', 'Méthode 2'],
+  ['Method 3', 'Méthode 3'],
+  ['Number (n)', 'Nombre (n)'],
+  ['Square (n²)', 'Carré (n²)'],
+  ['Cube (n³)', 'Cube (n³)'],
+  ['Example: ∛', 'Exemple : ∛'],
+  ['Defined only for x ≥ 0', 'Définie uniquement pour x ≥ 0 dans les réels'],
+  ['Exactly 1 for all real numbers', 'Exactement une pour tout nombre réel'],
+  ['1 for positive / 0 for negative', 'Une pour les nombres positifs ou nuls, aucune pour les négatifs'],
+  ['Odd function (symmetric about origin)', 'Fonction impaire (symétrique par rapport à l’origine)'],
+  ['Always matches input sign', 'A toujours le signe du nombre saisi'],
+  ['100% Real solution! Multiplying three negative numbers gives a negative product:', 'Solution réelle ! Le produit de trois nombres négatifs est négatif :'],
+  ['Root Value', 'Valeur de la racine'],
+  ['Focusing specifically on degree 2 or 3? Use our dedicated', 'Vous cherchez une racine d’indice 2 ou 3 ? Utilisez notre'],
   ['(Square Root)', ''],
   ['(Nth Root)', ''],
   ['Step-by-Step Worked Verification Examples', 'Exemples de vérification étape par étape'],
@@ -58,4 +94,44 @@ export const frenchText = new Map([
   ['Every digit from 0 to 9 can end a perfect cube. You cannot eliminate a candidate by its last digit alone; you must use prime factors or modulo 9 digital roots.', 'Tous les chiffres de 0 à 9 peuvent terminer un cube parfait. Le dernier chiffre ne suffit donc pas à l’exclure. Utilisez la décomposition en facteurs premiers ou le reste modulo 9.'],
   ['Floating-Point Rounding Pitfalls in Calculators', 'Les erreurs d’arrondi en virgule flottante'],
   ['In computers, computing 125^(1/3) frequently yields 4.999999999999999. Naively checking if int(125^(1/3)) == 5 can fail without proper rounding logic.', 'Un ordinateur peut calculer 125^(1/3) comme 4.999999999999999. Tronquer directement ce résultat peut donner 4. Il faut vérifier le candidat entier par son cube.'],
+  ['Prime Factorization', 'Décomposition en facteurs premiers'],
 ]);
+
+// Translate accessible labels and tooltips on the French calculator pages.
+const frenchAttributes = new Map([
+  ['Main navigation', 'Navigation principale'],
+  ['Square Root Calculator', 'Calculateur de racine carrée'],
+  ['Calculate action', 'Lancer le calcul'],
+  ['Instant square root reference', 'Référence rapide des racines carrées'],
+  ['Home', 'Accueil'],
+  ['Calculator links', 'Liens vers les calculateurs'],
+  ['Principal Root 3', 'Racine principale 3'],
+  ['Search cube root reference table', 'Rechercher dans la table des racines cubiques'],
+  ['Square Root Chart Generator', 'Générateur de tables de racines carrées'],
+  ['Start number instructions', 'Instructions pour le nombre de départ'],
+  ['Start number', 'Nombre de départ'],
+  ['End number instructions', 'Instructions pour le nombre de fin'],
+  ['End number', 'Nombre de fin'],
+  ['Step instructions', 'Instructions pour le pas'],
+  ['Step increment', 'Pas'],
+  ['Toggle perfect squares only', 'Afficher uniquement les carrés parfaits'],
+  ['Generate Square Root Table', 'Générer la table des racines carrées'],
+  ['Copy table as CSV (spreadsheet format)', 'Copier la table au format CSV'],
+  ['Filter square root table', 'Filtrer la table des racines carrées'],
+  ['Perfect Square Calculator', 'Calculateur de carrés parfaits'],
+  ['Perfect Cube Calculator', 'Calculateur de cubes parfaits'],
+  ['Number input', 'Nombre à saisir'],
+  ['Check if Perfect Square', 'Vérifier si le nombre est un carré parfait'],
+  ['Check if Perfect Cube', 'Vérifier si le nombre est un cube parfait'],
+  ['Copy formula', 'Copier la formule'],
+  ['Test in calculator', 'Tester dans le calculateur'],
+]);
+export function localizeFrenchAttribute(value) {
+  return frenchAttributes.get(value)
+    ?? value.replace(/^Calculate square root of (.+)$/, 'Calculer la racine carrée de $1')
+      .replace(/^Calculate (√.+)$/, 'Calculer $1')
+      .replace(/^Test (.+) in calculator$/, 'Tester $1 dans le calculateur')
+      .replace(/^Copy (∛|√)$/, 'Copier $1')
+      .replace(/^(.+), Founder and Creator of (.+)$/, '$1, fondateur et créateur de $2')
+      .replace(/^(.+), Founder and Creator$/, '$1, fondateur et créateur');
+}
