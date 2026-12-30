@@ -316,15 +316,68 @@ const widgetI18n = cubeWidgetI18n;
       return null;
     }
 
-    // Exact integer cube root checker
-    function getIntegerCubeRoot(val) {
-      const sign = val < 0 ? -1 : 1;
-      const absVal = Math.abs(val);
-      const r = Math.round(Math.cbrt(absVal));
-      if (r * r * r === absVal) {
-        return sign * r;
+    // Floor cube root using integer arithmetic only.
+    function floorCubeRoot(value) {
+      let low = 0n;
+      let high = 1n;
+      while (high * high * high <= value) high *= 2n;
+      while (low + 1n < high) {
+        const middle = (low + high) / 2n;
+        if (middle * middle * middle <= value) low = middle;
+        else high = middle;
       }
-      return null;
+      return low;
+    }
+
+    function formatBigInt(value) {
+      return value.toLocaleString(document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-US');
+    }
+
+    function showLargeIntegerResult(value, i18n, resultArea) {
+      const negative = value < 0n;
+      const magnitude = negative ? -value : value;
+      const rootMagnitude = floorCubeRoot(magnitude);
+      const isPerfect = rootMagnitude * rootMagnitude * rootMagnitude === magnitude;
+      const root = negative ? -rootMagnitude : rootMagnitude;
+      const floorRoot = isPerfect ? root - 1n : (negative ? -(rootMagnitude + 1n) : rootMagnitude);
+      const ceilRoot = isPerfect ? root + 1n : (negative ? -rootMagnitude : rootMagnitude + 1n);
+      const lowerCube = floorRoot * floorRoot * floorRoot;
+      const upperCube = ceilRoot * ceilRoot * ceilRoot;
+      const lowerDistance = value - lowerCube;
+      const upperDistance = upperCube - value;
+      const nearest = lowerDistance <= upperDistance ? lowerCube : upperCube;
+      const shown = formatBigInt(value);
+      const rootShown = formatBigInt(root);
+      const exactStatus = isPerfect
+        ? (document.documentElement.lang === 'fr' ? 'est un cube parfait' : 'is a perfect cube')
+        : (document.documentElement.lang === 'fr' ? 'n’est pas un cube parfait' : 'is not a perfect cube');
+      const rootLine = isPerfect
+        ? `∛${shown} = ${rootShown}`
+        : `∛${shown} ${document.documentElement.lang === 'fr' ? 'est entre' : 'is between'} ${formatBigInt(floorRoot)} ${document.documentElement.lang === 'fr' ? 'et' : 'and'} ${formatBigInt(ceilRoot)}`;
+      resultArea.classList.add('has-result');
+      resultArea.classList.remove('error');
+      resultArea.innerHTML = `
+        <div class="result-filled">
+          <div class="calc-verdict-hero ${isPerfect ? 'calc-verdict-hero--yes' : 'calc-verdict-hero--no'}">
+            <div class="verdict-hero-content">
+              <span class="verdict-hero-pill">${isPerfect ? (i18n.verdictYesPill || 'VERIFIED PERFECT CUBE') : (i18n.verdictNoPill || 'NOT A PERFECT CUBE')}</span>
+              <h3 class="verdict-hero-title">${shown} ${exactStatus}</h3>
+              <p class="verdict-hero-subtitle">${rootLine}</p>
+            </div>
+          </div>
+          <div class="result-formula-card">
+            <div class="result-expression">${i18n.formulaTitle || 'Cube Root Verification Formula'}</div>
+            <div class="result-answer">${rootLine}</div>
+            <div class="result-proof-sub">${isPerfect ? `${rootShown} × ${rootShown} × ${rootShown} = ${shown}` : `${formatBigInt(lowerCube)} (${formatBigInt(floorRoot)}³) &lt; ${shown} &lt; ${formatBigInt(upperCube)} (${formatBigInt(ceilRoot)}³)`}</div>
+          </div>
+          <div class="pc-bounding-card">
+            <div class="pc-bounding-title">${i18n.nearestTitle || 'NEAREST BOUNDING PERFECT CUBES'}</div>
+            <div class="pc-bounding-formula"><span class="pc-bound-box">${formatBigInt(lowerCube)} (${formatBigInt(floorRoot)}³)</span><span>&lt;</span><span class="pc-bound-target">${shown}</span><span>&lt;</span><span class="pc-bound-box">${formatBigInt(upperCube)} (${formatBigInt(ceilRoot)}³)</span></div>
+            ${isPerfect ? '' : `<p class="pc-bounding-notes">${document.documentElement.lang === 'fr' ? 'Cube parfait le plus proche' : 'Nearest perfect cube'}: ${formatBigInt(nearest)}.</p>`}
+          </div>
+          <details class="result-steps" open><summary class="result-steps-header">${i18n.proofTitle || 'Proof & Verification Steps'}</summary><ol class="result-steps-list"><li class="result-step"><span class="result-step-num">1</span><span class="result-step-math">${shown} ${exactStatus}.</span></li><li class="result-step"><span class="result-step-num">2</span><span class="result-step-math">${rootLine}</span></li><li class="result-step"><span class="result-step-num">3</span><span class="result-step-math">${isPerfect ? `${rootShown}³ = ${shown}` : `${formatBigInt(lowerCube)} &lt; ${shown} &lt; ${formatBigInt(upperCube)}; ${document.documentElement.lang === 'fr' ? 'le cube le plus proche' : 'nearest cube'} = ${formatBigInt(nearest)}.`}</span></li></ol></details>
+        </div>`;
+      resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function checkPerfectCube() {
@@ -348,14 +401,27 @@ const widgetI18n = cubeWidgetI18n;
         return;
       }
 
-      const n = /^[+-]?\d+(?:[.,]\d+)?$/.test(rawVal) ? Number(rawVal.replace(',', '.')) : NaN;
-      if (!Number.isSafeInteger(n) || Math.abs(n) > 1e12) {
-        showError(document.documentElement.lang === 'fr' ? 'Saisissez un entier compris entre −1 000 000 000 000 et 1 000 000 000 000.' : 'Enter a whole number from −1,000,000,000,000 to 1,000,000,000,000.');
+      if (/^[+-]?\d+[.,]\d+$/.test(rawVal) && !/^[+-]?\d+[.,]0+$/.test(rawVal)) {
+        showError(document.documentElement.lang === 'fr' ? 'Saisissez un nombre entier.' : 'Enter a whole number.');
+        return;
+      }
+      const integerText = rawVal.replace(/[.,]0+$/, '');
+      if (!/^[+-]?\d+$/.test(integerText)) {
+        showError(document.documentElement.lang === 'fr' ? 'Saisissez un entier valide.' : 'Enter a valid whole number.');
         return;
       }
 
-      const intRoot = getIntegerCubeRoot(n);
-      const isPerfect = intRoot !== null;
+      let nBig;
+      try { nBig = BigInt(integerText); } catch { showError(document.documentElement.lang === 'fr' ? 'Saisissez un entier valide.' : 'Enter a valid whole number.'); return; }
+      if (nBig > 1000000000000n || nBig < -1000000000000n) {
+        showLargeIntegerResult(nBig, i18n, resultArea);
+        return;
+      }
+      const n = Number(nBig);
+
+      const rootMagnitude = floorCubeRoot(nBig < 0n ? -nBig : nBig);
+      const isPerfect = rootMagnitude * rootMagnitude * rootMagnitude === (nBig < 0n ? -nBig : nBig);
+      const intRoot = isPerfect ? Number(nBig < 0n ? -rootMagnitude : rootMagnitude) : null;
 
       // Real decimal cube root
       const realCbrt = n < 0 ? -Math.cbrt(Math.abs(n)) : Math.cbrt(n);
@@ -506,10 +572,10 @@ const widgetI18n = cubeWidgetI18n;
         `;
       } else {
         // NO - NOT A PERFECT CUBE
-        const floorRoot = Math.floor(realCbrt);
-        const ceilRoot = Math.ceil(realCbrt);
-        const lowerCube = floorRoot * floorRoot * floorRoot;
-        const higherCube = ceilRoot * ceilRoot * ceilRoot;
+        const floorRoot = nBig < 0n ? -Number(rootMagnitude + 1n) : Number(rootMagnitude);
+        const ceilRoot = nBig < 0n ? -Number(rootMagnitude) : Number(rootMagnitude + 1n);
+        const lowerCube = Number(BigInt(floorRoot) ** 3n);
+        const higherCube = Number(BigInt(ceilRoot) ** 3n);
         const distLower = Math.abs(n - lowerCube);
         const distHigher = Math.abs(higherCube - n);
         const closestCube = distLower <= distHigher ? lowerCube : higherCube;
@@ -558,6 +624,7 @@ const widgetI18n = cubeWidgetI18n;
                 <span style="color:var(--text-muted);font-weight:700;">&lt;</span>
                 <span class="pc-bound-box">${formatNumber(higherCube)} <small style="opacity:0.75;">(${ceilRoot}³)</small></span>
               </div>
+              <p class="pc-bounding-notes">${document.documentElement.lang === 'fr' ? 'Cube parfait le plus proche' : 'Nearest perfect cube'}: ${formatNumber(closestCube)} (${document.documentElement.lang === 'fr' ? 'distance' : 'distance'} ${formatNumber(closestDist)}).</p>
             </div>
 
             <!-- Breakdown Grid (Balanced 3x2) -->
@@ -573,7 +640,7 @@ const widgetI18n = cubeWidgetI18n;
               <span class="result-summary-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </span>
-              <span>${(i18n.summaryNo || '{n} sits between {lowerCube} ({lower}³) and {higherCube} ({higher}³). Since there is no whole integer between {lower} and {higher}, {n} cannot be a perfect cube.').replace('{n}', formatNumber(n)).replace('{lowerCube}', formatNumber(lowerCube)).replace('{lower}', floorRoot).replace('{higherCube}', formatNumber(higherCube)).replace('{higher}', ceilRoot)}</span>
+              <span>${(i18n.summaryNo || '{n} sits between {lowerCube} ({lower}³) and {higherCube} ({higher}³). Since there is no whole integer between {lower} and {higher}, {n} cannot be a perfect cube.').replaceAll('{n}', formatNumber(n)).replaceAll('{lowerCube}', formatNumber(lowerCube)).replaceAll('{lower}', floorRoot).replaceAll('{higherCube}', formatNumber(higherCube)).replaceAll('{higher}', ceilRoot)}</span>
             </div>
 
             <details class="result-steps" open>
