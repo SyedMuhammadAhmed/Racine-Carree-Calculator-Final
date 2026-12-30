@@ -1,0 +1,120 @@
+[
+  {
+    "width": 1440,
+    "results": [
+      {
+        "input": "72",
+        "answer": "8,48528137424",
+        "decimal": null,
+        "error": null
+      },
+      {
+        "input": "9/16",
+        "answer": "3/4",
+        "decimal": "Valeur décimale: = 0,75",
+        "error": null
+      },
+      {
+        "input": "2/3",
+        "answer": "√6/3",
+        "decimal": "Valeur décimale: ≈ 0,816496580928",
+        "error": null
+      },
+      {
+        "input": "2,25",
+        "answer": "1,5",
+        "decimal": null,
+        "error": null
+      },
+      {
+        "input": "2.25",
+        "answer": "1,5",
+        "decimal": null,
+        "error": null
+      },
+      {
+        "input": "-16",
+        "answer": "4i",
+        "decimal": null,
+        "error": null
+      },
+      {
+        "input": "1/0",
+        "answer": null,
+        "decimal": null,
+        "error": "Le dénominateur d’une fraction ne peut pas être nul."
+      },
+      {
+        "input": "",
+        "answer": null,
+        "decimal": null,
+        "error": "Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+      },
+      {
+        "input": "lettres",
+        "answer": null,
+        "decimal": null,
+        "error": "Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "results": [
+      {
+        "input": "72",
+        "answer": "8,48528137424",
+        "decimal": null,
+        "error": null
+      },
+      {
+        "input": "9/16",
+        "answer": "3/4",
+        "decimal": "Valeur décimale: = 0,75",
+        "error": null
+      },
+      {
+        "input": "2/3",
+        "answer": "√6/3",
+        "decimal": "Valeur décimale: ≈ 0,816496580928",
+        "error": null
+      },
+      {
+        "input": "2,25",
+        "answer": "1,5",
+        "decimal": null,
+        "error": null
+      },
+      {
+        "input": "2.25",
+        "answer": "1,5",
+        "decimal": null,
+        "error": null
+      },
+      {
+        "input": "-16",
+        "answer": "4i",
+        "decimal": null,
+        "error": null
+      },
+      {
+        "input": "1/0",
+        "answer": null,
+        "decimal": null,
+        "error": "Le dénominateur d’une fraction ne peut pas être nul."
+      },
+      {
+        "input": "",
+        "answer": null,
+        "decimal": null,
+        "error": "Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+      },
+      {
+        "input": "lettres",
+        "answer": null,
+        "decimal": null,
+        "error": "Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+      }
+    ]
+  }
+]
