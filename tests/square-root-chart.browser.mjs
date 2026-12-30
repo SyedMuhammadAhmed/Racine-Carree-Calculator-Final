@@ -97,20 +97,26 @@ try {
   assert.equal(reversed[0][0], '10');
   assert.equal(reversed.at(-1)[0], '34');
   assert.equal(await page.$eval('#rangeEnd', element => element.value), '34');
+  assert.equal(await page.$eval('#chartInputNotice', element => element.hidden), false);
+  assert.match(await page.$eval('#chartInputNotice', element => element.textContent), /End number changed to 34/);
   const zeroStep = await generate('1', '3', '0');
   assert.deepEqual(zeroStep.map(row => row[0]), ['1', '2', '3']);
   assert.equal(await page.$eval('#rangeStep', element => element.value), '1');
+  assert.match(await page.$eval('#chartInputNotice', element => element.textContent), /Step changed to 1/);
   const negativeStart = await generate('-2', '3', '1');
   assert.deepEqual(negativeStart.map(row => row[0]), ['1', '2', '3']);
   assert.equal(await page.$eval('#rangeStart', element => element.value), '1');
+  assert.match(await page.$eval('#chartInputNotice', element => element.textContent), /Start number changed to 1/);
   const emptyStart = await generate('', '3', '1');
   assert.deepEqual(emptyStart.map(row => row[0]), ['1', '2', '3']);
   assert.equal(await page.$eval('#rangeStart', element => element.value), '1');
+  assert.match(await page.$eval('#chartInputNotice', element => element.textContent), /Start number changed to 1/);
 
   await page.evaluate(() => { window.print = () => { window.__printCalled = true; }; });
   await page.locator('#printChartBtn').click();
   assert.equal(await page.evaluate(() => window.__printCalled), true, 'print button invokes window.print');
   await generate('1', '3');
+  assert.equal(await page.$eval('#chartInputNotice', element => element.hidden), true, 'notice clears on valid input');
   await page.locator('#copyCsvBtn').click();
   await new Promise(resolve => setTimeout(resolve, 300));
   const copyStatus = await page.evaluate(() => ({ label: document.querySelector('#copyCsvBtn span').textContent, clipboard: typeof navigator.clipboard }));
@@ -124,6 +130,7 @@ try {
   await page.locator('#rangeEnd').fill('100');
   await page.locator('#rangeStep').fill('1');
   await page.locator('#generateChartBtn').click();
+  await new Promise(resolve => setTimeout(resolve, 2200));
   await page.addStyleTag({ content: '.seo-article .article-section{content-visibility:visible!important;contain-intrinsic-size:auto!important}' });
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: 'artifacts/square-root-chart-desktop.png', fullPage: true });
