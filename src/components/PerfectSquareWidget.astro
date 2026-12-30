@@ -287,6 +287,66 @@ const squareWidgetI18n = getSquareWidgetI18n(lang);
       return document.documentElement.lang === 'fr' ? num.toString().replace('.', ',') : num.toString();
     }
 
+    function formatBigInt(value) {
+      return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
+    }
+
+    function integerSquareRoot(value) {
+      if (value < 0n) throw new RangeError('Square root is undefined for negative integers.');
+      if (value < 2n) return value;
+      let estimate = value;
+      let next = (estimate + 1n) >> 1n;
+      while (next < estimate) {
+        estimate = next;
+        next = (estimate + value / estimate) >> 1n;
+      }
+      return estimate;
+    }
+
+    function renderLargeInteger(value, i18n, resultArea) {
+      const isNegative = value < 0n;
+      const magnitude = isNegative ? -value : value;
+      const lowerRoot = integerSquareRoot(magnitude);
+      const lowerSquare = lowerRoot * lowerRoot;
+      const isPerfect = !isNegative && lowerSquare === magnitude;
+      const upperRoot = lowerRoot + 1n;
+      const upperSquare = upperRoot * upperRoot;
+      const shown = formatBigInt(value);
+      const shownRoot = formatBigInt(lowerRoot);
+      const pill = isPerfect ? (i18n.verdictYesPill || 'VERIFIED PERFECT SQUARE') : (i18n.verdictNoPill || 'NOT A PERFECT SQUARE');
+      const title = isPerfect
+        ? (i18n.verdictYesTitle || 'YES! {n} is a Perfect Square!').replace('{n}', shown)
+        : (i18n.verdictNoTitle || 'NO, {n} is NOT a Perfect Square').replace('{n}', shown);
+      const subtitle = isPerfect
+        ? (i18n.verdictYesSub || 'Exact integer root: √{n} = {root}').replace('{n}', shown).replace('{root}', shownRoot)
+        : isNegative
+          ? 'Negative numbers are not perfect squares.'
+          : `√${shown} lies between ${shownRoot} and ${formatBigInt(upperRoot)}.`;
+      const formula = isPerfect
+        ? `√${shown} = ${shownRoot}; ${shownRoot} × ${shownRoot} = ${shown}`
+        : isNegative
+          ? `√${shown} has no real value.`
+          : `${formatBigInt(lowerSquare)} = ${shownRoot}² < ${shown} < ${formatBigInt(upperSquare)} = ${formatBigInt(upperRoot)}²`;
+
+      resultArea.classList.add('has-result');
+      resultArea.classList.toggle('error', isNegative);
+      resultArea.innerHTML = `
+        <div class="result-filled">
+          <div class="calc-verdict-hero ${isPerfect ? 'calc-verdict-hero--yes' : 'calc-verdict-hero--no'}">
+            <div class="verdict-hero-content">
+              <span class="verdict-hero-pill ${isPerfect ? 'verdict-hero-pill--yes' : 'verdict-hero-pill--no'}">${pill}</span>
+              <h3 class="verdict-hero-title">${title}</h3>
+              <p class="verdict-hero-subtitle">${subtitle}</p>
+            </div>
+          </div>
+          <div class="result-formula-card">
+            <div class="result-expression">${i18n.formulaTitle || 'Square Root Verification'}</div>
+            <div class="result-answer"><span>${formula}</span></div>
+          </div>
+          ${!isPerfect && !isNegative ? `<div class="ps-bounding-card"><div class="ps-bounding-title">${i18n.nearestTitle || 'NEAREST BOUNDING PERFECT SQUARES'}</div><div class="ps-bounding-formula"><span class="ps-bound-box">${formatBigInt(lowerSquare)} (${shownRoot}²)</span><span aria-hidden="true">&lt;</span><span class="ps-bound-target">${shown}</span><span aria-hidden="true">&lt;</span><span class="ps-bound-box">${formatBigInt(upperSquare)} (${formatBigInt(upperRoot)}²)</span></div></div>` : ''}
+        </div>`;
+    }
+
     function getSimplifiedRadical(val) {
       if (val <= 1 || !Number.isInteger(val)) return null;
       const factors = primeFactorize(val);
@@ -333,11 +393,27 @@ const squareWidgetI18n = getSquareWidgetI18n(lang);
         return;
       }
 
-      const n = /^[+-]?\d+(?:[.,]\d+)?$/.test(rawVal) ? Number(rawVal.replace(',', '.')) : NaN;
-      if (!Number.isSafeInteger(n) || Math.abs(n) > 1e12) {
-        showError(document.documentElement.lang === 'fr' ? 'Saisissez un entier compris entre −1 000 000 000 000 et 1 000 000 000 000.' : 'Enter a whole number from −1,000,000,000,000 to 1,000,000,000,000.');
+      const wholeNumberMatch = rawVal.match(/^([+-]?\d+)(?:[.,](\d+))?$/);
+      if (!wholeNumberMatch) {
+        showError(document.documentElement.lang === 'fr' ? 'Saisissez un nombre entier.' : 'Enter a whole number.');
         return;
       }
+      if (wholeNumberMatch[2] && /[1-9]/.test(wholeNumberMatch[2])) {
+        resultArea.classList.add('has-result');
+        resultArea.classList.remove('error');
+        resultArea.innerHTML = `<div class="result-filled"><div class="calc-verdict-hero calc-verdict-hero--no"><div class="verdict-hero-content"><span class="verdict-hero-pill verdict-hero-pill--no">NOT A PERFECT SQUARE</span><h3 class="verdict-hero-title">${rawVal} is not a perfect square</h3><p class="verdict-hero-subtitle">A perfect square is a whole number. ${rawVal} is not a whole number.</p></div></div></div>`;
+        resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+      let nBig;
+      try { nBig = BigInt(wholeNumberMatch[1]); } catch { showError(document.documentElement.lang === 'fr' ? 'Saisissez un nombre entier valide.' : 'Enter a valid whole number.'); return; }
+      const magnitudeBig = nBig < 0n ? -nBig : nBig;
+      if (magnitudeBig > 1000000000000n) {
+        renderLargeInteger(nBig, i18n, resultArea);
+        resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+      const n = Number(nBig);
 
       // Negative number case
       if (n < 0) {
@@ -418,8 +494,9 @@ const squareWidgetI18n = getSquareWidgetI18n(lang);
       }
 
       // Check if perfect square
-      const root = Math.sqrt(n);
-      const isPerfect = Number.isInteger(root);
+      const rootBig = integerSquareRoot(nBig);
+      const root = Number(rootBig);
+      const isPerfect = rootBig * rootBig === nBig;
 
       // Prime Factorization
       const factors = primeFactorize(n);
