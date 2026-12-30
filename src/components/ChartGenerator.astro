@@ -4,14 +4,17 @@ import { getChartWidgetI18n } from '../data/i18n/widgetI18n';
 
 interface Props {
   lang?: string;
+  initialStart?: number;
+  initialEnd?: number;
+  autoGenerate?: boolean;
 }
 
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', initialStart = 1, initialEnd = 25, autoGenerate = false } = Astro.props;
 const t = await useTranslations(lang);
 const chartWidgetI18n = getChartWidgetI18n(lang);
 ---
 
-<div class="calc-panel active" id="panelChartGenerator" data-calc="chart-generator" data-i18n={JSON.stringify(chartWidgetI18n)}>
+<div class="calc-panel active" id="panelChartGenerator" data-calc="chart-generator" data-auto-generate={autoGenerate ? 'true' : 'false'} data-i18n={JSON.stringify(chartWidgetI18n)}>
   <article class="calc-widget chart-generator-widget">
     <header class="calc-widget-head">
       <span class="calc-widget-symbol" aria-hidden="true">
@@ -32,9 +35,9 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
       <div class="chart-presets-wrap">
         <span class="chart-presets-label">{t('chart.calc.quickPresets', 'Quick Presets:')}</span>
         <div class="chart-presets-chips" role="group" aria-label="Preset chart ranges">
-          <button type="button" class="preset-chip active" data-start="1" data-end="25" data-step="1">1 – 25</button>
+          <button type="button" class:list={['preset-chip', { active: initialStart === 1 && initialEnd === 25 }]} data-start="1" data-end="25" data-step="1">1 – 25</button>
           <button type="button" class="preset-chip" data-start="1" data-end="50" data-step="1">1 – 50</button>
-          <button type="button" class="preset-chip" data-start="1" data-end="100" data-step="1">1 – 100</button>
+          <button type="button" class:list={['preset-chip', { active: initialStart === 1 && initialEnd === 100 }]} data-start="1" data-end="100" data-step="1">1 – 100</button>
           <button type="button" class="preset-chip" data-start="101" data-end="200" data-step="1">101 – 200</button>
           <button type="button" class="preset-chip" data-start="1" data-end="1000" data-step="1" data-filter="perfect">{chartWidgetI18n.presetPerfectSquares}</button>
           <button type="button" class="preset-chip" data-start="0" data-end="5" data-step="0.25">{chartWidgetI18n.presetDecimals}</button>
@@ -53,7 +56,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
               </span>
             </div>
             <div class="input-wrapper">
-              <input type="text" inputmode="decimal" id="rangeStart" class="calc-input" value="1" placeholder="1" aria-label="Start number">
+              <input type="text" inputmode="decimal" id="rangeStart" class="calc-input" value={initialStart} placeholder="1" aria-label="Start number">
             </div>
           </div>
 
@@ -66,7 +69,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
               </span>
             </div>
             <div class="input-wrapper">
-              <input type="text" inputmode="decimal" id="rangeEnd" class="calc-input" value="25" placeholder="25" aria-label="End number">
+              <input type="text" inputmode="decimal" id="rangeEnd" class="calc-input" value={initialEnd} placeholder={String(initialEnd)} aria-label="End number">
             </div>
           </div>
 
@@ -770,9 +773,18 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
       let step = decimal(stepInput.value);
       const precision = precInput ? precInput.value : '3';
 
-      if (!Number.isFinite(start) || start < 0 || start > 10000) start = 1;
-      if (!Number.isFinite(end) || end < start || end > 10000) end = Math.min(start + 24, 10000);
-      if (!Number.isFinite(step) || step < 0.001 || step > 500) step = 1;
+      if (!Number.isFinite(start) || start < 0 || start > 10000) {
+        start = 1;
+        startInput.value = '1';
+      }
+      if (!Number.isFinite(end) || end < start || end > 10000) {
+        end = Math.min(start + 24, 10000);
+        endInput.value = String(end);
+      }
+      if (!Number.isFinite(step) || step < 0.001 || step > 500) {
+        step = 1;
+        stepInput.value = '1';
+      }
 
       // Limit max rows to 1,000 for safety and performance
       const totalSteps = Math.floor((end - start) / step) + 1;
@@ -998,14 +1010,32 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
           csvLines.push('"' + r.numStr + '","' + r.rootStr + '","' + r.radicalStr + '","' + r.squaredStr + '","' + typeStr + '"');
         });
         const csvContent = csvLines.join('\n');
-        navigator.clipboard.writeText(csvContent).then(() => {
+        const copyWithFallback = () => {
+          const textarea = document.createElement('textarea');
+          textarea.value = csvContent;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand('copy');
+          textarea.remove();
+          if (!copied) throw new Error('Copy command was not accepted');
+        };
+        const copyPromise = navigator.clipboard?.writeText
+          ? navigator.clipboard.writeText(csvContent).catch(copyWithFallback)
+          : Promise.resolve().then(copyWithFallback);
+        copyPromise.then(() => {
           const span = copyCsvBtn.querySelector('span');
           if (span) {
             const orig = span.textContent;
-            span.textContent = i18n.copiedCsv || 'Copied CSV!';
+            span.textContent = i18n.copiedMsg || 'Copied CSV!';
             setTimeout(() => { span.textContent = orig; }, 2000);
           }
-        }).catch(() => {});
+        }).catch(() => {
+          const span = copyCsvBtn.querySelector('span');
+          if (span) span.textContent = i18n.copyFailed || 'Copy failed';
+        });
       });
     }
 
@@ -1023,5 +1053,10 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
         if (e.key === 'Enter') generateChart();
       });
     });
+
+    const panel = document.getElementById('panelChartGenerator');
+    if (panel && panel.dataset.autoGenerate === 'true') {
+      generateChart();
+    }
   })();
 </script>
