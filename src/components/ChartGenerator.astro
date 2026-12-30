@@ -12,6 +12,8 @@ interface Props {
 const { lang = 'en', initialStart = 1, initialEnd = 25, autoGenerate = false } = Astro.props;
 const t = await useTranslations(lang);
 const chartWidgetI18n = getChartWidgetI18n(lang);
+const isFrench = lang === 'fr';
+const label = (fr: string, en: string) => isFrench ? fr : en;
 ---
 
 <div class="calc-panel active" id="panelChartGenerator" data-calc="chart-generator" data-auto-generate={autoGenerate ? 'true' : 'false'} data-i18n={JSON.stringify(chartWidgetI18n)}>
@@ -33,8 +35,8 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
     <div class="calc-widget-flow">
       <!-- ── Preset Ranges ── -->
       <div class="chart-presets-wrap">
-        <span class="chart-presets-label">{t('chart.calc.quickPresets', 'Quick Presets:')}</span>
-        <div class="chart-presets-chips" role="group" aria-label="Preset chart ranges">
+        <span class="chart-presets-label">{isFrench ? 'Plages rapides :' : t('chart.calc.quickPresets', 'Quick Presets:')}</span>
+        <div class="chart-presets-chips" role="group" aria-label={label('Plages prédéfinies', 'Preset chart ranges')}>
           <button type="button" class:list={['preset-chip', { active: initialStart === 1 && initialEnd === 25 }]} data-start="1" data-end="25" data-step="1">1 – 25</button>
           <button type="button" class="preset-chip" data-start="1" data-end="50" data-step="1">1 – 50</button>
           <button type="button" class:list={['preset-chip', { active: initialStart === 1 && initialEnd === 100 }]} data-start="1" data-end="100" data-step="1">1 – 100</button>
@@ -45,51 +47,51 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
       </div>
 
       <!-- ── Range & Generation Inputs ── -->
-      <section class="calc-step chart-controls-step" aria-label="Range configuration controls">
+      <section class="calc-step chart-controls-step" aria-label={label('Réglage des paramètres', 'Range configuration controls')}>
         <div class="chart-controls-grid">
           <div class="input-group">
             <div class="calc-tooltip">
               <label class="input-label" for="rangeStart">{t('chart.calc.startRange', 'Start Number (From)')}</label>
-              <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label="Start number instructions" aria-describedby="rangeStart-tooltip">
+              <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label={label('Aide sur le nombre de départ', 'Start number instructions')} aria-describedby="rangeStart-tooltip">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <span class="tooltip-text" id="rangeStart-tooltip" role="tooltip">{chartWidgetI18n.startTooltip}</span>
               </span>
             </div>
             <div class="input-wrapper">
-              <input type="text" inputmode="decimal" id="rangeStart" class="calc-input" value={initialStart} placeholder="1" aria-label="Start number">
+              <input type="text" inputmode="decimal" id="rangeStart" class="calc-input" value={initialStart} placeholder="1" aria-label={label('Nombre de départ', 'Start number')}>
             </div>
           </div>
 
           <div class="input-group">
             <div class="calc-tooltip">
               <label class="input-label" for="rangeEnd">{t('chart.calc.endRange', 'End Number (To)')}</label>
-              <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label="End number instructions" aria-describedby="rangeEnd-tooltip">
+              <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label={label('Aide sur le nombre de fin', 'End number instructions')} aria-describedby="rangeEnd-tooltip">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <span class="tooltip-text" id="rangeEnd-tooltip" role="tooltip">{chartWidgetI18n.endTooltip}</span>
               </span>
             </div>
             <div class="input-wrapper">
-              <input type="text" inputmode="decimal" id="rangeEnd" class="calc-input" value={initialEnd} placeholder={String(initialEnd)} aria-label="End number">
+              <input type="text" inputmode="decimal" id="rangeEnd" class="calc-input" value={initialEnd} placeholder={String(initialEnd)} aria-label={label('Nombre de fin', 'End number')}>
             </div>
           </div>
 
           <div class="input-group">
             <div class="calc-tooltip">
               <label class="input-label" for="rangeStep">{chartWidgetI18n.stepLabel}</label>
-              <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label="Step instructions" aria-describedby="rangeStep-tooltip">
+              <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label={label('Aide sur le pas', 'Step instructions')} aria-describedby="rangeStep-tooltip">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <span class="tooltip-text" id="rangeStep-tooltip" role="tooltip">{chartWidgetI18n.stepTooltip}</span>
               </span>
             </div>
             <div class="input-wrapper">
-              <input type="text" inputmode="decimal" id="rangeStep" class="calc-input" value="1" placeholder="1" aria-label="Step increment">
+              <input type="text" inputmode="decimal" id="rangeStep" class="calc-input" value="1" placeholder="1" aria-label={label('Pas', 'Step increment')}>
             </div>
           </div>
 
           <div class="input-group">
             <div class="calc-tooltip">
               <label class="input-label" for="rangePrecision">{chartWidgetI18n.precisionLabel}</label>
-              <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label="Precision instructions" aria-describedby="rangePrecision-tooltip">
+              <span class="calc-tooltip-icon" role="button" tabindex="0" aria-label={label('Aide sur la précision', 'Precision instructions')} aria-describedby="rangePrecision-tooltip">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <span class="tooltip-text" id="rangePrecision-tooltip" role="tooltip">{chartWidgetI18n.precisionTooltip}</span>
               </span>
@@ -108,7 +110,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
           <!-- Optional Perfect Squares Only Toggle -->
           <div class="input-group chart-toggle-group" style="grid-column: 1 / -1;">
             <label class="chart-toggle-control" for="togglePerfectOnly">
-              <input type="checkbox" id="togglePerfectOnly" class="chart-toggle-input" aria-label="Toggle perfect squares only">
+              <input type="checkbox" id="togglePerfectOnly" class="chart-toggle-input" aria-label={label('Afficher uniquement les carrés parfaits', 'Toggle perfect squares only')}>
               <span class="chart-toggle-text">
                 <span class="chart-toggle-title">{chartWidgetI18n.perfectOnly}</span>
                 <span class="chart-toggle-sub">{chartWidgetI18n.perfectOnlySub}</span>
@@ -119,8 +121,8 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
       </section>
 
       <!-- ── Primary Action Button ── -->
-      <section class="calc-step calc-step--action" aria-label="Generate action">
-        <button class="btn-calc-primary" id="generateChartBtn" type="button" aria-label="Generate Square Root Table">
+      <section class="calc-step calc-step--action" aria-label={label('Génération', 'Generate action')}>
+        <button class="btn-calc-primary" id="generateChartBtn" type="button" aria-label={label('Générer la table des racines carrées', 'Generate Square Root Table')}>
           <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="23 4 23 10 17 10"/>
             <polyline points="1 20 1 14 7 14"/>
@@ -135,7 +137,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
       <!-- ── Results Area (Hidden until user clicks Generate) ── -->
       <div class="chart-results-wrapper" id="chartResultsWrapper" style="display: none;">
         <!-- Statistics Strip -->
-        <div class="chart-stats-grid" id="chartStatsGrid" aria-label="Table summary statistics">
+        <div class="chart-stats-grid" id="chartStatsGrid" aria-label={label('Résumé de la table', 'Table summary statistics')}>
           <div class="chart-stat-card">
             <span class="chart-stat-icon" aria-hidden="true">🔢</span>
             <div class="chart-stat-info">
@@ -168,9 +170,9 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
 
         <!-- Table Toolbar (Filter, Search, Export) -->
         <div class="chart-toolbar">
-          <div class="chart-filter-pills" role="tablist" aria-label="Filter rows">
+          <div class="chart-filter-pills" role="tablist" aria-label={label('Filtrer les lignes', 'Filter rows')}>
             <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
-              {t('chart.calc.filterAll', 'All')} (<span id="filterAllCount">0</span>)
+              {isFrench ? 'Toutes' : t('chart.calc.filterAll', 'All')} (<span id="filterAllCount">0</span>)
             </button>
             <button type="button" class="filter-pill" data-filter="perfect" role="tab" aria-selected="false">
               {chartWidgetI18n.statSquares} (<span id="filterPerfectCount">0</span>)
@@ -185,15 +187,15 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
               <svg class="chart-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
-              <input type="text" id="chartSearchInput" class="chart-search-input" placeholder={chartWidgetI18n.searchPlaceholder} aria-label="Search within table">
+              <input type="text" id="chartSearchInput" class="chart-search-input" placeholder={chartWidgetI18n.searchPlaceholder} aria-label={label('Rechercher dans la table', 'Search within table')}>
             </div>
 
             <div class="chart-export-btns">
-              <button type="button" class="btn-chart-action" id="copyCsvBtn" title="Copy table as CSV (spreadsheet format)">
+              <button type="button" class="btn-chart-action" id="copyCsvBtn" title={label('Copier la table au format CSV', 'Copy table as CSV (spreadsheet format)')}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span>{chartWidgetI18n.btnCopy}</span>
               </button>
-              <button type="button" class="btn-chart-action" id="printChartBtn" title="Print or save as PDF">
+              <button type="button" class="btn-chart-action" id="printChartBtn" title={label('Imprimer ou enregistrer en PDF', 'Print or save as PDF')}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                 <span>{chartWidgetI18n.btnPrint}</span>
               </button>
@@ -202,7 +204,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
         </div>
 
         <!-- Generated Table Output -->
-        <section class="calc-step calc-step--results chart-table-step" aria-label="Generated table results">
+        <section class="calc-step calc-step--results chart-table-step" aria-label={label('Résultats de la table générée', 'Generated table results')}>
           <div class="table-scroll-wrapper table-scroll-wrapper--large chart-table-container" id="chartTableContainer">
             <div class="table-scroll-hint">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M18 13l-6 6-6-6"/></svg>
@@ -212,7 +214,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
               <thead>
                 <tr>
                   <th scope="col">{chartWidgetI18n.colNumber}</th>
-                  <th scope="col">{t('chart.table.colRoot', 'Square Root (√n)')}</th>
+                  <th scope="col">{isFrench ? 'Racine carrée (√n)' : t('chart.table.colRoot', 'Square Root (√n)')}</th>
                   <th scope="col">{chartWidgetI18n.colExact}</th>
                   <th scope="col">{chartWidgetI18n.colDecimal}</th>
                   <th scope="col">{chartWidgetI18n.colType}</th>
@@ -814,7 +816,9 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
       // Limit max rows to 1,000 for safety and performance
       const totalSteps = Math.floor((end - start) / step) + 1;
       if (totalSteps > 1000) {
-        alert('Range exceeds 1,000 items. Adjusting end number to maintain optimal performance.');
+        alert(document.documentElement.lang === 'fr'
+          ? 'La plage dépasse 1 000 éléments. Le nombre de fin a été ajusté pour limiter le tableau.'
+          : 'Range exceeds 1,000 items. Adjusting end number to maintain optimal performance.');
         end = start + step * 999;
         endInput.value = end;
       }
@@ -1027,12 +1031,11 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
           i18n.csvHeaderSquared || 'Squared (n²)',
           i18n.csvHeaderType || 'Type'
         ];
-        const csvLines = [headers.join(',')];
-        currentRows.forEach(r => {
+        const separator = document.documentElement.lang === 'fr' ? ';' : ',';
+        const csvContent = [headers, ...currentRows.map(r => {
           const typeStr = r.isPerfect ? (i18n.csvTypePerfect || 'Perfect Square') : (i18n.csvTypeIrrational || 'Irrational');
-          csvLines.push('"' + r.numStr + '","' + r.rootStr + '","' + r.radicalStr + '","' + r.squaredStr + '","' + typeStr + '"');
-        });
-        const csvContent = csvLines.join('\n');
+          return [r.numStr, r.rootStr, r.radicalStr, r.squaredStr, typeStr].map(value => '"' + String(value).replaceAll('"', '""') + '"');
+        })].map(row => row.join(separator)).join('\n');
         const copyWithFallback = () => {
           const textarea = document.createElement('textarea');
           textarea.value = csvContent;
@@ -1057,7 +1060,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
           }
         }).catch(() => {
           const span = copyCsvBtn.querySelector('span');
-          if (span) span.textContent = i18n.copyFailed || 'Copy failed';
+          if (span) span.textContent = i18n.copyFailed || (document.documentElement.lang === 'fr' ? 'Échec de la copie.' : 'Copy failed');
         });
       });
     }

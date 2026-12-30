@@ -853,7 +853,7 @@ export const CHART_EXTENDED: Record<string, ChartExtendedI18n> = {
     startTooltip: "La valeur minimale de votre tableau (ex. 1, 0 ou 100).",
     endTooltip: "La valeur maximale de votre tableau (jusqu'à 1 000 éléments par génération).",
     stepLabel: "Incrément (Pas)",
-    stepTooltip: "Intervalle entre nombres consécutifs (ex. 1 pour entiers, 0.5 pour demi-pas).",
+    stepTooltip: "Intervalle entre nombres consécutifs (ex. 1 pour entiers, 0,5 pour demi-pas).",
     precisionLabel: "Précision décimale",
     precisionTooltip: "Nombre de décimales affichées pour les racines irrationnelles.",
     decimalsWord: "Décimales",

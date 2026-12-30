@@ -1,0 +1,120 @@
+---
+const staticRows = Array.from({ length: 100 }, (_, index) => {
+  const number = index + 1;
+  return { number, root: Math.sqrt(number).toFixed(3).replace('.', ',') };
+});
+
+const benchmarks = [
+  { number: 100, simplified: '10' },
+  { number: 200, simplified: '10√2' },
+  { number: 300, simplified: '10√3' },
+  { number: 400, simplified: '20' },
+  { number: 500, simplified: '10√5' },
+  { number: 600, simplified: '10√6' },
+  { number: 700, simplified: '10√7' },
+  { number: 800, simplified: '20√2' },
+  { number: 900, simplified: '30' },
+  { number: 1000, simplified: '10√10' },
+].map((row) => ({ ...row, root: Math.sqrt(row.number).toFixed(3).replace('.', ',') }));
+
+interface Props {
+  faqs: Array<{ question: string; answer: string }>;
+}
+const { faqs } = Astro.props;
+---
+
+<article class="seo-article square-root-chart-article" id="chart-guide">
+  <section class="article-section" id="section-table-1-to-100">
+    <div class="article-container">
+      <h2 class="article-h2">Table des racines carrées de 1 à 100</h2>
+      <p class="article-lead">Les valeurs non entières sont arrondies à trois décimales.</p>
+      <div class="table-scroll-wrapper chart-static-table-wrap">
+        <table class="data-table data-table--reference" id="squareRootStaticTableFr">
+          <thead><tr><th scope="col">Nombre</th><th scope="col">Racine carrée</th></tr></thead>
+          <tbody>
+            {staticRows.map(({ number, root }) => <tr><td>{number}</td><td>{root}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-section" id="section-how-to-use">
+    <div class="article-container">
+      <h2 class="article-h2">Comment créer votre table</h2>
+      <ol class="chart-article-list">
+        <li>Saisissez le nombre de départ et le nombre de fin.</li>
+        <li>Choisissez le pas et le nombre de décimales.</li>
+        <li>Cliquez sur le bouton de génération.</li>
+        <li>Copiez ou imprimez la table.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="article-section" id="section-read-chart">
+    <div class="article-container">
+      <h2 class="article-h2">Comment lire la table</h2>
+      <p>Cherchez votre nombre dans la première colonne. Sa racine carrée est sur la même ligne.</p>
+      <p>Par exemple, à la ligne 50, on lit 7,071. Donc √50 ≈ 7,071.</p>
+      <p>Un <strong>carré parfait</strong>, comme 49, a une racine carrée entière. La racine carrée des autres nombres entiers est irrationnelle : la table donne une valeur approchée.</p>
+    </div>
+  </section>
+
+  <section class="article-section" id="section-estimate-root">
+    <div class="article-container">
+      <h2 class="article-h2">Encadrer une racine entre deux carrés</h2>
+      <ul class="chart-article-list chart-article-list--bullets">
+        <li>25 &lt; 27 &lt; 36</li>
+        <li>donc √25 &lt; √27 &lt; √36</li>
+        <li>donc <strong>5 &lt; √27 &lt; 6</strong></li>
+      </ul>
+      <p>La table donne √27 ≈ 5,196.</p>
+    </div>
+  </section>
+
+  <section class="article-section" id="section-range-1000">
+    <div class="article-container">
+      <h2 class="article-h2">Racines carrées de 100 à 1000</h2>
+      <div class="table-scroll-wrapper">
+        <table class="data-table data-table--reference" id="squareRootBenchmarkTableFr">
+          <thead><tr><th scope="col">Nombre</th><th scope="col">Forme simplifiée</th><th scope="col">Racine carrée</th></tr></thead>
+          <tbody>
+            {benchmarks.map(({ number, simplified, root }) => <tr><td>{number}</td><td>{simplified}</td><td>{root}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-section" id="section-faqs">
+    <div class="article-container">
+      <h2 class="article-h2">Questions fréquentes</h2>
+      {faqs.map((faq) => <details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+    </div>
+  </section>
+
+  <section class="article-section" id="related-calculators">
+    <div class="article-container">
+      <h2 class="article-h2">Autres calculatrices</h2>
+      <ul class="chart-article-list chart-article-list--bullets">
+        <li><a href="/fr/">Racine carrée</a></li>
+        <li><a href="/fr/perfect-square-calculator/">Vérificateur de carré parfait</a></li>
+        <li><a href="/fr/racine-cubique-calculator/">Racine cubique</a></li>
+        <li><a href="/fr/nth-root-calculator/">Racine n-ième</a></li>
+      </ul>
+      <p class="article-author">Par <a href="/about-us/">Syed Muhammad Ahmed</a></p>
+    </div>
+  </section>
+</article>
+
+<style>
+  .chart-article-list { margin: 1rem 0; padding-left: 1.5rem; list-style: decimal; }
+  .chart-article-list--bullets { list-style: disc; }
+  .chart-article-list li { margin: 0.45rem 0; padding-left: 0.2rem; }
+  .chart-static-table-wrap { max-height: 560px; }
+  #squareRootStaticTableFr th:first-child,
+  #squareRootStaticTableFr td:first-child { width: 50%; }
+  #squareRootBenchmarkTableFr th,
+  #squareRootBenchmarkTableFr td { white-space: nowrap; }
+  .article-author { margin-top: 2rem; }
+</style>
