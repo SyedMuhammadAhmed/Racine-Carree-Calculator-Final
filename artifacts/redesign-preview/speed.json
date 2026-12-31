@@ -1,0 +1,142 @@
+[
+  {
+    "path": "",
+    "version": "baseline",
+    "fcp": 724,
+    "dom": 352.39999997615814,
+    "bytes": 285511
+  },
+  {
+    "path": "",
+    "version": "preview",
+    "fcp": 300,
+    "dom": 51.799999952316284,
+    "bytes": 144294
+  },
+  {
+    "path": "",
+    "version": "baseline",
+    "fcp": 244,
+    "dom": 24,
+    "bytes": 284431
+  },
+  {
+    "path": "",
+    "version": "preview",
+    "fcp": 240,
+    "dom": 228.20000004768372,
+    "bytes": 143234
+  },
+  {
+    "path": "",
+    "version": "baseline",
+    "fcp": 248,
+    "dom": 29,
+    "bytes": 284431
+  },
+  {
+    "path": "",
+    "version": "preview",
+    "fcp": 248,
+    "dom": 38.800000071525574,
+    "bytes": 143234
+  },
+  {
+    "path": "",
+    "version": "baseline",
+    "fcp": 216,
+    "dom": 26.800000071525574,
+    "bytes": 284431
+  },
+  {
+    "path": "",
+    "version": "preview",
+    "fcp": 276,
+    "dom": 40.60000002384186,
+    "bytes": 143234
+  },
+  {
+    "path": "",
+    "version": "baseline",
+    "fcp": 228,
+    "dom": 24.5,
+    "bytes": 284431
+  },
+  {
+    "path": "",
+    "version": "preview",
+    "fcp": 268,
+    "dom": 41.60000002384186,
+    "bytes": 143234
+  },
+  {
+    "path": "fr/",
+    "version": "baseline",
+    "fcp": 288,
+    "dom": 87.5,
+    "bytes": 295724
+  },
+  {
+    "path": "fr/",
+    "version": "preview",
+    "fcp": 264,
+    "dom": 41.39999997615814,
+    "bytes": 144995
+  },
+  {
+    "path": "fr/",
+    "version": "baseline",
+    "fcp": 220,
+    "dom": 25.100000023841858,
+    "bytes": 295724
+  },
+  {
+    "path": "fr/",
+    "version": "preview",
+    "fcp": 260,
+    "dom": 42.5,
+    "bytes": 144995
+  },
+  {
+    "path": "fr/",
+    "version": "baseline",
+    "fcp": 224,
+    "dom": 25.5,
+    "bytes": 295724
+  },
+  {
+    "path": "fr/",
+    "version": "preview",
+    "fcp": 264,
+    "dom": 42.199999928474426,
+    "bytes": 144995
+  },
+  {
+    "path": "fr/",
+    "version": "baseline",
+    "fcp": 248,
+    "dom": 30.699999928474426,
+    "bytes": 295724
+  },
+  {
+    "path": "fr/",
+    "version": "preview",
+    "fcp": 264,
+    "dom": 45.09999990463257,
+    "bytes": 144995
+  },
+  {
+    "path": "fr/",
+    "version": "baseline",
+    "fcp": 228,
+    "dom": 27.399999976158142,
+    "bytes": 295724
+  },
+  {
+    "path": "fr/",
+    "version": "preview",
+    "fcp": 292,
+    "dom": 42.60000002384186,
+    "bytes": 144995
+  }
+]

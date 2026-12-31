@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "index, follow": 18,
+    "noindex": 102,
+    "noindex, follow": 96
+  },
+  "changes": [],
+  "sitemap": {
+    "sitemap.xml": true,
+    "sitemap-0.xml": true,
+    "sitemap/index.html": true
+  }
+}

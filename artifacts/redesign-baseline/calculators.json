@@ -1,0 +1,372 @@
+[
+  {
+    "lang": "en",
+    "path": "",
+    "present": [
+      true,
+      true,
+      true
+    ],
+    "entries": [
+      {
+        "input": "72",
+        "result": "RESULT APPROXIMATION √(72) ≈ 8.48528137424 Copy Simplified radical: 6√2 INPUT 72 DEGREE 2 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. The principal square root is nonnegative. Solutions of z² = x are ±√x when x is positive. CALCULATION STEPS"
+      },
+      {
+        "input": "9/16",
+        "result": "RESULT EXACT RESULT √(9/16) = 3/4 Copy Decimal value: = 0.75 CALCULATION STEPS"
+      },
+      {
+        "input": "2/3",
+        "result": "RESULT EXACT RESULT √(2/3) = √6/3 Copy Decimal value: ≈ 0.816496580928 CALCULATION STEPS"
+      },
+      {
+        "input": "-16",
+        "result": "RESULT PRINCIPAL COMPLEX ROOT √(-16) = 4i Copy INPUT -16 DEGREE 2 PRECISION Exact result This is the principal square root. The equation z² = x has both positive and negative complex solutions. CALCULATION STEPS"
+      },
+      {
+        "input": "2.25",
+        "result": "RESULT EXACT RESULT √(2.25) = 1.5 Copy INPUT 2.25 DEGREE 2 PRECISION Exact result Exact radical simplification is available for integer radicands up to 1,000,000,000,000. The principal square root is nonnegative. Solutions of z² = x are ±√x when x is positive. CALCULATION STEPS"
+      },
+      {
+        "input": "0",
+        "result": "RESULT EXACT RESULT √(0) = 0 Copy INPUT 0 DEGREE 2 PRECISION Exact result The principal square root is nonnegative. Solutions of z² = x are ±√x when x is positive. CALCULATION STEPS"
+      },
+      {
+        "input": "abc",
+        "result": "! Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators."
+      },
+      {
+        "input": "1/0",
+        "result": "! A fraction cannot have a zero denominator."
+      }
+    ]
+  },
+  {
+    "lang": "en",
+    "path": "racine-cubique-calculator/",
+    "present": [
+      true,
+      true,
+      true
+    ],
+    "entries": [
+      {
+        "input": "54",
+        "result": "RESULT APPROXIMATION ∛(54) ≈ 3.77976314968 Copy Simplified radical: 3∛2 INPUT 54 DEGREE 3 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. CALCULATION STEPS"
+      },
+      {
+        "input": "2/3",
+        "result": "RESULT EXACT RESULT ∛(2/3) = ∛18/3 Copy Decimal value: ≈ 0.873580464736 INPUT 0.8735804647362988 DEGREE 3 PRECISION Exact result CALCULATION STEPS"
+      },
+      {
+        "input": "-8",
+        "result": "RESULT EXACT RESULT ∛(-8) = -2 Copy INPUT -8 DEGREE 3 PRECISION Exact result CALCULATION STEPS"
+      },
+      {
+        "input": "abc",
+        "result": "! Enter a number or a fraction such as 9/16. Use a dot or comma for decimals; omit thousands separators."
+      }
+    ]
+  },
+  {
+    "lang": "en",
+    "path": "nth-root-calculator/",
+    "present": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "entries": [
+      {
+        "input": [
+          "4",
+          "32"
+        ],
+        "result": "RESULT APPROXIMATION ⁴√(32) ≈ 2.37841423001 Copy Simplified radical: 2·4√2 INPUT 32 DEGREE 4 PRECISION Approximation Rounded to up to 12 significant digits. Fraction and decimal inputs use floating-point arithmetic. CALCULATION STEPS"
+      },
+      {
+        "input": [
+          "3",
+          "-8"
+        ],
+        "result": "RESULT EXACT RESULT ∛(-8) = -2 Copy INPUT -8 DEGREE 3 PRECISION Exact result CALCULATION STEPS"
+      },
+      {
+        "input": [
+          "2",
+          "-4"
+        ],
+        "result": "! An even root of a negative number has no real result. Use the square-root tool for a principal complex square root."
+      }
+    ]
+  },
+  {
+    "lang": "en",
+    "path": "square-root-chart/",
+    "present": [
+      true,
+      true
+    ],
+    "entries": [
+      {
+        "input": [
+          "1",
+          "100"
+        ],
+        "result": "🔢 100 TOTAL VALUES ✨ 10 PERFECT SQUARES ≈ 90 IRRATIONAL 📏 1 → 100 TABLE RANGE All (100) Perfect Squares (10) Irrational (90) Copy Table Print Chart SHOWING 100 OF 100 VALUES • SCROLL TO BROWSE TABLE ↓ NUMBER (X) SQUARE ROOT (√N) EXACT / RADICAL DECIMAL VALUE TYPE 1 1.000 Integer 1 Integer 2 1.414 √2 4 Irrational 3 1.732 √3 9 Irrational 4 2.000 Integer 16 Integer 5 2.236 √5 25 Irrational 6 2.449 √6 36 Irrational 7 2.646 √7 49 Irrational 8 2.828 2√2 64 Irrational 9 3.000 Integer 81 Integer 10 3.162 √10 100 Irrational 11 3.317 √11 121 Irrational 12 3.464 2√3 144 Irrational 13 3.606 √13 169 Irrational 14 3.742 √14 196 Irrational 15 3.873 √15 225 Irrational 16 4.000 Integer 256 Integer 17 4.123 √17 289 Irrational 18 4.243 3√2 324 Irrational 19 4.359 √19 361 Irrational 20 4.472 2√5 400 Irrational 21 4.583 √21 441 Irrational 22 4.690 √22 484 Irrational 23 4.796 √23 529 Irrational 24 4.899 2√6 576 Irrational 25 5.000 Integer 625 Integer 26 5.099 √26 676 Irrational 27 5.196 3√3 729 Irrational 28 5.292 2√7 784 Irrational 29 5.385 √29 841 Irrational 30 5.477 √30 900 Irrational 31 5.568 √31 961 Irrational 32 5.657 4√2 1,024 Irrational 33 5.745 √33 1,089 Irrational 34 5.831 √34 1,156 Irrational 35 5.916 √35 1,225 Irrational 36 6.000 Integer 1,296 Integer 37 6.083 √37 1,369 Irrational 38 6.164 √38 1,444 Irrational 39 6.245 √39 1,521 Irrational 40 6.325 2√10 1,600 Irrational 41 6.403 √41 1,681 Irrational 42 6.481 √42 1,764 Irrational 43 6.557 √43 1,849 Irrational 44 6.633 2√11 1,936 Irrational 45 6.708 3√5 2,025 Irrational 46 6.782 √46 2,116 Irrational 47 6.856 √47 2,209 Irrational 48 6.928 4√3 2,304 Irrational 49 7.000 Integer 2,401 Integer 50 7.071 5√2 2,500 Irrational 51 7.141 √51 2,601 Irrational 52 7.211 2√13 2,704 Irrational 53 7.280 √53 2,809 Irrational 54 7.348 3√6 2,916 Irrational 55 7.416 √55 3,025 Irrational 56 7.483 2√14 3,136 Irrational 57 7.550 √57 3,249 Irrational 58 7.616 √58 3,364 Irrational 59 7.681 √59 3,481 Irrational 60 7.746 2√15 3,600 Irrational 61 7.810 √61 3,721 Irrational 62 7.874 √62 3,844 Irrational 63 7.937 3√7 3,969 Irrational 64 8.000 Integer 4,096 Integer 65 8.062 √65 4,225 Irrational 66 8.124 √66 4,356 Irrational 67 8.185 √67 4,489 Irrational 68 8.246 2√17 4,624 Irrational 69 8.307 √69 4,761 Irrational 70 8.367 √70 4,900 Irrational 71 8.426 √71 5,041 Irrational 72 8.485 6√2 5,184 Irrational 73 8.544 √73 5,329 Irrational 74 8.602 √74 5,476 Irrational 75 8.660 5√3 5,625 Irrational 76 8.718 2√19 5,776 Irrational 77 8.775 √77 5,929 Irrational 78 8.832 √78 6,084 Irrational 79 8.888 √79 6,241 Irrational 80 8.944 4√5 6,400 Irrational 81 9.000 Integer 6,561 Integer 82 9.055 √82 6,724 Irrational 83 9.110 √83 6,889 Irrational 84 9.165 2√21 7,056 Irrational 85 9.220 √85 7,225 Irrational 86 9.274 √86 7,396 Irrational 87 9.327 √87 7,569 Irrational 88 9.381 2√22 7,744 Irrational 89 9.434 √89 7,921 Irrational 90 9.487 3√10 8,100 Irrational 91 9.539 √91 8,281 Irrational 92 9.592 2√23 8,464 Irrational 93 9.644 √93 8,649 Irrational 94 9.695 √94 8,836 Irrational 95 9.747 √95 9,025 Irrational 96 9.798 4√6 9,216 Irrational 97 9.849 √97 9,409 Irrational 98 9.899 7√2 9,604 Irrational 99 9.950 3√11 9,801 Irrational 100 10.000 Integer 10,000 Integer",
+        "error": ""
+      },
+      {
+        "input": [
+          "abc",
+          "100"
+        ],
+        "result": "🔢 100 Total Values ✨ 10 Perfect Squares ≈ 90 Irrational 📏 1 → 100 Table Range All (100) Perfect Squares (10) Irrational (90) Copy Table Print Chart Showing 100 of 100 values • Scroll to browse table ↓ Number (x) Square Root (√n) Exact / Radical Decimal Value Type 1 1.000 Integer 1 Integer 2 1.414 √2 4 Irrational 3 1.732 √3 9 Irrational 4 2.000 Integer 16 Integer 5 2.236 √5 25 Irrational 6 2.449 √6 36 Irrational 7 2.646 √7 49 Irrational 8 2.828 2√2 64 Irrational 9 3.000 Integer 81 Integer 10 3.162 √10 100 Irrational 11 3.317 √11 121 Irrational 12 3.464 2√3 144 Irrational 13 3.606 √13 169 Irrational 14 3.742 √14 196 Irrational 15 3.873 √15 225 Irrational 16 4.000 Integer 256 Integer 17 4.123 √17 289 Irrational 18 4.243 3√2 324 Irrational 19 4.359 √19 361 Irrational 20 4.472 2√5 400 Irrational 21 4.583 √21 441 Irrational 22 4.690 √22 484 Irrational 23 4.796 √23 529 Irrational 24 4.899 2√6 576 Irrational 25 5.000 Integer 625 Integer 26 5.099 √26 676 Irrational 27 5.196 3√3 729 Irrational 28 5.292 2√7 784 Irrational 29 5.385 √29 841 Irrational 30 5.477 √30 900 Irrational 31 5.568 √31 961 Irrational 32 5.657 4√2 1,024 Irrational 33 5.745 √33 1,089 Irrational 34 5.831 √34 1,156 Irrational 35 5.916 √35 1,225 Irrational 36 6.000 Integer 1,296 Integer 37 6.083 √37 1,369 Irrational 38 6.164 √38 1,444 Irrational 39 6.245 √39 1,521 Irrational 40 6.325 2√10 1,600 Irrational 41 6.403 √41 1,681 Irrational 42 6.481 √42 1,764 Irrational 43 6.557 √43 1,849 Irrational 44 6.633 2√11 1,936 Irrational 45 6.708 3√5 2,025 Irrational 46 6.782 √46 2,116 Irrational 47 6.856 √47 2,209 Irrational 48 6.928 4√3 2,304 Irrational 49 7.000 Integer 2,401 Integer 50 7.071 5√2 2,500 Irrational 51 7.141 √51 2,601 Irrational 52 7.211 2√13 2,704 Irrational 53 7.280 √53 2,809 Irrational 54 7.348 3√6 2,916 Irrational 55 7.416 √55 3,025 Irrational 56 7.483 2√14 3,136 Irrational 57 7.550 √57 3,249 Irrational 58 7.616 √58 3,364 Irrational 59 7.681 √59 3,481 Irrational 60 7.746 2√15 3,600 Irrational 61 7.810 √61 3,721 Irrational 62 7.874 √62 3,844 Irrational 63 7.937 3√7 3,969 Irrational 64 8.000 Integer 4,096 Integer 65 8.062 √65 4,225 Irrational 66 8.124 √66 4,356 Irrational 67 8.185 √67 4,489 Irrational 68 8.246 2√17 4,624 Irrational 69 8.307 √69 4,761 Irrational 70 8.367 √70 4,900 Irrational 71 8.426 √71 5,041 Irrational 72 8.485 6√2 5,184 Irrational 73 8.544 √73 5,329 Irrational 74 8.602 √74 5,476 Irrational 75 8.660 5√3 5,625 Irrational 76 8.718 2√19 5,776 Irrational 77 8.775 √77 5,929 Irrational 78 8.832 √78 6,084 Irrational 79 8.888 √79 6,241 Irrational 80 8.944 4√5 6,400 Irrational 81 9.000 Integer 6,561 Integer 82 9.055 √82 6,724 Irrational 83 9.110 √83 6,889 Irrational 84 9.165 2√21 7,056 Irrational 85 9.220 √85 7,225 Irrational 86 9.274 √86 7,396 Irrational 87 9.327 √87 7,569 Irrational 88 9.381 2√22 7,744 Irrational 89 9.434 √89 7,921 Irrational 90 9.487 3√10 8,100 Irrational 91 9.539 √91 8,281 Irrational 92 9.592 2√23 8,464 Irrational 93 9.644 √93 8,649 Irrational 94 9.695 √94 8,836 Irrational 95 9.747 √95 9,025 Irrational 96 9.798 4√6 9,216 Irrational 97 9.849 √97 9,409 Irrational 98 9.899 7√2 9,604 Irrational 99 9.950 3√11 9,801 Irrational 100 10.000 Integer 10,000 Integer No numbers match your current filter or search term.",
+        "error": "Enter valid numbers. Start and end must be between 0 and 10,000, end must be at least start, and step must be between 0.001 and 500."
+      }
+    ]
+  },
+  {
+    "lang": "en",
+    "path": "perfect-square-calculator/",
+    "present": [
+      true,
+      true,
+      true
+    ],
+    "entries": [
+      {
+        "input": "1764",
+        "result": "VERIFIED PERFECT SQUARE YES! 1,764 is a Perfect Square! Exact integer root: √1,764 = 42 with zero fractional remainder Square Root Verification Formula √1,764 = 42 Because (42) × (42) = 1,764 (42² = 1,764) BASE SQUARE ROOT 42 PARITY Even PRIME POWERS 22 × 32 × 72 ALL EXPONENTS Even (Divisible by 2) NEXT LOWER SQUARE 1,681 (41²) NEXT HIGHER SQUARE 1,849 (43²) 1,764 is a perfect square because its square root is the whole integer 42. In prime factorization, every prime factor has an even exponent. PROOF & VERIFICATION STEPS 1 CALCULATE SQUARE ROOT √1,764 = 42 2 INTEGER CHECK 42 is an integer with zero fractional remainder 3 MULTIPLICATION VERIFICATION 42 × 42 = 1,764 4 PRIME FACTOR EXPONENT RULE 1,764 = 22 × 32 × 72 (every prime exponent divides by 2)"
+      },
+      {
+        "input": "100",
+        "result": "VERIFIED PERFECT SQUARE YES! 100 is a Perfect Square! Exact integer root: √100 = 10 with zero fractional remainder Square Root Verification Formula √100 = 10 Because (10) × (10) = 100 (10² = 100) BASE SQUARE ROOT 10 PARITY Even PRIME POWERS 22 × 52 ALL EXPONENTS Even (Divisible by 2) NEXT LOWER SQUARE 81 (9²) NEXT HIGHER SQUARE 121 (11²) 100 is a perfect square because its square root is the whole integer 10. In prime factorization, every prime factor has an even exponent. PROOF & VERIFICATION STEPS 1 CALCULATE SQUARE ROOT √100 = 10 2 INTEGER CHECK 10 is an integer with zero fractional remainder 3 MULTIPLICATION VERIFICATION 10 × 10 = 100 4 PRIME FACTOR EXPONENT RULE 100 = 22 × 52 (every prime exponent divides by 2)"
+      },
+      {
+        "input": "-1",
+        "result": "NOT A PERFECT SQUARE NO, -1 is NOT a Perfect Square Its square root √-1 ≈ 1i is an irrational decimal Square Root Verification Formula √(-1) = 1i Because (1i)² = (1)² × i² = 1 × (-1) = -1 In the real number system, multiplying any number by itself always yields a non-negative result (e.g. (+x)² > 0 and (-x)² > 0). Therefore, no real number squared can equal a negative integer. PROOF & VERIFICATION STEPS 1 SIGN PROPERTY OF SQUARES For all real numbers x, x² ≥ 0 2 COMPLEX DOMAIN SOLUTION √(-1) = √(1) × √(-1) = 1i"
+      },
+      {
+        "input": "abc",
+        "result": "! Enter a whole number from −1,000,000,000,000 to 1,000,000,000,000."
+      }
+    ]
+  },
+  {
+    "lang": "en",
+    "path": "perfect-cube-calculator/",
+    "present": [
+      true
+    ],
+    "entries": [
+      {
+        "input": "1728",
+        "result": "VERIFIED PERFECT CUBE YES! 1,728 is a Perfect Cube! Exact integer root: ∛(1,728) = 12 with zero fractional remainder Cube Root Verification Formula ∛1,728 = 12 Because (12) × (12) × (12) = 1,728 (12³ = 1,728) BASE CUBE ROOT 12 PARITY Even PRIME POWERS 26 × 33 ALL EXPONENTS Multiples of 3 NEXT LOWER CUBE 1,331 (11³) NEXT HIGHER CUBE 2,197 (13³) 1,728 is a perfect cube because its cube root is the whole integer 12. In 3D geometry, an exact cube with side length 12 has a volume of 1,728. PROOF & VERIFICATION STEPS 1 CALCULATE CUBE ROOT ∛1,728 = 12 2 INTEGER CHECK 12 is an integer with zero fractional remainder 3 VOLUME / MULTIPLICATION VERIFICATION (12) × (12) × (12) = 1,728 4 PRIME EXPONENT DIVISIBILITY RULE 1,728 = 26 × 33 (every prime exponent divides by 3)",
+        "error": null
+      },
+      {
+        "input": "100",
+        "result": "NOT A PERFECT CUBE NO, 100 is NOT a Perfect Cube Its real cube root ∛(100) ≈ 4.641589 is an irrational decimal Cube Root Verification Formula ∛100 ≈ 4.641589 Lies between consecutive cubes: 4³ = 64 and 5³ = 125 NEAREST BOUNDING PERFECT CUBES 64 (4³) < 100 < 125 (5³) Nearest perfect cube: 125 (distance 25). 100 sits between 64 (4³) and 125 (5³). Since there is no whole integer between 4 and 5, 100 cannot be a perfect cube. PROOF & VERIFICATION STEPS 1 COMPUTE CUBE ROOT ∛100 ≈ 4.641589 (non-integer) 2 CONSECUTIVE INTEGER SANDWICH TEST 4³ = 64 < 100 < 125 = 5³ 3 PRIME FACTOR EXPONENT RULE 100 = 22 × 52 (prime 2, 5 exponent is not a multiple of 3)",
+        "error": null
+      },
+      {
+        "input": "-343",
+        "result": "VERIFIED PERFECT CUBE YES! -343 is a Perfect Cube! Exact integer root: ∛(-343) = -7 with zero fractional remainder Cube Root Verification Formula ∛-343 = -7 Because (-7) × (-7) × (-7) = -343 (-7³ = -343) BASE CUBE ROOT -7 PARITY Odd PRIME POWERS −(73) ALL EXPONENTS Multiples of 3 NEXT LOWER CUBE -512 (-8³) NEXT HIGHER CUBE -216 (-6³) -343 is a perfect cube because its cube root is the whole integer -7. In 3D geometry, an exact cube with side length 7 has a volume of 343. PROOF & VERIFICATION STEPS 1 CALCULATE CUBE ROOT ∛-343 = -7 2 INTEGER CHECK -7 is an integer with zero fractional remainder 3 VOLUME / MULTIPLICATION VERIFICATION (-7) × (-7) × (-7) = -343 4 PRIME EXPONENT DIVISIBILITY RULE 343 = −(73) (every prime exponent divides by 3)",
+        "error": null
+      },
+      {
+        "input": "abc",
+        "result": "! Enter a valid whole number.",
+        "error": null
+      }
+    ]
+  },
+  {
+    "lang": "fr",
+    "path": "",
+    "present": [
+      true,
+      true,
+      true
+    ],
+    "entries": [
+      {
+        "input": "72",
+        "result": "RÉSULTAT APPROXIMATION √(72) ≈ 8,48528137424 Copier Radical simplifié: 6√2 NOMBRE SAISI 72 INDICE 2 PRÉCISION Approximation Affichage arrondi à 12 chiffres significatifs au maximum. Les fractions et décimaux utilisent une arithmétique à virgule flottante. La racine carrée principale est positive ou nulle. Pour x positif, les solutions de z² = x sont ±√x. ÉTAPES DU CALCUL"
+      },
+      {
+        "input": "9/16",
+        "result": "RÉSULTAT RÉSULTAT EXACT √(9/16) = 3/4 Copier Valeur décimale: = 0,75 ÉTAPES DU CALCUL"
+      },
+      {
+        "input": "2/3",
+        "result": "RÉSULTAT RÉSULTAT EXACT √(2/3) = √6/3 Copier Valeur décimale: ≈ 0,816496580928 ÉTAPES DU CALCUL"
+      },
+      {
+        "input": "-16",
+        "result": "RÉSULTAT RACINE COMPLEXE PRINCIPALE √(-16) = 4i Copier NOMBRE SAISI -16 INDICE 2 PRÉCISION Résultat exact Il s’agit de la racine carrée principale. L’équation z² = x possède deux solutions complexes opposées. ÉTAPES DU CALCUL"
+      },
+      {
+        "input": "2.25",
+        "result": "RÉSULTAT RÉSULTAT EXACT √(2,25) = 1,5 Copier NOMBRE SAISI 2,25 INDICE 2 PRÉCISION Résultat exact La simplification exacte des radicaux est disponible pour les nombres entiers jusqu’à 1 000 000 000 000. La racine carrée principale est positive ou nulle. Pour x positif, les solutions de z² = x sont ±√x. ÉTAPES DU CALCUL"
+      },
+      {
+        "input": "0",
+        "result": "RÉSULTAT RÉSULTAT EXACT √(0) = 0 Copier NOMBRE SAISI 0 INDICE 2 PRÉCISION Résultat exact La racine carrée principale est positive ou nulle. Pour x positif, les solutions de z² = x sont ±√x. ÉTAPES DU CALCUL"
+      },
+      {
+        "input": "abc",
+        "result": "! Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+      },
+      {
+        "input": "1/0",
+        "result": "! Le dénominateur d’une fraction ne peut pas être nul."
+      }
+    ]
+  },
+  {
+    "lang": "fr",
+    "path": "racine-cubique-calculator/",
+    "present": [
+      true,
+      true,
+      true
+    ],
+    "entries": [
+      {
+        "input": "54",
+        "result": "RÉSULTAT APPROXIMATION ∛(54) ≈ 3,77976314968 Copier Radical simplifié: 3∛2 NOMBRE SAISI 54 INDICE 3 PRÉCISION Approximation Affichage arrondi à 12 chiffres significatifs au maximum. Les fractions et décimaux utilisent une arithmétique à virgule flottante. ÉTAPES DU CALCUL"
+      },
+      {
+        "input": "2/3",
+        "result": "RÉSULTAT RÉSULTAT EXACT ∛(2/3) = ∛18/3 Copier Valeur décimale: ≈ 0,873580464736 NOMBRE SAISI 0,8735804647362988 INDICE 3 PRÉCISION Résultat exact ÉTAPES DU CALCUL"
+      },
+      {
+        "input": "-8",
+        "result": "RÉSULTAT RÉSULTAT EXACT ∛(-8) = -2 Copier NOMBRE SAISI -8 INDICE 3 PRÉCISION Résultat exact ÉTAPES DU CALCUL"
+      },
+      {
+        "input": "abc",
+        "result": "! Saisissez un nombre ou une fraction comme 9/16. Utilisez une virgule ou un point décimal, sans séparateur de milliers."
+      }
+    ]
+  },
+  {
+    "lang": "fr",
+    "path": "nth-root-calculator/",
+    "present": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "entries": [
+      {
+        "input": [
+          "4",
+          "32"
+        ],
+        "result": "RÉSULTAT APPROXIMATION ⁴√(32) ≈ 2,37841423001 Copier Radical simplifié: 2·4√2 NOMBRE SAISI 32 INDICE 4 PRÉCISION Approximation Affichage arrondi à 12 chiffres significatifs au maximum. Les fractions et décimaux utilisent une arithmétique à virgule flottante. ÉTAPES DU CALCUL"
+      },
+      {
+        "input": [
+          "3",
+          "-8"
+        ],
+        "result": "RÉSULTAT RÉSULTAT EXACT ∛(-8) = -2 Copier NOMBRE SAISI -8 INDICE 3 PRÉCISION Résultat exact ÉTAPES DU CALCUL"
+      },
+      {
+        "input": [
+          "2",
+          "-4"
+        ],
+        "result": "! Une racine d’indice pair d’un nombre négatif n’a pas de résultat réel. Utilisez la calculatrice de racine carrée pour sa racine complexe principale."
+      }
+    ]
+  },
+  {
+    "lang": "fr",
+    "path": "square-root-chart/",
+    "present": [
+      true,
+      true
+    ],
+    "entries": [
+      {
+        "input": [
+          "1",
+          "100"
+        ],
+        "result": "🔢 100 VALEURS TOTALES ✨ 10 CARRÉS PARFAITS ≈ 90 IRRATIONNEL 📏 1 → 100 PLAGE DU TABLEAU All (100) Carrés Parfaits (10) Irrationnel (90) Copier la table Imprimer AFFICHAGE DE 100 SUR 100 VALEURS • FAITES DÉFILER POUR EXPLORER ↓ NOMBRE (X) RACINE CARRÉE (√N) EXACT / RADICAL VALEUR DÉCIMALE TYPE 1 1,000 Entier 1 Entier 2 1,414 √2 4 Irrationnel 3 1,732 √3 9 Irrationnel 4 2,000 Entier 16 Entier 5 2,236 √5 25 Irrationnel 6 2,449 √6 36 Irrationnel 7 2,646 √7 49 Irrationnel 8 2,828 2√2 64 Irrationnel 9 3,000 Entier 81 Entier 10 3,162 √10 100 Irrationnel 11 3,317 √11 121 Irrationnel 12 3,464 2√3 144 Irrationnel 13 3,606 √13 169 Irrationnel 14 3,742 √14 196 Irrationnel 15 3,873 √15 225 Irrationnel 16 4,000 Entier 256 Entier 17 4,123 √17 289 Irrationnel 18 4,243 3√2 324 Irrationnel 19 4,359 √19 361 Irrationnel 20 4,472 2√5 400 Irrationnel 21 4,583 √21 441 Irrationnel 22 4,690 √22 484 Irrationnel 23 4,796 √23 529 Irrationnel 24 4,899 2√6 576 Irrationnel 25 5,000 Entier 625 Entier 26 5,099 √26 676 Irrationnel 27 5,196 3√3 729 Irrationnel 28 5,292 2√7 784 Irrationnel 29 5,385 √29 841 Irrationnel 30 5,477 √30 900 Irrationnel 31 5,568 √31 961 Irrationnel 32 5,657 4√2 1,024 Irrationnel 33 5,745 √33 1,089 Irrationnel 34 5,831 √34 1,156 Irrationnel 35 5,916 √35 1,225 Irrationnel 36 6,000 Entier 1,296 Entier 37 6,083 √37 1,369 Irrationnel 38 6,164 √38 1,444 Irrationnel 39 6,245 √39 1,521 Irrationnel 40 6,325 2√10 1,600 Irrationnel 41 6,403 √41 1,681 Irrationnel 42 6,481 √42 1,764 Irrationnel 43 6,557 √43 1,849 Irrationnel 44 6,633 2√11 1,936 Irrationnel 45 6,708 3√5 2,025 Irrationnel 46 6,782 √46 2,116 Irrationnel 47 6,856 √47 2,209 Irrationnel 48 6,928 4√3 2,304 Irrationnel 49 7,000 Entier 2,401 Entier 50 7,071 5√2 2,500 Irrationnel 51 7,141 √51 2,601 Irrationnel 52 7,211 2√13 2,704 Irrationnel 53 7,280 √53 2,809 Irrationnel 54 7,348 3√6 2,916 Irrationnel 55 7,416 √55 3,025 Irrationnel 56 7,483 2√14 3,136 Irrationnel 57 7,550 √57 3,249 Irrationnel 58 7,616 √58 3,364 Irrationnel 59 7,681 √59 3,481 Irrationnel 60 7,746 2√15 3,600 Irrationnel 61 7,810 √61 3,721 Irrationnel 62 7,874 √62 3,844 Irrationnel 63 7,937 3√7 3,969 Irrationnel 64 8,000 Entier 4,096 Entier 65 8,062 √65 4,225 Irrationnel 66 8,124 √66 4,356 Irrationnel 67 8,185 √67 4,489 Irrationnel 68 8,246 2√17 4,624 Irrationnel 69 8,307 √69 4,761 Irrationnel 70 8,367 √70 4,900 Irrationnel 71 8,426 √71 5,041 Irrationnel 72 8,485 6√2 5,184 Irrationnel 73 8,544 √73 5,329 Irrationnel 74 8,602 √74 5,476 Irrationnel 75 8,660 5√3 5,625 Irrationnel 76 8,718 2√19 5,776 Irrationnel 77 8,775 √77 5,929 Irrationnel 78 8,832 √78 6,084 Irrationnel 79 8,888 √79 6,241 Irrationnel 80 8,944 4√5 6,400 Irrationnel 81 9,000 Entier 6,561 Entier 82 9,055 √82 6,724 Irrationnel 83 9,110 √83 6,889 Irrationnel 84 9,165 2√21 7,056 Irrationnel 85 9,220 √85 7,225 Irrationnel 86 9,274 √86 7,396 Irrationnel 87 9,327 √87 7,569 Irrationnel 88 9,381 2√22 7,744 Irrationnel 89 9,434 √89 7,921 Irrationnel 90 9,487 3√10 8,100 Irrationnel 91 9,539 √91 8,281 Irrationnel 92 9,592 2√23 8,464 Irrationnel 93 9,644 √93 8,649 Irrationnel 94 9,695 √94 8,836 Irrationnel 95 9,747 √95 9,025 Irrationnel 96 9,798 4√6 9,216 Irrationnel 97 9,849 √97 9,409 Irrationnel 98 9,899 7√2 9,604 Irrationnel 99 9,950 3√11 9,801 Irrationnel 100 10,000 Entier 10,000 Entier",
+        "error": ""
+      },
+      {
+        "input": [
+          "abc",
+          "100"
+        ],
+        "result": "🔢 100 Valeurs Totales ✨ 10 Carrés Parfaits ≈ 90 Irrationnel 📏 1 → 100 Plage du Tableau All (100) Carrés Parfaits (10) Irrationnel (90) Copier la table Imprimer Affichage de 100 sur 100 valeurs • Faites défiler pour explorer ↓ Nombre (x) Racine carrée (√n) Exact / Radical Valeur Décimale Type 1 1,000 Entier 1 Entier 2 1,414 √2 4 Irrationnel 3 1,732 √3 9 Irrationnel 4 2,000 Entier 16 Entier 5 2,236 √5 25 Irrationnel 6 2,449 √6 36 Irrationnel 7 2,646 √7 49 Irrationnel 8 2,828 2√2 64 Irrationnel 9 3,000 Entier 81 Entier 10 3,162 √10 100 Irrationnel 11 3,317 √11 121 Irrationnel 12 3,464 2√3 144 Irrationnel 13 3,606 √13 169 Irrationnel 14 3,742 √14 196 Irrationnel 15 3,873 √15 225 Irrationnel 16 4,000 Entier 256 Entier 17 4,123 √17 289 Irrationnel 18 4,243 3√2 324 Irrationnel 19 4,359 √19 361 Irrationnel 20 4,472 2√5 400 Irrationnel 21 4,583 √21 441 Irrationnel 22 4,690 √22 484 Irrationnel 23 4,796 √23 529 Irrationnel 24 4,899 2√6 576 Irrationnel 25 5,000 Entier 625 Entier 26 5,099 √26 676 Irrationnel 27 5,196 3√3 729 Irrationnel 28 5,292 2√7 784 Irrationnel 29 5,385 √29 841 Irrationnel 30 5,477 √30 900 Irrationnel 31 5,568 √31 961 Irrationnel 32 5,657 4√2 1,024 Irrationnel 33 5,745 √33 1,089 Irrationnel 34 5,831 √34 1,156 Irrationnel 35 5,916 √35 1,225 Irrationnel 36 6,000 Entier 1,296 Entier 37 6,083 √37 1,369 Irrationnel 38 6,164 √38 1,444 Irrationnel 39 6,245 √39 1,521 Irrationnel 40 6,325 2√10 1,600 Irrationnel 41 6,403 √41 1,681 Irrationnel 42 6,481 √42 1,764 Irrationnel 43 6,557 √43 1,849 Irrationnel 44 6,633 2√11 1,936 Irrationnel 45 6,708 3√5 2,025 Irrationnel 46 6,782 √46 2,116 Irrationnel 47 6,856 √47 2,209 Irrationnel 48 6,928 4√3 2,304 Irrationnel 49 7,000 Entier 2,401 Entier 50 7,071 5√2 2,500 Irrationnel 51 7,141 √51 2,601 Irrationnel 52 7,211 2√13 2,704 Irrationnel 53 7,280 √53 2,809 Irrationnel 54 7,348 3√6 2,916 Irrationnel 55 7,416 √55 3,025 Irrationnel 56 7,483 2√14 3,136 Irrationnel 57 7,550 √57 3,249 Irrationnel 58 7,616 √58 3,364 Irrationnel 59 7,681 √59 3,481 Irrationnel 60 7,746 2√15 3,600 Irrationnel 61 7,810 √61 3,721 Irrationnel 62 7,874 √62 3,844 Irrationnel 63 7,937 3√7 3,969 Irrationnel 64 8,000 Entier 4,096 Entier 65 8,062 √65 4,225 Irrationnel 66 8,124 √66 4,356 Irrationnel 67 8,185 √67 4,489 Irrationnel 68 8,246 2√17 4,624 Irrationnel 69 8,307 √69 4,761 Irrationnel 70 8,367 √70 4,900 Irrationnel 71 8,426 √71 5,041 Irrationnel 72 8,485 6√2 5,184 Irrationnel 73 8,544 √73 5,329 Irrationnel 74 8,602 √74 5,476 Irrationnel 75 8,660 5√3 5,625 Irrationnel 76 8,718 2√19 5,776 Irrationnel 77 8,775 √77 5,929 Irrationnel 78 8,832 √78 6,084 Irrationnel 79 8,888 √79 6,241 Irrationnel 80 8,944 4√5 6,400 Irrationnel 81 9,000 Entier 6,561 Entier 82 9,055 √82 6,724 Irrationnel 83 9,110 √83 6,889 Irrationnel 84 9,165 2√21 7,056 Irrationnel 85 9,220 √85 7,225 Irrationnel 86 9,274 √86 7,396 Irrationnel 87 9,327 √87 7,569 Irrationnel 88 9,381 2√22 7,744 Irrationnel 89 9,434 √89 7,921 Irrationnel 90 9,487 3√10 8,100 Irrationnel 91 9,539 √91 8,281 Irrationnel 92 9,592 2√23 8,464 Irrationnel 93 9,644 √93 8,649 Irrationnel 94 9,695 √94 8,836 Irrationnel 95 9,747 √95 9,025 Irrationnel 96 9,798 4√6 9,216 Irrationnel 97 9,849 √97 9,409 Irrationnel 98 9,899 7√2 9,604 Irrationnel 99 9,950 3√11 9,801 Irrationnel 100 10,000 Entier 10,000 Entier Aucun nombre ne correspond à votre filtre ou recherche.",
+        "error": "Saisissez des nombres valides. Le début et la fin doivent être compris entre 0 et 10 000, la fin doit être supérieure ou égale au début, et le pas doit être compris entre 0,001 et 500."
+      }
+    ]
+  },
+  {
+    "lang": "fr",
+    "path": "perfect-square-calculator/",
+    "present": [
+      true,
+      true,
+      true
+    ],
+    "entries": [
+      {
+        "input": "1764",
+        "result": "CARRÉ PARFAIT VÉRIFIÉ OUI ! 1,764 est un Carré Parfait ! Racine entière exacte : √1,764 = 42 sans reste Formule de Vérification du Carré √1,764 = 42 Parce que (42) × (42) = 1,764 (42² = 1,764) RACINE CARRÉE DE BASE 42 PARITÉ Pair FACTEURS PREMIERS 22 × 32 × 72 TOUS LES EXPOSANTS Pairs (Divisibles par 2) CARRÉ INFÉRIEUR 1,681 (41²) CARRÉ SUPÉRIEUR 1,849 (43²) 1,764 est un carré parfait car sa racine carrée est le nombre entier 42. Dans sa décomposition en facteurs premiers, chaque facteur a un exposant pair. ÉTAPES DE PREUVE ET VÉRIFICATION 1 CALCULER LA RACINE CARRÉE √1,764 = 42 2 VÉRIFICATION ENTIÈRE 42 est un entier sans reste fractionnaire 3 VÉRIFICATION PAR MULTIPLICATION 42 × 42 = 1,764 4 RÈGLE DES EXPOSANTS PREMIERS 1,764 = 22 × 32 × 72 (chaque exposant premier est divisible par 2)"
+      },
+      {
+        "input": "100",
+        "result": "CARRÉ PARFAIT VÉRIFIÉ OUI ! 100 est un Carré Parfait ! Racine entière exacte : √100 = 10 sans reste Formule de Vérification du Carré √100 = 10 Parce que (10) × (10) = 100 (10² = 100) RACINE CARRÉE DE BASE 10 PARITÉ Pair FACTEURS PREMIERS 22 × 52 TOUS LES EXPOSANTS Pairs (Divisibles par 2) CARRÉ INFÉRIEUR 81 (9²) CARRÉ SUPÉRIEUR 121 (11²) 100 est un carré parfait car sa racine carrée est le nombre entier 10. Dans sa décomposition en facteurs premiers, chaque facteur a un exposant pair. ÉTAPES DE PREUVE ET VÉRIFICATION 1 CALCULER LA RACINE CARRÉE √100 = 10 2 VÉRIFICATION ENTIÈRE 10 est un entier sans reste fractionnaire 3 VÉRIFICATION PAR MULTIPLICATION 10 × 10 = 100 4 RÈGLE DES EXPOSANTS PREMIERS 100 = 22 × 52 (chaque exposant premier est divisible par 2)"
+      },
+      {
+        "input": "-1",
+        "result": "PAS UN CARRÉ PARFAIT NON, -1 N'EST PAS un Carré Parfait Sa racine carrée √-1 ≈ 1i est un décimal irrationnel Formule de Vérification du Carré √(-1) = 1i Because (1i)² = (1)² × i² = 1 × (-1) = -1 In the real number system, multiplying any number by itself always yields a non-negative result (e.g. (+x)² > 0 and (-x)² > 0). Therefore, no real number squared can equal a negative integer. PROOF & VERIFICATION STEPS 1 SIGN PROPERTY OF SQUARES For all real numbers x, x² ≥ 0 2 COMPLEX DOMAIN SOLUTION √(-1) = √(1) × √(-1) = 1i"
+      },
+      {
+        "input": "abc",
+        "result": "! Saisissez un entier compris entre −1 000 000 000 000 et 1 000 000 000 000."
+      }
+    ]
+  },
+  {
+    "lang": "fr",
+    "path": "perfect-cube-calculator/",
+    "present": [
+      true
+    ],
+    "entries": [
+      {
+        "input": "1728",
+        "result": "CUBE PARFAIT VÉRIFIÉ OUI ! 1,728 est un Cube Parfait ! Racine entière exacte : ∛(1,728) = 12 sans reste fractionnaire Formule de Vérification du Cube ∛1,728 = 12 Parce que (12) × (12) × (12) = 1,728 (12³ = 1,728) RACINE CUBIQUE DE BASE 12 PARITÉ Pair FACTEURS PREMIERS 26 × 33 TOUS LES EXPOSANTS Multiples de 3 CUBE INFÉRIEUR 1,331 (11³) CUBE SUPÉRIEUR 2,197 (13³) 1,728 est un cube parfait car sa racine cubique est l'entier 12. En géométrie 3D, un cube parfait d'arête 12 a un volume de 1,728. ÉTAPES DE PREUVE ET VÉRIFICATION 1 CALCULER LA RACINE CUBIQUE ∛1,728 = 12 2 VÉRIFICATION ENTIÈRE 12 est un entier sans reste fractionnaire 3 VÉRIFICATION VOLUME ET MULTIPLICATION (12) × (12) × (12) = 1,728 4 RÈGLE DE DIVISIBILITÉ DES EXPOSANTS PREMIERS 1,728 = 26 × 33 (chaque exposant premier est divisible par 3)",
+        "error": null
+      },
+      {
+        "input": "100",
+        "result": "PAS UN CUBE PARFAIT NON, 100 N'EST PAS un Cube Parfait Sa racine cubique réelle ∛(100) ≈ 4,641589 est un décimal irrationnel Formule de Vérification du Cube ∛100 ≈ 4,641589 Encadré par les cubes : 4³ = 64 et 5³ = 125 CUBES PARFAITS LES PLUS PROCHES 64 (4³) < 100 < 125 (5³) Cube parfait le plus proche: 125 (distance 25). 100 se situe entre 64 (4³) et 125 (5³). Comme il n'y a pas d'entier entre 4 et 5, 100 ne peut pas être un cube parfait. ÉTAPES DE PREUVE ET VÉRIFICATION 1 CALCULER LA RACINE CUBIQUE ∛100 ≈ 4,641589 (non entier) 2 TEST D'ENCADREMENT PAR ENTIERS CONSÉCUTIFS 4³ = 64 < 100 < 125 = 5³ 3 RÈGLE DES EXPOSANTS PREMIERS 100 = 22 × 52 (l'exposant du facteur premier 2, 5 n'est pas un multiple de 3)",
+        "error": null
+      },
+      {
+        "input": "-343",
+        "result": "CUBE PARFAIT VÉRIFIÉ OUI ! -343 est un Cube Parfait ! Racine entière exacte : ∛(-343) = -7 sans reste fractionnaire Formule de Vérification du Cube ∛-343 = -7 Parce que (-7) × (-7) × (-7) = -343 (-7³ = -343) RACINE CUBIQUE DE BASE -7 PARITÉ Impair FACTEURS PREMIERS −(73) TOUS LES EXPOSANTS Multiples de 3 CUBE INFÉRIEUR -512 (-8³) CUBE SUPÉRIEUR -216 (-6³) -343 est un cube parfait car sa racine cubique est l'entier -7. En géométrie 3D, un cube parfait d'arête 7 a un volume de 343. ÉTAPES DE PREUVE ET VÉRIFICATION 1 CALCULER LA RACINE CUBIQUE ∛-343 = -7 2 VÉRIFICATION ENTIÈRE -7 est un entier sans reste fractionnaire 3 VÉRIFICATION VOLUME ET MULTIPLICATION (-7) × (-7) × (-7) = -343 4 RÈGLE DE DIVISIBILITÉ DES EXPOSANTS PREMIERS 343 = −(73) (chaque exposant premier est divisible par 3)",
+        "error": null
+      },
+      {
+        "input": "abc",
+        "result": "! Saisissez un entier valide.",
+        "error": null
+      }
+    ]
+  }
+]

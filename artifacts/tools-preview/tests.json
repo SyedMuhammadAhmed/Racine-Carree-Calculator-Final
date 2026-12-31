@@ -1,0 +1,290 @@
+[
+  {
+    "url": "/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/racine-cubique-calculator/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/racine-cubique-calculator/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/racine-cubique-calculator/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/racine-cubique-calculator/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/nth-root-calculator/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/nth-root-calculator/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/nth-root-calculator/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/nth-root-calculator/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/square-root-chart/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/square-root-chart/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/square-root-chart/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/square-root-chart/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/perfect-square-calculator/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/perfect-square-calculator/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/perfect-square-calculator/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/perfect-square-calculator/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/perfect-cube-calculator/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/perfect-cube-calculator/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/perfect-cube-calculator/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/perfect-cube-calculator/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/racine-cubique-calculator/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/racine-cubique-calculator/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/racine-cubique-calculator/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/racine-cubique-calculator/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/nth-root-calculator/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/nth-root-calculator/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/nth-root-calculator/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/nth-root-calculator/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/square-root-chart/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/square-root-chart/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/square-root-chart/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/square-root-chart/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/perfect-square-calculator/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/perfect-square-calculator/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/perfect-square-calculator/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/perfect-square-calculator/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/perfect-cube-calculator/",
+    "width": 1040,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/perfect-cube-calculator/",
+    "width": 1040,
+    "theme": "dark",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/perfect-cube-calculator/",
+    "width": 390,
+    "theme": "light",
+    "status": "PASS"
+  },
+  {
+    "url": "/fr/perfect-cube-calculator/",
+    "width": 390,
+    "theme": "dark",
+    "status": "PASS"
+  }
+]

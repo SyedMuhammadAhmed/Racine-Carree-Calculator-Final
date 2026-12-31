@@ -1,0 +1,146 @@
+[
+  {
+    "lang": "en",
+    "path": "",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "racine-cubique-calculator/",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "racine-cubique-calculator/",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "nth-root-calculator/",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "nth-root-calculator/",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "square-root-chart/",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "square-root-chart/",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "perfect-square-calculator/",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "perfect-square-calculator/",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "perfect-cube-calculator/",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "en",
+    "path": "perfect-cube-calculator/",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "racine-cubique-calculator/",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "racine-cubique-calculator/",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "nth-root-calculator/",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "nth-root-calculator/",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "square-root-chart/",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "square-root-chart/",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "perfect-square-calculator/",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "perfect-square-calculator/",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "perfect-cube-calculator/",
+    "width": 1040,
+    "status": "PASS"
+  },
+  {
+    "lang": "fr",
+    "path": "perfect-cube-calculator/",
+    "width": 390,
+    "status": "PASS"
+  }
+]

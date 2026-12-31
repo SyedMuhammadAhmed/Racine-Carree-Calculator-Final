@@ -1,0 +1,1792 @@
+[
+  {
+    "lang": "",
+    "path": "",
+    "run": 0,
+    "version": "baseline",
+    "dom": 128.29999995231628,
+    "bytes": 283691,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "",
+    "run": 0,
+    "version": "preview",
+    "fcp": 616,
+    "dom": 584,
+    "bytes": 352432,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "",
+    "run": 1,
+    "version": "preview",
+    "fcp": 392,
+    "dom": 368.39999997615814,
+    "bytes": 304176,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 340,
+    "dom": 278.5,
+    "bytes": 282931,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 316,
+    "dom": 38.799999952316284,
+    "bytes": 282931,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "",
+    "run": 2,
+    "version": "preview",
+    "fcp": 356,
+    "dom": 52.699999928474426,
+    "bytes": 304176,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "",
+    "run": 3,
+    "version": "preview",
+    "fcp": 224,
+    "dom": 204.89999997615814,
+    "bytes": 304176,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 372,
+    "dom": 311.8000000715256,
+    "bytes": 282931,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 320,
+    "dom": 260.89999997615814,
+    "bytes": 282931,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "",
+    "run": 4,
+    "version": "preview",
+    "fcp": 276,
+    "dom": 262.3000000715256,
+    "bytes": 304176,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "racine-cubique-calculator/",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 428,
+    "dom": 336.60000002384186,
+    "bytes": 288127,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "racine-cubique-calculator/",
+    "run": 0,
+    "version": "preview",
+    "fcp": 356,
+    "dom": 392.2000000476837,
+    "bytes": 373513,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "racine-cubique-calculator/",
+    "run": 1,
+    "version": "preview",
+    "fcp": 332,
+    "dom": 286.40000009536743,
+    "bytes": 373513,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "racine-cubique-calculator/",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 368,
+    "dom": 279.6999999284744,
+    "bytes": 288127,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "racine-cubique-calculator/",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 408,
+    "dom": 38.39999997615814,
+    "bytes": 288127,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "racine-cubique-calculator/",
+    "run": 2,
+    "version": "preview",
+    "fcp": 336,
+    "dom": 272.7999999523163,
+    "bytes": 373513,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "racine-cubique-calculator/",
+    "run": 3,
+    "version": "preview",
+    "fcp": 316,
+    "dom": 252.39999997615814,
+    "bytes": 373513,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "racine-cubique-calculator/",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 352,
+    "dom": 278.7000000476837,
+    "bytes": 288127,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "racine-cubique-calculator/",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 412,
+    "dom": 37.200000047683716,
+    "bytes": 288127,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "racine-cubique-calculator/",
+    "run": 4,
+    "version": "preview",
+    "fcp": 336,
+    "dom": 285.8000000715256,
+    "bytes": 373513,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "nth-root-calculator/",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 260,
+    "dom": 196,
+    "bytes": 292075,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "nth-root-calculator/",
+    "run": 0,
+    "version": "preview",
+    "fcp": 444,
+    "dom": 171,
+    "bytes": 377403,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "nth-root-calculator/",
+    "run": 1,
+    "version": "preview",
+    "fcp": 248,
+    "dom": 186.60000002384186,
+    "bytes": 377403,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "nth-root-calculator/",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 268,
+    "dom": 186.89999997615814,
+    "bytes": 292075,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "nth-root-calculator/",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 284,
+    "dom": 35,
+    "bytes": 292075,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "nth-root-calculator/",
+    "run": 2,
+    "version": "preview",
+    "fcp": 252,
+    "dom": 197.29999995231628,
+    "bytes": 377403,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "nth-root-calculator/",
+    "run": 3,
+    "version": "preview",
+    "fcp": 244,
+    "dom": 193.5,
+    "bytes": 377403,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "nth-root-calculator/",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 272,
+    "dom": 197.69999992847443,
+    "bytes": 292075,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "nth-root-calculator/",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 344,
+    "dom": 280.10000002384186,
+    "bytes": 292075,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "nth-root-calculator/",
+    "run": 4,
+    "version": "preview",
+    "fcp": 312,
+    "dom": 294.1999999284744,
+    "bytes": 377403,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "square-root-chart/",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 276,
+    "dom": 202.40000009536743,
+    "bytes": 330493,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "square-root-chart/",
+    "run": 0,
+    "version": "preview",
+    "fcp": 372,
+    "dom": 339.2999999523163,
+    "bytes": 416455,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "square-root-chart/",
+    "run": 1,
+    "version": "preview",
+    "fcp": 252,
+    "dom": 193.19999992847443,
+    "bytes": 416455,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "square-root-chart/",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 248,
+    "dom": 189.39999997615814,
+    "bytes": 330493,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "square-root-chart/",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 260,
+    "dom": 185,
+    "bytes": 330493,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "square-root-chart/",
+    "run": 2,
+    "version": "preview",
+    "fcp": 240,
+    "dom": 194.60000002384186,
+    "bytes": 416455,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "square-root-chart/",
+    "run": 3,
+    "version": "preview",
+    "fcp": 328,
+    "dom": 36.89999997615814,
+    "bytes": 416455,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "square-root-chart/",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 252,
+    "dom": 189.20000004768372,
+    "bytes": 330493,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "square-root-chart/",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 264,
+    "dom": 199.5,
+    "bytes": 330493,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "square-root-chart/",
+    "run": 4,
+    "version": "preview",
+    "fcp": 264,
+    "dom": 218.70000004768372,
+    "bytes": 416455,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-square-calculator/",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 268,
+    "dom": 187.30000007152557,
+    "bytes": 319325,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-square-calculator/",
+    "run": 0,
+    "version": "preview",
+    "fcp": 292,
+    "dom": 355.60000002384186,
+    "bytes": 404653,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-square-calculator/",
+    "run": 1,
+    "version": "preview",
+    "fcp": 224,
+    "dom": 168.60000002384186,
+    "bytes": 404653,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-square-calculator/",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 248,
+    "dom": 199.10000002384186,
+    "bytes": 319325,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-square-calculator/",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 228,
+    "dom": 180.5,
+    "bytes": 319325,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-square-calculator/",
+    "run": 2,
+    "version": "preview",
+    "fcp": 300,
+    "dom": 233.20000004768372,
+    "bytes": 404653,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-square-calculator/",
+    "run": 3,
+    "version": "preview",
+    "fcp": 256,
+    "dom": 196.30000007152557,
+    "bytes": 404653,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-square-calculator/",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 300,
+    "dom": 213.80000007152557,
+    "bytes": 319325,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-square-calculator/",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 308,
+    "dom": 236.89999997615814,
+    "bytes": 319325,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-square-calculator/",
+    "run": 4,
+    "version": "preview",
+    "fcp": 232,
+    "dom": 180.5,
+    "bytes": 404653,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-cube-calculator/",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 332,
+    "dom": 183.20000004768372,
+    "bytes": 319149,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-cube-calculator/",
+    "run": 0,
+    "version": "preview",
+    "fcp": 448,
+    "dom": 192.5,
+    "bytes": 404477,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-cube-calculator/",
+    "run": 1,
+    "version": "preview",
+    "fcp": 212,
+    "dom": 164.89999997615814,
+    "bytes": 404477,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-cube-calculator/",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 240,
+    "dom": 182.89999997615814,
+    "bytes": 319149,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-cube-calculator/",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 228,
+    "dom": 171.70000004768372,
+    "bytes": 319149,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-cube-calculator/",
+    "run": 2,
+    "version": "preview",
+    "fcp": 236,
+    "dom": 177.69999992847443,
+    "bytes": 404477,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-cube-calculator/",
+    "run": 3,
+    "version": "preview",
+    "fcp": 212,
+    "dom": 166.80000007152557,
+    "bytes": 404477,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-cube-calculator/",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 236,
+    "dom": 182.09999990463257,
+    "bytes": 319149,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-cube-calculator/",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 244,
+    "dom": 183.70000004768372,
+    "bytes": 319149,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "",
+    "path": "perfect-cube-calculator/",
+    "run": 4,
+    "version": "preview",
+    "fcp": 228,
+    "dom": 182.19999992847443,
+    "bytes": 404477,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 300,
+    "dom": 32.10000002384186,
+    "bytes": 294224,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "",
+    "run": 0,
+    "version": "preview",
+    "fcp": 476,
+    "dom": 155.80000007152557,
+    "bytes": 316750,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "",
+    "run": 1,
+    "version": "preview",
+    "fcp": 276,
+    "dom": 256.2000000476837,
+    "bytes": 316750,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 276,
+    "dom": 208.39999997615814,
+    "bytes": 294224,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 292,
+    "dom": 30.899999976158142,
+    "bytes": 294224,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "",
+    "run": 2,
+    "version": "preview",
+    "fcp": 376,
+    "dom": 55.59999990463257,
+    "bytes": 316750,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "",
+    "run": 3,
+    "version": "preview",
+    "fcp": 248,
+    "dom": 227.29999995231628,
+    "bytes": 316750,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 324,
+    "dom": 38.799999952316284,
+    "bytes": 294224,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 324,
+    "dom": 30.100000023841858,
+    "bytes": 294224,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "",
+    "run": 4,
+    "version": "preview",
+    "fcp": 248,
+    "dom": 218.80000007152557,
+    "bytes": 316750,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "racine-cubique-calculator/",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 372,
+    "dom": 274.39999997615814,
+    "bytes": 302284,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "racine-cubique-calculator/",
+    "run": 0,
+    "version": "preview",
+    "fcp": 312,
+    "dom": 362.10000002384186,
+    "bytes": 387706,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "racine-cubique-calculator/",
+    "run": 1,
+    "version": "preview",
+    "fcp": 336,
+    "dom": 284.09999990463257,
+    "bytes": 387706,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "racine-cubique-calculator/",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 332,
+    "dom": 240.80000007152557,
+    "bytes": 302284,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "racine-cubique-calculator/",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 316,
+    "dom": 227.5,
+    "bytes": 302284,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "racine-cubique-calculator/",
+    "run": 2,
+    "version": "preview",
+    "fcp": 348,
+    "dom": 34.60000002384186,
+    "bytes": 387706,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "racine-cubique-calculator/",
+    "run": 3,
+    "version": "preview",
+    "fcp": 328,
+    "dom": 268.5,
+    "bytes": 387706,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "racine-cubique-calculator/",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 364,
+    "dom": 269.59999990463257,
+    "bytes": 302284,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "racine-cubique-calculator/",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 368,
+    "dom": 278.7999999523163,
+    "bytes": 302284,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "racine-cubique-calculator/",
+    "run": 4,
+    "version": "preview",
+    "fcp": 344,
+    "dom": 291,
+    "bytes": 387706,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "nth-root-calculator/",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 292,
+    "dom": 217.29999995231628,
+    "bytes": 305966,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "nth-root-calculator/",
+    "run": 0,
+    "version": "preview",
+    "fcp": 508,
+    "dom": 200.39999997615814,
+    "bytes": 391330,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "nth-root-calculator/",
+    "run": 1,
+    "version": "preview",
+    "fcp": 332,
+    "dom": 273,
+    "bytes": 391330,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "nth-root-calculator/",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 336,
+    "dom": 251.59999990463257,
+    "bytes": 305966,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "nth-root-calculator/",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 440,
+    "dom": 50.39999997615814,
+    "bytes": 305966,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "nth-root-calculator/",
+    "run": 2,
+    "version": "preview",
+    "fcp": 240,
+    "dom": 195.5,
+    "bytes": 391330,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "nth-root-calculator/",
+    "run": 3,
+    "version": "preview",
+    "fcp": 276,
+    "dom": 228.79999995231628,
+    "bytes": 391330,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "nth-root-calculator/",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 296,
+    "dom": 230.69999992847443,
+    "bytes": 305966,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "nth-root-calculator/",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 272,
+    "dom": 214.5,
+    "bytes": 305966,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "nth-root-calculator/",
+    "run": 4,
+    "version": "preview",
+    "fcp": 236,
+    "dom": 199,
+    "bytes": 391330,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "square-root-chart/",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 272,
+    "dom": 202,
+    "bytes": 332309,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "square-root-chart/",
+    "run": 0,
+    "version": "preview",
+    "fcp": 452,
+    "dom": 404.60000002384186,
+    "bytes": 418315,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "square-root-chart/",
+    "run": 1,
+    "version": "preview",
+    "fcp": 316,
+    "dom": 242.29999995231628,
+    "bytes": 418315,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "square-root-chart/",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 328,
+    "dom": 35.10000002384186,
+    "bytes": 332309,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "square-root-chart/",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 236,
+    "dom": 191.89999997615814,
+    "bytes": 332309,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "square-root-chart/",
+    "run": 2,
+    "version": "preview",
+    "fcp": 244,
+    "dom": 186.5,
+    "bytes": 418315,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "square-root-chart/",
+    "run": 3,
+    "version": "preview",
+    "fcp": 248,
+    "dom": 192.20000004768372,
+    "bytes": 418315,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "square-root-chart/",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 248,
+    "dom": 191,
+    "bytes": 332309,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "square-root-chart/",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 256,
+    "dom": 200.10000002384186,
+    "bytes": 332309,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "square-root-chart/",
+    "run": 4,
+    "version": "preview",
+    "fcp": 256,
+    "dom": 193.39999997615814,
+    "bytes": 418315,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-square-calculator/",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 260,
+    "dom": 178.40000009536743,
+    "bytes": 320025,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-square-calculator/",
+    "run": 0,
+    "version": "preview",
+    "fcp": 256,
+    "dom": 327,
+    "bytes": 405389,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-square-calculator/",
+    "run": 1,
+    "version": "preview",
+    "fcp": 244,
+    "dom": 184.19999992847443,
+    "bytes": 405389,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-square-calculator/",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 244,
+    "dom": 179.79999995231628,
+    "bytes": 320025,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-square-calculator/",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 244,
+    "dom": 181.59999990463257,
+    "bytes": 320025,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-square-calculator/",
+    "run": 2,
+    "version": "preview",
+    "fcp": 212,
+    "dom": 165.10000002384186,
+    "bytes": 405389,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-square-calculator/",
+    "run": 3,
+    "version": "preview",
+    "fcp": 276,
+    "dom": 221.30000007152557,
+    "bytes": 405389,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-square-calculator/",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 228,
+    "dom": 166.89999997615814,
+    "bytes": 320025,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-square-calculator/",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 232,
+    "dom": 169,
+    "bytes": 320025,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-square-calculator/",
+    "run": 4,
+    "version": "preview",
+    "fcp": 212,
+    "dom": 158.30000007152557,
+    "bytes": 405389,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-cube-calculator/",
+    "run": 0,
+    "version": "baseline",
+    "fcp": 244,
+    "dom": 186.29999995231628,
+    "bytes": 322014,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-cube-calculator/",
+    "run": 0,
+    "version": "preview",
+    "fcp": 452,
+    "dom": 164,
+    "bytes": 407412,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-cube-calculator/",
+    "run": 1,
+    "version": "preview",
+    "fcp": 220,
+    "dom": 169.59999990463257,
+    "bytes": 407412,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-cube-calculator/",
+    "run": 1,
+    "version": "baseline",
+    "fcp": 280,
+    "dom": 33.39999997615814,
+    "bytes": 322014,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-cube-calculator/",
+    "run": 2,
+    "version": "baseline",
+    "fcp": 248,
+    "dom": 183.59999990463257,
+    "bytes": 322014,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-cube-calculator/",
+    "run": 2,
+    "version": "preview",
+    "fcp": 228,
+    "dom": 182.20000004768372,
+    "bytes": 407412,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-cube-calculator/",
+    "run": 3,
+    "version": "preview",
+    "fcp": 296,
+    "dom": 212,
+    "bytes": 407412,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-cube-calculator/",
+    "run": 3,
+    "version": "baseline",
+    "fcp": 288,
+    "dom": 219.5,
+    "bytes": 322014,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-cube-calculator/",
+    "run": 4,
+    "version": "baseline",
+    "fcp": 348,
+    "dom": 265.39999997615814,
+    "bytes": 322014,
+    "fonts": [
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2"
+    ]
+  },
+  {
+    "lang": "fr/",
+    "path": "perfect-cube-calculator/",
+    "run": 4,
+    "version": "preview",
+    "fcp": 272,
+    "dom": 222.19999992847443,
+    "bytes": 407412,
+    "fonts": [
+      "/_astro/ibm-plex-sans-latin-600-normal.BzqTYLuK.woff2",
+      "/_astro/ibm-plex-sans-latin-700-normal.BusDUjkl.woff2",
+      "/_astro/ibm-plex-sans-latin-400-normal.BXI2GxUT.woff2",
+      "/_astro/jetbrains-mono-latin-wght-normal.B9CIFXIH.woff2",
+      "/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2"
+    ]
+  }
+]
