@@ -1,3 +1,4 @@
+import { initToolDesign } from './tool-design.js';
 import { parseNumericInput, realRoot, factorInteger, simplifyRoot, simplifyNthRoot, formatRootSymbol, exactRationalRoot, formatRationalRoot, squareRootFraction, cubeRootFraction } from '../lib/rootMath.js';
 import { rootCopy } from '../lib/rootCopy.js';
 const resultLocale = document.documentElement.lang || 'en';
@@ -14,6 +15,7 @@ const histories = {
     nth: [],
 };
 const MAX_HISTORY = 8;
+let initialSquareRender = false;
 
 // ---- DOM Ready ----
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,7 +31,49 @@ document.addEventListener('DOMContentLoaded', () => {
     initBackToTop();
     initQuickCalc();
     initAccessibleControls();
+    initSquareWorkspace();
+    initToolDesign(writeClipboardText);
 });
+
+function initSquareWorkspace() {
+    if (!document.querySelector('.square-workspace')) return;
+    initHistory();
+    renderHistory('sqrt');
+    const input = document.getElementById('sqrtInput');
+    const clear = document.getElementById('sqrtClearHistory');
+    clear?.addEventListener('click', () => {
+        histories.sqrt = [];
+        try { localStorage.removeItem('calc_history_sqrt'); } catch {}
+        renderHistory('sqrt');
+    });
+    const value = new URLSearchParams(location.hash.slice(1)).get('value');
+    if (value !== null) input.value = value;
+    initialSquareRender = true;
+    calculateSquareRoot();
+    initialSquareRender = false;
+    window.addEventListener('hashchange', () => {
+        const shared = new URLSearchParams(location.hash.slice(1)).get('value');
+        if (shared !== null) { input.value = shared; calculateSquareRoot(); }
+    });
+}
+
+function updateSquarePosition() {
+    const panel = document.getElementById('sqrtPosition');
+    if (!panel) return;
+    const content = document.getElementById('sqrtPositionContent');
+    let value;
+    try { value = parseNumericInput(document.getElementById('sqrtInput').value); }
+    catch { panel.hidden = true; return; }
+    if (value < 0) { panel.hidden = true; return; }
+    const root = Math.sqrt(value), lower = Math.floor(root), upper = Math.ceil(root);
+    const format = n => new Intl.NumberFormat(resultLocale, {maximumSignificantDigits: 12, useGrouping:false}).format(n);
+    const percent = upper === lower ? 0 : (root - lower) / (upper - lower) * 100;
+    content.innerHTML = `<div class="square-position-value">${escapeHtml(new Intl.NumberFormat(resultLocale, {maximumFractionDigits:3, useGrouping:false}).format(root))}</div>
+      <div class="square-position-track" aria-hidden="true"><span class="square-position-dot" style="left:${percent}%"></span></div>
+      <div class="square-position-labels"><span>√${escapeHtml(format(lower * lower))} = ${escapeHtml(format(lower))}</span>
+      <span>√${escapeHtml(format(upper * upper))} = ${escapeHtml(format(upper))}</span></div>`;
+    panel.hidden = false;
+}
 
 function initCalculatorButtons() {
     const calculators = [
@@ -530,6 +574,10 @@ function calculateRoot(kind) {
                 { label: copy.precision, value: exact ? copy.exact : copy.approx },
             ],
             summary: notes.join(' '), steps,
+            ...(kind === 'sqrt' && document.querySelector('.square-workspace') && simplified && !exact
+                ? { formula: `√(${inputExpression}) =`, value: simplified, badge: 'Exact',
+                    simplifiedRadical: null, copyText: simplified, copyLabel: simplified,
+                    decimalLine: `${copy.decimalValue}: ≈ ${rendered}`, breakdown: [] } : {}),
         });
         addHistory(kind, `${symbol}(${formatNum(value)})`, rendered);
     } catch (error) {
@@ -738,14 +786,78 @@ function showResult(area, { formula, value, badge, breakdown, summary, steps, si
         </div>
     `;
 
+    if (area.id === 'sqrtResult' && area.closest('.square-workspace')) {
+        const header = area.querySelector('.result-panel-header');
+        const label = header.querySelector('.result-panel-label');
+        label.textContent = badge === 'Exact' ? (resultLocale === 'fr' ? 'Réponse exacte' : 'Exact answer')
+            : (resultLocale === 'fr' ? 'Résultat' : 'Result');
+        const actions = document.createElement('div');
+        actions.className = 'square-result-actions';
+        const copyButton = area.querySelector('.btn-copy-result');
+        actions.append(copyButton);
+        const share = document.createElement('button');
+        share.type = 'button';
+        share.className = 'square-share';
+        share.textContent = resultLocale === 'fr' ? 'Partager le lien' : 'Share link';
+        const raw = document.getElementById('sqrtInput').value.trim();
+        share.addEventListener('click', async () => {
+            const url = new URL(location.href);
+            url.hash = new URLSearchParams({value: raw}).toString();
+            const original = share.textContent;
+            try {
+                await writeClipboardText(url.href);
+                share.textContent = copy.copied;
+            } catch { share.textContent = copy.copyFailed; }
+            setTimeout(() => { share.textContent = original; }, 2000);
+        });
+        actions.append(share);
+        header.append(actions);
+        const expression = area.querySelector('.result-expression');
+        const answer = area.querySelector('.result-answer');
+        if (expression && answer) answer.prepend(expression);
+        const rawNumber = document.getElementById('sqrtInput').value.trim();
+        const parts = String(value).match(/^(\d+)√(\d+)$/);
+        if (/^\d+$/.test(rawNumber) && parts) {
+            const coefficient = Number(parts[1]), remainder = Number(parts[2]);
+            const square = coefficient * coefficient;
+            const rows = resultLocale === 'fr'
+                ? [['Plus grand carré', rawNumber + ' = ' + square + ' × ' + remainder],
+                   ['Séparer la racine', '√' + square + ' × √' + remainder],
+                   ['Résultat', String(value)]]
+                : [['Largest square', rawNumber + ' = ' + square + ' × ' + remainder],
+                   ['Split the root', '√' + square + ' × √' + remainder],
+                   ['Result', String(value)]];
+            const compact = document.createElement('div');
+            compact.className = 'square-compact-steps';
+            for (const [label, math] of rows) {
+                const row = document.createElement('div');
+                const name = document.createElement('span'), answer = document.createElement('strong');
+                name.textContent = label; answer.textContent = math;
+                row.append(name, answer); compact.append(row);
+            }
+            const check = document.createElement('p');
+            check.className = 'square-check';
+            check.textContent = (resultLocale === 'fr' ? 'Vérification : ' : 'Check: ')
+                + coefficient + '² × ' + remainder + ' = ' + rawNumber;
+            compact.append(check);
+            const filled = area.querySelector('.result-filled');
+            const summary = area.querySelector('.result-summary');
+            const steps = area.querySelector('.result-steps');
+            filled.insertBefore(compact, summary || steps || null);
+            if (summary && steps) steps.append(summary);
+        }
+        updateSquarePosition();
+    }
     area.querySelector('.btn-copy-result')?.addEventListener('click', event => {
         copyResultText(event.currentTarget, copyText ?? value);
     });
 
-    area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!initialSquareRender) area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function showError(area, message) {
+    const position = document.getElementById('sqrtPosition');
+    if (area?.id === 'sqrtResult' && position) position.hidden = true;
     if (!area) return;
     area.classList.add('has-result', 'error');
 
@@ -763,11 +875,30 @@ function showError(area, message) {
     area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+async function writeClipboardText(text) {
+    try {
+        if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(text);
+    } catch {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;left:-9999px;top:0';
+        const previous = document.activeElement;
+        document.body.append(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); }
+        finally { field.remove(); previous?.focus(); }
+        if (!copied) throw new Error('Clipboard unavailable');
+    }
+}
+
 async function copyResultText(btn, text) {
     const span = btn.querySelector('span');
     const original = span?.textContent;
     try {
-        await navigator.clipboard.writeText(text);
+        await writeClipboardText(text);
         if (span) span.textContent = copy.copied;
     } catch {
         if (span) span.textContent = copy.copyFailed;
@@ -797,6 +928,12 @@ function renderHistory(type) {
     const calcFns = { sqrt: calculateSquareRoot, cbrt: calculateCubeRoot, nth: calculateNthRoot };
     const inputIds = { sqrt: 'sqrtInput', cbrt: 'cbrtInput', nth: 'nthValue' };
 
+    if (type === 'sqrt' && document.querySelector('.square-workspace')) {
+        const empty = document.getElementById('sqrtHistoryEmpty');
+        const clear = document.getElementById('sqrtClearHistory');
+        if (empty) empty.hidden = histories.sqrt.length > 0;
+        if (clear) clear.hidden = histories.sqrt.length === 0;
+    }
     const list = document.getElementById(listMap[type]);
     if (list) {
         const entries = histories[type]
@@ -815,6 +952,14 @@ function renderHistory(type) {
                 result.className = 'history-result';
                 result.textContent = `= ${item.result}`;
                 entry.append(expression, result);
+                if (type === 'sqrt' && document.querySelector('.square-workspace')) {
+                    entry.addEventListener('click', () => {
+                        const match = item.expression.match(/^√(?:\((.*)\)|(.*))$/);
+                        if (!match) return;
+                        document.getElementById('sqrtInput').value = match[1] ?? match[2];
+                        calculateSquareRoot();
+                    });
+                }
                 return entry;
             });
         list.replaceChildren(...entries);
@@ -822,6 +967,7 @@ function renderHistory(type) {
 }
 
 function addHistory(type, expression, result) {
+    if (initialSquareRender) return;
     histories[type].unshift({ expression, result });
     if (histories[type].length > MAX_HISTORY) {
         histories[type].pop();

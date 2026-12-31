@@ -189,6 +189,9 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span>{chartWidgetI18n.btnCopy}</span>
               </button>
+              {(lang === 'en' || lang === 'fr') && <button type="button" class="btn-chart-action" id="downloadCsvBtn">
+                <span>{lang === 'fr' ? 'Télécharger le CSV' : 'Download CSV'}</span>
+              </button>}
               <button type="button" class="btn-chart-action" id="printChartBtn" title="Print or save as PDF">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                 <span>{chartWidgetI18n.btnPrint}</span>
@@ -995,36 +998,39 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
       });
     }
 
-    // Copy CSV Action
-    const copyCsvBtn = document.getElementById('copyCsvBtn');
-    if (copyCsvBtn) {
-      copyCsvBtn.addEventListener('click', () => {
-        if (!currentRows || !currentRows.length) return;
-        const panel = document.getElementById('panelChartGenerator');
-        const i18n = panel && panel.dataset.i18n ? JSON.parse(panel.dataset.i18n) : {};
-        const headers = [
-          i18n.csvHeaderNumber || 'Number (n)',
-          i18n.csvHeaderRoot || 'Square Root (√n)',
-          i18n.csvHeaderRadical || 'Simplified Radical',
-          i18n.csvHeaderSquared || 'Squared (n²)',
-          i18n.csvHeaderType || 'Type'
-        ];
-        const csvLines = [headers.join(',')];
-        currentRows.forEach(r => {
-          const typeStr = r.isPerfect ? (i18n.csvTypePerfect || 'Perfect Square') : (i18n.csvTypeIrrational || 'Irrational');
-          csvLines.push('"' + r.numStr + '","' + r.rootStr + '","' + r.radicalStr + '","' + r.squaredStr + '","' + typeStr + '"');
-        });
-        const csvContent = csvLines.join('\n');
-        navigator.clipboard.writeText(csvContent).then(() => {
-          const span = copyCsvBtn.querySelector('span');
-          if (span) {
-            const orig = span.textContent;
-            span.textContent = i18n.copiedCsv || 'Copied CSV!';
-            setTimeout(() => { span.textContent = orig; }, 2000);
-          }
-        }).catch(() => {});
-      });
+    function chartCsvContent() {
+      if (!currentRows.length) return '';
+      const panel = document.getElementById('panelChartGenerator');
+      const i18n = panel && panel.dataset.i18n ? JSON.parse(panel.dataset.i18n) : {};
+      const rows = [[i18n.csvHeaderNumber || 'Number (n)', i18n.csvHeaderRoot || 'Square Root (√n)',
+        i18n.csvHeaderRadical || 'Simplified Radical', i18n.csvHeaderSquared || 'Squared (n²)', i18n.csvHeaderType || 'Type']];
+      currentRows.forEach(r => rows.push([r.numStr, r.rootStr, r.radicalStr, r.squaredStr,
+        r.isPerfect ? (i18n.csvTypePerfect || 'Perfect Square') : (i18n.csvTypeIrrational || 'Irrational')]));
+      return rows.map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\n');
     }
+    const copyCsvBtn = document.getElementById('copyCsvBtn');
+    copyCsvBtn?.addEventListener('click', () => {
+      const csv = chartCsvContent();
+      if (!csv) return;
+      navigator.clipboard.writeText(csv).then(() => {
+        const span = copyCsvBtn.querySelector('span');
+        if (!span) return;
+        const original = span.textContent;
+        const panel = document.getElementById('panelChartGenerator');
+        const i18n = panel?.dataset.i18n ? JSON.parse(panel.dataset.i18n) : {};
+        span.textContent = i18n.copiedCsv || 'Copied CSV!';
+        setTimeout(() => { span.textContent = original; }, 2000);
+      }).catch(() => {});
+    });
+    document.getElementById('downloadCsvBtn')?.addEventListener('click', () => {
+      const csv = chartCsvContent();
+      if (!csv) return;
+      const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+      const link = document.createElement('a');
+      link.href = url; link.download = 'square-root-chart.csv';
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
 
     // Print Action
     const printBtn = document.getElementById('printChartBtn');

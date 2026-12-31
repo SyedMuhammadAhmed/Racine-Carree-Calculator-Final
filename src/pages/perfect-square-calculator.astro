@@ -1,4 +1,5 @@
 ---
+import ToolTabs from '../components/ToolTabs.astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -33,9 +34,10 @@ const perfectFaqs = [
   faqItems={perfectFaqs}
 >
   <Navbar lang={lang} />
-  <main id="main-content">
+  <main id="main-content" class="tool-design-scope">
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
+        <ToolTabs lang="en" active={4} />
         <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Perfect Square Calculator', url: '/perfect-square-calculator/' }]} />
         <header class="hero-compact hero-compact--centered">
           <h1 class="hero-title">

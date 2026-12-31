@@ -1,0 +1,11 @@
+---
+import '../styles/tool-design.css';
+const { lang = 'en', active = 0 } = Astro.props;
+const labels = lang === 'fr'
+  ? ['Racine carrée', 'Racine cubique', 'Racine n-ième', 'Tableau', 'Carré parfait', 'Cube parfait']
+  : ['Square root', 'Cube root', 'Nth root', 'Chart', 'Perfect square', 'Perfect cube'];
+const paths = ['', 'racine-cubique-calculator/', 'nth-root-calculator/', 'square-root-chart/', 'perfect-square-calculator/', 'perfect-cube-calculator/'];
+---
+<nav class="redesign-tabs tool-design-head" aria-label={lang === 'fr' ? 'Calculatrices' : 'Calculators'}>
+  {paths.map((path, i) => <a href={(lang === 'fr' ? '/fr/' : '/') + path} aria-current={i === active ? 'page' : undefined}>{labels[i]}</a>)}
+</nav>

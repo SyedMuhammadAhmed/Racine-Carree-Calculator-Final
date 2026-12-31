@@ -1,4 +1,5 @@
 ---
+import ToolTabs from '../components/ToolTabs.astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Calculator from '../components/Calculator.astro';
@@ -31,6 +32,7 @@ const faqs = [...faqSource.matchAll(/^### (.+)\r?\n\s*([^\r\n]+)/gm)]
   <main id="main-content">
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
+        <ToolTabs lang="en" />
         <header class="homepage-intro" set:html={introHtml} />
         <Calculator lang="en" />
       </div>

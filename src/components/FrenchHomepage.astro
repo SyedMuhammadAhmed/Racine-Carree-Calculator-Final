@@ -1,4 +1,5 @@
 ---
+import ToolTabs from './ToolTabs.astro';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import article from '../../homepage-fr.md?raw';
 import Layout from '../layouts/Layout.astro';
@@ -29,6 +30,7 @@ const faqs = [...faqSource.matchAll(/^### (.+)\r?\n\s*([^\r\n]+)/gm)]
   <main id="main-content">
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
+        <ToolTabs lang="fr" />
         <header class="homepage-intro" set:html={introHtml} />
         <Calculator lang="fr" showQuick={false} />
       </div>
