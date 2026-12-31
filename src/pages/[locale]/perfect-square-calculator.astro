@@ -48,7 +48,7 @@ const perfectFaqs = isFrench ? [
   faqItems={perfectFaqs}
 >
   <Navbar lang={lang} contentLang={lang} />
-  <main id="main-content" class={lang === 'fr' ? 'tool-design-scope' : undefined}>
+  <main id="main-content" class={lang === 'fr' ? 'tool-design-scope' : 'tool-design-scope translated-tool-scope'}>
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
         <Breadcrumbs ariaLabel={isFrench ? 'Fil d’Ariane' : 'Breadcrumb'} items={[{ label: t('nav.home', 'Home'), url: getLocalizedUrl('/', lang) }, { label: t('nav.perfect', 'Perfect Square Calculator'), url: getLocalizedUrl('/perfect-square-calculator/', lang) }]} />

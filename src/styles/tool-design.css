@@ -324,3 +324,21 @@ body:has(.tool-design-scope)::before { display:none; }
 }
 .tool-design-scope .result-panel .result-decimal-line { text-align:left !important; }
 .tool-design-scope .result-panel .square-result-actions { display:flex; flex-wrap:wrap; gap:8px; }
+
+/* The same answer layout also applies to translated tool pages. */
+.tool-design-scope.translated-tool-scope { padding-top:20px; }
+.translated-tool-scope .calc-widget-flow > .calc-step--results {
+  grid-column:1 / -1 !important;
+}
+.translated-tool-scope .result-panel .result-filled {
+  padding:0; min-width:0; text-align:left;
+}
+.translated-tool-scope .result-panel .result-answer {
+  justify-content:flex-start !important; overflow-wrap:anywhere;
+}
+.translated-tool-scope .result-panel .result-panel-header {
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+}
+.translated-tool-scope .result-panel .result-decimal-line {
+  text-align:left !important;
+}

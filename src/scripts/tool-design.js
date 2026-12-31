@@ -13,6 +13,8 @@ function floorPowerRoot(n, degree) {
 }
 
 export function initToolDesign(writeClipboardText) {
+  // The enhanced controls use English/French labels. Other locales keep their own controls.
+  if (!['en', 'fr'].includes(document.documentElement.lang)) return;
   const scope = document.querySelector('.tool-design-scope');
   if (!scope) return;
   const fr = document.documentElement.lang === 'fr';

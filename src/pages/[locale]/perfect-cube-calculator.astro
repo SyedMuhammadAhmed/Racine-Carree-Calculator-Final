@@ -49,7 +49,7 @@ const cubeFaqs = isFrench ? [
   faqItems={cubeFaqs}
 >
   <Navbar lang={lang} contentLang={lang} />
-  <main id="main-content" class={lang === 'fr' ? 'tool-design-scope' : undefined}>
+  <main id="main-content" class={lang === 'fr' ? 'tool-design-scope' : 'tool-design-scope translated-tool-scope'}>
     {isFrench ? (
       <>
         <div class="above-fold-stack french-cube-breadcrumb"><Breadcrumbs items={[{ label: t('nav.home', 'Accueil'), url: getLocalizedUrl('/', lang) }, { label: 'Cube parfait', url: getLocalizedUrl('/perfect-cube-calculator/', lang) }]} /></div>
