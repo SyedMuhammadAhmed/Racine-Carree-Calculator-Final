@@ -36,9 +36,9 @@ const alternateLinks = getPageAlternateLinks('/racine-cubique-calculator/');
 >
   <Navbar lang={lang} />
   <main id="main-content" class="tool-design-scope">
-    <div class="tool-tabs-wrap"><ToolTabs lang="en" active={1} /></div>
     <section class="cube-home-intro" id="hero" set:html={introHtml} />
     <CubeRootCalculator />
+    <div class="tool-tabs-wrap"><ToolTabs lang="en" active={1} /></div>
     <article class="cube-home-article">
       <div class="article-copy" set:html={bodyHtml} />
     </article>

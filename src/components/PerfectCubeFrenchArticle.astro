@@ -12,6 +12,8 @@ const cubes = Array.from({ length: 20 }, (_, i) => (i + 1) ** 3);
     <div class="calc-suite" id="calcSuite"><slot name="calculator" /></div>
   </section>
 
+  <slot name="navigation" />
+
   <section class="article-section" id="section-what-is-perfect-cube">
     <h2>Qu’est-ce qu’un cube parfait ?</h2>
     <p>Un cube parfait est un nombre entier élevé à la puissance 3, c’est-à-dire n × n × n.</p>
@@ -21,7 +23,7 @@ const cubes = Array.from({ length: 20 }, (_, i) => (i + 1) ** 3);
 
   <section class="article-section" id="section-how-to-use">
     <h2>Comment utiliser le vérificateur</h2>
-    <ol><li>Saisissez un nombre entier.</li><li>Cliquez sur le bouton de vérification.</li><li>Lisez le résultat.</li></ol>
+    <ol><li>Saisissez un nombre entier.</li><li>Le résultat s’affiche automatiquement.</li><li>Lisez le résultat.</li></ol>
   </section>
 
   <section class="article-section" id="section-how-to-check-by-hand">

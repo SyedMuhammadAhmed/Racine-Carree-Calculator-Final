@@ -52,7 +52,6 @@ const chartFaqs = isFrenchChart ? [
   <main id="main-content" class={lang === 'fr' ? 'tool-design-scope' : undefined}>
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
-        {lang === 'fr' && <ToolTabs lang="fr" active={3} />}
         <Breadcrumbs ariaLabel={isFrenchChart ? 'Fil d’Ariane' : 'Breadcrumb'} items={[{ label: t('nav.home', 'Home'), url: getLocalizedUrl('/', lang) }, { label: t('nav.chart', 'Square Root Chart Generator'), url: getLocalizedUrl('/square-root-chart/', lang) }]} />
         <header class="hero-compact hero-compact--centered">
           <h1 class="hero-title">
@@ -87,6 +86,7 @@ const chartFaqs = isFrenchChart ? [
             <ChartGenerator lang={lang} initialStart={1} initialEnd={isFrenchChart ? 100 : 25} autoGenerate={isFrenchChart} />
           </div>
         </section>
+        {lang === 'fr' && <ToolTabs lang="fr" active={3} />}
       </div>
     </section>
 

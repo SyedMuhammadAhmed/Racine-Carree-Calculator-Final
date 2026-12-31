@@ -6,6 +6,7 @@ const labels = lang === 'fr'
   : ['Square root', 'Cube root', 'Nth root', 'Chart', 'Perfect square', 'Perfect cube'];
 const paths = ['', 'racine-cubique-calculator/', 'nth-root-calculator/', 'square-root-chart/', 'perfect-square-calculator/', 'perfect-cube-calculator/'];
 ---
-<nav class="redesign-tabs tool-design-head" aria-label={lang === 'fr' ? 'Calculatrices' : 'Calculators'}>
-  {paths.map((path, i) => <a href={(lang === 'fr' ? '/fr/' : '/') + path} aria-current={i === active ? 'page' : undefined}>{labels[i]}</a>)}
+<nav class="redesign-tabs calculator-links" aria-label={lang === 'fr' ? 'Autres calculatrices' : 'Other calculators'}>
+  <span class="calculator-links-label">{lang === 'fr' ? 'Autres calculatrices' : 'Other calculators'}</span>
+  {paths.map((path, i) => i !== active && <a href={(lang === 'fr' ? '/fr/' : '/') + path}>{labels[i]}</a>)}
 </nav>

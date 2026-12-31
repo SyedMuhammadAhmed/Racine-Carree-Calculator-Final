@@ -1665,16 +1665,14 @@ const displayFaqs = (faqs && faqs.length > 0) ? faqs : content.faqs;
         if (!num) return;
         
         const calcInput = document.getElementById('sqrtInput') || document.querySelector('#calculator-section input[type="number"], .calculator-card input');
-        const calcBtn = document.getElementById('sqrtCalcBtn') || document.querySelector('#calculator-section button[type="submit"], .calculator-card button[type="submit"], .calc-submit-btn');
+
         
         if (calcInput) {
           calcInput.value = num;
           calcInput.dispatchEvent(new Event('input', { bubbles: true }));
           calcInput.dispatchEvent(new Event('change', { bubbles: true }));
           
-          if (calcBtn) {
-            calcBtn.click();
-          }
+
           
           // Smooth scroll to calculator
           const targetSection = document.getElementById('calculator-section') || document.getElementById('hero') || calcInput;

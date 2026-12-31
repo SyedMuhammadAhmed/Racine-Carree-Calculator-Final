@@ -50,19 +50,18 @@ const cubeFaqs = isFrench ? [
 >
   <Navbar lang={lang} contentLang={lang} />
   <main id="main-content" class={lang === 'fr' ? 'tool-design-scope' : undefined}>
-    {isFrench && <div class="tool-tabs-wrap"><ToolTabs lang="fr" active={5} /></div>}
     {isFrench ? (
       <>
         <div class="above-fold-stack french-cube-breadcrumb"><Breadcrumbs items={[{ label: t('nav.home', 'Accueil'), url: getLocalizedUrl('/', lang) }, { label: 'Cube parfait', url: getLocalizedUrl('/perfect-cube-calculator/', lang) }]} /></div>
         <PerfectCubeFrenchArticle faqs={cubeFaqs}>
           <PerfectCubeWidget slot="calculator" lang={lang} />
+          <ToolTabs slot="navigation" lang="fr" active={5} />
         </PerfectCubeFrenchArticle>
       </>
     ) : (
     <>
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
-        {lang === 'fr' && <ToolTabs lang="fr" active={5} />}
         <Breadcrumbs items={[{ label: t('nav.home', 'Home'), url: getLocalizedUrl('/', lang) }, { label: t('nav.cube', 'Perfect Cube Calculator'), url: getLocalizedUrl('/perfect-cube-calculator/', lang) }]} />
         <header class="hero-compact hero-compact--centered">
           <h1 class="hero-title">

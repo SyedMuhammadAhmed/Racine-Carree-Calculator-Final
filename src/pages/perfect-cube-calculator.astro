@@ -27,7 +27,6 @@ const cubeFaqs = [
   <main id="main-content" class="tool-design-scope">
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
-        <ToolTabs lang="en" active={5} />
         <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Perfect Cube Calculator', url: '/perfect-cube-calculator/' }]} />
         <header class="hero-compact hero-compact--centered">
           <h1 class="hero-title">Perfect Cube Calculator</h1>
@@ -37,6 +36,7 @@ const cubeFaqs = [
           <div class="calc-stage-glow" aria-hidden="true"></div>
           <div class="calc-suite" id="calcSuite"><PerfectCubeWidget lang={lang} /></div>
         </section>
+        <ToolTabs lang="en" active={5} />
       </div>
     </section>
     <PerfectCubeContent faqs={cubeFaqs} />

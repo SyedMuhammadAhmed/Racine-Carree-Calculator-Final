@@ -821,12 +821,12 @@ const commonSimplifications = [
     // 1. Quick-Try Chips & Calculation test triggers
     const triggerCbrtCalculation = (num) => {
       const input = document.getElementById('cbrtInput');
-      const btn = document.getElementById('cbrtCalcBtn');
-      if (input && btn) {
+
+      if (input) {
         input.value = num;
         input.dispatchEvent(new Event('input', { bubbles: true }));
         input.dispatchEvent(new Event('change', { bubbles: true }));
-        btn.click();
+
         const stage = document.getElementById('calculators') || input;
         stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }

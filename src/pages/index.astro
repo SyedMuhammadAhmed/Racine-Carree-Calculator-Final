@@ -32,9 +32,9 @@ const faqs = [...faqSource.matchAll(/^### (.+)\r?\n\s*([^\r\n]+)/gm)]
   <main id="main-content">
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
-        <ToolTabs lang="en" />
         <header class="homepage-intro" set:html={introHtml} />
         <Calculator lang="en" />
+        <ToolTabs lang="en" />
       </div>
     </section>
     <article class="homepage-article" id="what-is-racine">

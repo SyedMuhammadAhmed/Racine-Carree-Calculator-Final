@@ -22,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initNavbar();
     initDropdowns();
-    initKeyboardShortcuts();
     initCalculatorButtons();
     initLanguagePickers();
     initContactForm();
@@ -49,7 +48,7 @@ function initSquareWorkspace() {
     const value = new URLSearchParams(location.hash.slice(1)).get('value');
     if (value !== null) input.value = value;
     initialSquareRender = true;
-    calculateSquareRoot();
+    if (input.value.trim()) calculateSquareRoot();
     initialSquareRender = false;
     window.addEventListener('hashchange', () => {
         const shared = new URLSearchParams(location.hash.slice(1)).get('value');
@@ -76,15 +75,51 @@ function updateSquarePosition() {
 }
 
 function initCalculatorButtons() {
-    const calculators = [
-        ['sqrtCalcBtn', calculateSquareRoot],
-        ['cbrtCalcBtn', calculateCubeRoot],
-        ['nthCalcBtn', calculateNthRoot],
+    const roots = [
+        [['sqrtInput'], 'sqrtResult', calculateSquareRoot],
+        [['cbrtInput'], 'cbrtResult', calculateCubeRoot],
+        [['nthValue', 'nthDegree'], 'nthResult', calculateNthRoot],
     ];
-
-    calculators.forEach(([id, calculate]) => {
-        document.getElementById(id)?.addEventListener('click', calculate);
-    });
+    const tools = [
+        [['perfectInput'], 'perfectResult'],
+        [['cubeInput'], 'cubeResult'],
+        [['rangeStart', 'rangeEnd', 'rangeStep', 'rangePrecision'], null],
+    ];
+    for (const [ids, resultId, calculate] of [...roots, ...tools]) {
+        const fields = ids.map(id => document.getElementById(id)).filter(Boolean);
+        if (!fields.length) continue;
+        let timer;
+        const run = () => {
+            clearTimeout(timer);
+            if (resultId && fields.some(field => !field.value.trim())) {
+                const result = document.getElementById(resultId);
+                result?.replaceChildren();
+                result?.classList.remove('has-result', 'error');
+                if (resultId === 'sqrtResult') {
+                    const position = document.getElementById('sqrtPosition');
+                    if (position) position.hidden = true;
+                }
+                return;
+            }
+            if (calculate) calculate();
+            else fields[0].dispatchEvent(new Event('tool-calculate'));
+        };
+        const schedule = () => {
+            if (fields.every(field => !field.value.trim() || field.tagName === 'SELECT')) {
+                run();
+                return;
+            }
+            clearTimeout(timer);
+            timer = setTimeout(run, 300);
+        };
+        fields.forEach(field => {
+            field.addEventListener('input', schedule);
+            field.addEventListener('change', run);
+            field.addEventListener('keydown', event => {
+                if (event.key === 'Enter') { event.preventDefault(); run(); }
+            });
+        });
+    }
 }
 
 function initLanguagePickers() {
@@ -823,10 +858,10 @@ function showResult(area, { formula, value, badge, breakdown, summary, steps, si
             const rows = resultLocale === 'fr'
                 ? [['Plus grand carré', rawNumber + ' = ' + square + ' × ' + remainder],
                    ['Séparer la racine', '√' + square + ' × √' + remainder],
-                   ['Résultat', String(value)]]
+                   ['Racine extraite', String(coefficient)]]
                 : [['Largest square', rawNumber + ' = ' + square + ' × ' + remainder],
                    ['Split the root', '√' + square + ' × √' + remainder],
-                   ['Result', String(value)]];
+                   ['Extracted root', String(coefficient)]];
             const compact = document.createElement('div');
             compact.className = 'square-compact-steps';
             for (const [label, math] of rows) {
@@ -846,13 +881,13 @@ function showResult(area, { formula, value, badge, breakdown, summary, steps, si
             filled.insertBefore(compact, summary || steps || null);
             if (summary && steps) steps.append(summary);
         }
-        updateSquarePosition();
+
     }
     area.querySelector('.btn-copy-result')?.addEventListener('click', event => {
         copyResultText(event.currentTarget, copyText ?? value);
     });
 
-    if (!initialSquareRender) area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // Automatic updates keep keyboard focus and scroll position in place.
 }
 
 function showError(area, message) {
@@ -872,7 +907,7 @@ function showError(area, message) {
     detail.textContent = message;
     wrapper.append(icon, detail);
     area.replaceChildren(wrapper);
-    area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // Keep the input in view on validation errors.
 }
 
 async function writeClipboardText(text) {
@@ -968,6 +1003,7 @@ function renderHistory(type) {
 
 function addHistory(type, expression, result) {
     if (initialSquareRender) return;
+    if (histories[type][0]?.expression === expression && histories[type][0]?.result === result) return;
     histories[type].unshift({ expression, result });
     if (histories[type].length > MAX_HISTORY) {
         histories[type].pop();

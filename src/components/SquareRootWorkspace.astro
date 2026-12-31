@@ -9,26 +9,13 @@ const quickNumbers = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,25,36,4
     <span class="square-symbol" aria-hidden="true">√</span>
     <div class="square-field">
       <label for="sqrtInput">{fr ? 'Nombre ou fraction' : 'Number or fraction'}</label>
-      <input type="text" inputmode="text" id="sqrtInput" value="72" autocomplete="off" aria-describedby="sqrtFormatHelp">
+      <input type="text" inputmode="text" id="sqrtInput" autocomplete="off" aria-describedby="sqrtFormatHelp">
     </div>
-    <button id="sqrtCalcBtn" type="button">{fr ? 'Calculer' : 'Calculate'}</button>
   </div>
   <p id="sqrtFormatHelp" class="square-help">{fr ? 'Utilisez une virgule ou un point pour les décimaux, ou une fraction comme 9/16.' : 'Use a decimal point or comma, or a fraction such as 9/16.'}</p>
   <div class="square-grid">
     <div class="square-answer-card"><div class="result-panel" id="sqrtResult" aria-live="polite" aria-atomic="true"></div></div>
-    <aside class="square-side">
-      <section class="square-side-card" id="sqrtPosition" hidden>
-        <h2>{fr ? 'Encadrement' : 'Where it sits'}</h2>
-        <div id="sqrtPositionContent"></div>
-      </section>
-      <section class="square-side-card">
-        <div class="square-recent-heading"><h2>{fr ? 'Calculs récents' : 'Recent'}</h2>
-          <button type="button" id="sqrtClearHistory" hidden>{fr ? 'Effacer' : 'Clear'}</button>
-        </div>
-        <div id="sqrtHistoryList"></div>
-        <p id="sqrtHistoryEmpty">{fr ? 'Aucun calcul récent.' : 'No recent calculations.'}</p>
-      </section>
-    </aside>
+
   </div>
   {showQuick && <details class="square-quick">
     <summary>{fr ? 'Calculs rapides' : 'Quick calculations'}</summary>

@@ -36,7 +36,6 @@ const chartFaqs = [
   <main id="main-content" class="tool-design-scope">
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
-        <ToolTabs lang="en" active={3} />
         <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Square Root Chart Generator', url: '/square-root-chart/' }]} />
         <header class="hero-compact hero-compact--centered">
           <h1 class="hero-title"><span class="title-line">Square Root Chart and Table Generator</span></h1>
@@ -50,6 +49,7 @@ const chartFaqs = [
             <ChartGenerator lang={lang} initialStart={1} initialEnd={100} autoGenerate={true} />
           </div>
         </section>
+        <ToolTabs lang="en" active={3} />
       </div>
     </section>
 

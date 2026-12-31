@@ -145,13 +145,6 @@ body:has(.tool-design-scope)::before { display:none; }
 }
 
 /* Navigation and input layout shared by the remaining tools. */
-.tool-design-scope .redesign-tabs { display:flex; flex-wrap:wrap; gap:8px; }
-.tool-design-scope .redesign-tabs a {
-  display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:8px 15px;
-  border:1px solid var(--td-border); border-radius:999px; background:var(--td-card);
-  color:var(--td-text); font-size:.95rem; font-weight:600; text-decoration:none;
-}
-.tool-design-scope .redesign-tabs a[aria-current="page"] { background:var(--td-text); color:var(--td-card); }
 .tool-design-scope > .calc-stage { max-width:960px; margin:16px auto 32px; }
 .tool-design-scope .cube-home-intro { padding:0 !important; margin:0 auto 16px !important; text-align:left !important; }
 .tool-design-scope :is(.cube-home-intro h1,.hero-title,.perfect-cube-article > h1) {
@@ -287,3 +280,47 @@ body:has(.tool-design-scope)::before { display:none; }
   .tool-design-scope .calc-widget-flow > .calc-step--action { margin-top:0; }
   .tool-design-scope .perfect-cube-article { padding-inline:0 !important; }
 }
+
+/* Related tools appear after the calculator in reading and keyboard order. */
+.calculator-links {
+  --cl-card:var(--sq-card,var(--td-card,#fff));
+  --cl-text:var(--sq-text,var(--td-text,#14213d));
+  --cl-muted:var(--sq-muted,var(--td-muted,#4a5775));
+  --cl-blue:var(--sq-blue,var(--td-blue,#1f4fd8));
+  --cl-border:var(--sq-border,var(--td-border,#c5d0e3));
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  margin:12px 0 0; padding:16px 0 0; border-top:1px solid var(--cl-border);
+}
+.calculator-links-label {
+  flex-basis:100%; color:var(--cl-muted); font-size:.95rem; font-weight:600;
+}
+.calculator-links a {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:46px; padding:8px 16px; border:1px solid var(--cl-border);
+  border-radius:999px; background:var(--cl-card); color:var(--cl-blue);
+  font-size:.95rem; font-weight:600; text-decoration:none;
+}
+.calculator-links a:hover {
+  border-color:var(--cl-blue); background:color-mix(in srgb,var(--cl-blue) 10%,var(--cl-card));
+}
+.calculator-links a:focus-visible { outline:3px solid var(--cl-blue); outline-offset:3px; }
+
+/* Inputs use the full row when calculations run automatically. */
+.tool-design-scope .calc-widget-flow > .calc-step:not(.calc-step--action):not(.calc-step--results) {
+  grid-column:1 / -1 !important;
+}
+
+/* An empty calculator has no answer card or empty space beneath the input. */
+.tool-design-scope .calc-step--results:not(:has(.result-panel.has-result)) { display:none !important; }
+
+/* Root answers use the full width. Checkers retain their nearby values. */
+.tool-design-scope .result-panel .result-filled { min-width:0; }
+.tool-design-scope .result-panel .result-answer {
+  align-items:baseline; gap:8px !important; line-height:1.25; overflow-wrap:anywhere;
+}
+.tool-design-scope .result-panel .result-panel-header,
+.tool-design-scope .result-panel .tool-result-header {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+}
+.tool-design-scope .result-panel .result-decimal-line { text-align:left !important; }
+.tool-design-scope .result-panel .square-result-actions { display:flex; flex-wrap:wrap; gap:8px; }

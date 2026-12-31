@@ -63,14 +63,7 @@ const quickTestLabel = isFrench ? 'Exemples' : t('cube.calc.quickTest', 'Quick T
       </section>
 
       <!-- ── Calculate Action ── -->
-      <section class="calc-step calc-step--action" aria-label={isFrench ? 'Action de vérification' : 'Calculate action'}>
-        <button class="btn-calc-primary" id="cubeCalcBtn" type="button" aria-label={checkLabel}>
-          <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-          <span>{checkButton}</span>
-        </button>
-      </section>
+
 
       <!-- ── Results Section (Hidden until user clicks Check) ── -->
       <section class="calc-step calc-step--results" aria-label={isFrench ? 'Résultat du calcul' : 'Calculation results'}>
@@ -384,20 +377,15 @@ const quickTestLabel = isFrench ? 'Exemples' : t('cube.calc.quickTest', 'Quick T
           </div>
           <details class="result-steps" open><summary class="result-steps-header">${i18n.proofTitle || 'Proof & Verification Steps'}</summary><ol class="result-steps-list"><li class="result-step"><span class="result-step-num">1</span><span class="result-step-math">${shown} ${exactStatus}.</span></li><li class="result-step"><span class="result-step-num">2</span><span class="result-step-math">${rootLine}</span></li><li class="result-step"><span class="result-step-num">3</span><span class="result-step-math">${isPerfect ? `${rootShown}³ = ${shown}` : `${formatBigInt(lowerCube)} &lt; ${shown} &lt; ${formatBigInt(upperCube)}; ${document.documentElement.lang === 'fr' ? 'le cube le plus proche' : 'nearest cube'} = ${formatBigInt(nearest)}.`}</span></li></ol></details>
         </div>`;
-      resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      // Keep the input in view while results update.
     }
 
     function checkPerfectCube() {
       const input = document.getElementById('cubeInput');
       const resultArea = document.getElementById('cubeResult');
-      const calcBtn = document.getElementById('cubeCalcBtn');
 
       if (!input || !resultArea) return;
 
-      if (calcBtn) {
-        calcBtn.classList.add('is-calculating');
-        setTimeout(() => calcBtn.classList.remove('is-calculating'), 500);
-      }
 
       const panel = document.getElementById('panelPerfectCube');
       const i18n = panel && panel.dataset.i18n ? JSON.parse(panel.dataset.i18n) : {};
@@ -677,7 +665,7 @@ const quickTestLabel = isFrench ? 'Exemples' : t('cube.calc.quickTest', 'Quick T
         `;
       }
 
-      resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      // Keep the input in view while results update.
     }
 
     function showError(message) {
@@ -690,16 +678,13 @@ const quickTestLabel = isFrench ? 'Exemples' : t('cube.calc.quickTest', 'Quick T
           <p class="result-error-text">${message}</p>
         </div>
       `;
-      resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      // Keep the input in view while results update.
     }
 
     // Connect calculate button
-    document.getElementById('cubeCalcBtn')?.addEventListener('click', checkPerfectCube);
+    document.getElementById('cubeInput')?.addEventListener('tool-calculate', checkPerfectCube);
 
-    // Connect enter key
-    document.getElementById('cubeInput')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') checkPerfectCube();
-    });
+
 
     // Preset chip clicks
     document.querySelectorAll('.perfect-presets-chips .preset-chip').forEach(chip => {

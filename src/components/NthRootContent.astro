@@ -623,15 +623,15 @@ const simVerdicts = {
     const triggerNthCalculation = (degree, value) => {
       const degreeInput = document.getElementById('nthDegree');
       const valueInput = document.getElementById('nthValue');
-      const btn = document.getElementById('nthCalcBtn');
-      if (degreeInput && valueInput && btn) {
+
+      if (degreeInput && valueInput) {
         degreeInput.value = degree;
         valueInput.value = value;
         degreeInput.dispatchEvent(new Event('input', { bubbles: true }));
         valueInput.dispatchEvent(new Event('input', { bubbles: true }));
         degreeInput.dispatchEvent(new Event('change', { bubbles: true }));
         valueInput.dispatchEvent(new Event('change', { bubbles: true }));
-        btn.click();
+
         const stage = document.getElementById('calculators') || degreeInput;
         stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }

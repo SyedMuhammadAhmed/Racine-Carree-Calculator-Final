@@ -21,10 +21,10 @@ export function initToolDesign(writeClipboardText) {
     maximumSignificantDigits: 12, useGrouping: false
   }).format(n);
   const tools = [
-    ['cbrtResult', 'cbrtInput', 'cbrtCalcBtn', 3],
-    ['nthResult', 'nthValue', 'nthCalcBtn', null],
-    ['perfectResult', 'perfectInput', 'perfectCalcBtn', 2],
-    ['cubeResult', 'cubeInput', 'cubeCalcBtn', 3]
+    ['cbrtResult', 'cbrtInput', 3],
+    ['nthResult', 'nthValue', null],
+    ['perfectResult', 'perfectInput', 2],
+    ['cubeResult', 'cubeInput', 3]
   ];
   function action(label, run) {
     const b = document.createElement('button');
@@ -75,7 +75,7 @@ export function initToolDesign(writeClipboardText) {
     right.textContent = checker ? number(b) + ' = ' + high + '³' : superscript + '√' + number(b) + ' = ' + number(high);
     labels.append(left, right); panel.append(value, track, labels); return panel;
   }
-  for (const [resultId, inputId, buttonId, fixedDegree] of tools) {
+  for (const [resultId, inputId, fixedDegree] of tools) {
     const result = document.getElementById(resultId), input = document.getElementById(inputId);
     if (!result || !input) continue;
     const flow = result.closest('.calc-widget-flow');
@@ -133,7 +133,7 @@ export function initToolDesign(writeClipboardText) {
       }));
       header.append(actions);
       if (!checker && expression && answer) answer.prepend(expression);
-      side = positionPanel(raw, degree, checker);
+      side = checker ? positionPanel(raw, degree, true) : null;
       if (side) flow.append(side);
     }
     new MutationObserver(enhance).observe(result, {childList:true});
@@ -142,7 +142,7 @@ export function initToolDesign(writeClipboardText) {
     if (params.has('value')) {
       input.value = params.get('value');
       if (fixedDegree === null && params.has('degree')) document.getElementById('nthDegree').value = params.get('degree');
-      document.getElementById(buttonId)?.click();
+      input.dispatchEvent(new Event('change', {bubbles:true}));
     }
   }
   const chart = document.getElementById('chartResultsWrapper');
