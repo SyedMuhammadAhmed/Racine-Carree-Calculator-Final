@@ -1,0 +1,89 @@
+---
+interface Props { faqs: { question: string; answer: string }[] }
+const { faqs } = Astro.props;
+const cubes = Array.from({ length: 20 }, (_, i) => (i + 1) ** 3);
+---
+
+<article class="content-container perfect-cube-article" lang="fr">
+  <h1>Vérificateur de cube parfait</h1>
+  <p>Saisissez un nombre entier pour savoir si c’est un cube parfait.</p>
+  <section class="calc-stage" id="calculatrices" aria-label="Vérificateur de cube parfait">
+    <div class="calc-stage-glow" aria-hidden="true"></div>
+    <div class="calc-suite" id="calcSuite"><slot name="calculator" /></div>
+  </section>
+
+  <section class="article-section" id="section-what-is-perfect-cube">
+    <h2>Qu’est-ce qu’un cube parfait ?</h2>
+    <p>Un cube parfait est un nombre entier élevé à la puissance 3, c’est-à-dire n × n × n.</p>
+    <p>Par exemple, 1728 est un cube parfait, car 12 × 12 × 12 = 1728.</p>
+    <p>0 et 1 sont des cubes parfaits. Un nombre négatif peut l’être aussi : (−7)³ = −343.</p>
+  </section>
+
+  <section class="article-section" id="section-how-to-use">
+    <h2>Comment utiliser le vérificateur</h2>
+    <ol><li>Saisissez un nombre entier.</li><li>Cliquez sur le bouton de vérification.</li><li>Lisez le résultat.</li></ol>
+  </section>
+
+  <section class="article-section" id="section-how-to-check-by-hand">
+    <h2>Comment vérifier à la main</h2>
+    <h3>Encadrer le nombre entre deux cubes</h3>
+    <p>100 est-il un cube parfait ? On a 4³ = 64 et 5³ = 125. Comme 64 &lt; 100 &lt; 125, <strong>100 n’est pas un cube parfait</strong>. Le cube le plus proche est 125.</p>
+    <h3>Utiliser les facteurs premiers</h3>
+    <p>Un entier positif est un cube parfait lorsque ses facteurs premiers se regroupent par trois.</p>
+    <p>1728 = 2 × 2 × 2 × 2 × 2 × 2 × 3 × 3 × 3</p>
+    <p>On prend un facteur dans chaque groupe : 2 × 2 × 3 = 12. Donc <strong>1728 = 12³</strong>.</p>
+    <p>500 = 2 × 2 × 5 × 5 × 5. Les deux 2 ne forment pas un groupe de trois : 500 n’est pas un cube parfait.</p>
+    <h3>Additionner les chiffres</h3>
+    <p>Additionnez les chiffres jusqu’à obtenir un seul chiffre. Pour un cube parfait positif, on obtient <strong>1, 8 ou 9</strong>.</p>
+    <p>Ce test sert seulement à exclure des nombres. 100 donne 1, mais n’est pas un cube parfait.</p>
+  </section>
+
+  <section class="article-section" id="section-root-from-last-digit">
+    <h2>Trouver la racine avec le dernier chiffre</h2>
+    <p>Si vous savez déjà qu’un nombre est un cube parfait, son dernier chiffre donne celui de sa racine.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Le cube finit par</th>{Array.from({length:10},(_,i)=><th scope="col">{i}</th>)}</tr></thead><tbody><tr><th scope="row">La racine finit par</th>{[0,1,8,7,4,5,6,3,2,9].map(n=><td>{n}</td>)}</tr></tbody></table></div>
+    <p>Prenons le cube parfait 17576. Il est compris entre 20³ = 8000 et 30³ = 27000. Il finit par 6, donc sa racine finit par 6. La racine est <strong>26</strong>.</p>
+  </section>
+
+  <section class="article-section" id="section-first-20-cubes">
+    <h2>Les cubes parfaits de 1 à 20</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">n</th><th scope="col">n³</th><th scope="col">n</th><th scope="col">n³</th></tr></thead><tbody>{Array.from({length:10},(_,i)=><tr><td>{i+1}</td><td>{cubes[i]}</td><td>{i+11}</td><td>{cubes[i+10]}</td></tr>)}</tbody></table></div>
+  </section>
+
+  <section class="article-section" id="section-faqs">
+    <h2>Questions fréquentes</h2>
+    <div class="faq-list">{faqs.map((faq)=><details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+  </section>
+
+  <section class="article-section" id="related-calculators">
+    <h2>Autres calculatrices</h2>
+    <ul>
+      <li><a href="/fr/racine-cubique-calculator/">Racine cubique</a></li>
+      <li><a href="/fr/perfect-square-calculator/">Vérificateur de carré parfait</a></li>
+      <li><a href="/fr/nth-root-calculator/">Racine n-ième</a></li>
+      <li><a href="/fr/">Racine carrée</a></li>
+    </ul>
+    <p class="article-author">Par <a href="/about-us/">Syed Muhammad Ahmed</a></p>
+  </section>
+</article>
+
+<style>
+  .perfect-cube-article { max-width: 860px; margin: 0 auto; padding: 20px 24px 64px; color: var(--text-primary); line-height: 1.75; }
+  .perfect-cube-article > h1 { text-align: center; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 20px 0 12px; }
+  .perfect-cube-article > p { text-align: center; color: var(--text-secondary); }
+  .perfect-cube-article .calc-stage { margin: 28px 0 44px; }
+  .article-section { margin: 42px 0; padding: 0; content-visibility: visible; scroll-margin-top: 100px; }
+  .article-section h2 { margin: 0 0 14px; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.25; }
+  .article-section h3 { margin: 24px 0 8px; font-size: 1.15rem; }
+  .article-section p, .article-section li { color: var(--text-secondary); }
+  .table-wrap { overflow-x: auto; margin: 18px 0; }
+  .article-section table { width: 100%; border-collapse: collapse; text-align: center; }
+  .article-section th, .article-section td { padding: 9px 12px; border: 1px solid var(--border-default); }
+  .article-section th { background: var(--bg-hover-subtle); color: var(--text-primary); }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item { border: 1px solid var(--border-default); border-radius: 12px; padding: 14px 18px; background: var(--bg-surface); }
+  .faq-item summary { cursor: pointer; font-weight: 700; }
+  .faq-item p { margin-bottom: 0; }
+  .article-author { padding-top: 18px; }
+  @media (max-width: 600px) { .perfect-cube-article { padding-inline: 18px; } .article-section th, .article-section td { padding: 7px 9px; } }
+</style>

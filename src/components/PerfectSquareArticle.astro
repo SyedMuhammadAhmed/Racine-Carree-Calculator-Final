@@ -1,0 +1,97 @@
+---
+type FaqItem = { question: string; answer: string };
+interface Props { faqs: FaqItem[]; }
+
+const { faqs } = Astro.props;
+const columns = [
+  Array.from({ length: 11 }, (_, index) => index + 1),
+  Array.from({ length: 11 }, (_, index) => index + 12),
+  Array.from({ length: 9 }, (_, index) => index + 23),
+];
+const squareRows = Array.from({ length: 11 }, (_, rowIndex) => columns.map((column) => {
+  const n = column[rowIndex];
+  return n === undefined ? null : { n, square: n * n };
+}));
+---
+
+<article class="seo-article perfect-square-article" id="perfect-square-guide">
+  <section class="article-section article-section--alt" id="section-what-is-perfect-square">
+    <div class="article-container">
+      <h2 class="article-h2">What is a perfect square?</h2>
+      <p>A perfect square is a whole number multiplied by itself.</p>
+      <p>For example, 25 is a perfect square because 5 × 5 = 25. The number 0 is one too, because 0 × 0 = 0.</p>
+      <p>Negative numbers are not perfect squares.</p>
+    </div>
+  </section>
+
+  <section class="article-section" id="section-how-to-use">
+    <div class="article-container">
+      <h2 class="article-h2">How to use the checker</h2>
+      <ol class="article-list">
+        <li>Enter a whole number.</li>
+        <li>Press <strong>Check Perfect Square</strong>.</li>
+        <li>Read the answer.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="article-section article-section--alt" id="section-how-it-works">
+    <div class="article-container">
+      <h2 class="article-h2">How to check without a calculator</h2>
+      <h3 class="article-h3" id="shortcut-last-digit">Look at the last digit</h3>
+      <p>A perfect square ends in 0, 1, 4, 5, 6 or 9. If a number ends in 2, 3, 7 or 8, it is not a square.</p>
+      <p>This test can only rule numbers out. For example, 26 ends in 6 but is not a square.</p>
+
+      <h3 class="article-h3">Find the squares around it</h3>
+      <p>Is 50 a perfect square? 7 × 7 = 49 and 8 × 8 = 64. Since 50 lies between them, <strong>50 is not a perfect square</strong>. The nearest square is 49.</p>
+
+      <h3 class="article-h3">Use prime factors</h3>
+      <p>A positive whole number is a square when every prime factor appears an even number of times.</p>
+      <p>1764 = 2 × 2 × 3 × 3 × 7 × 7</p>
+      <p>Each factor forms a pair. Take one from each pair: 2 × 3 × 7 = 42. So <strong>1764 = 42²</strong>.</p>
+    </div>
+  </section>
+
+  <section class="article-section" id="section-perfect-squares-1-to-961">
+    <div class="article-container">
+      <h2 class="article-h2">Perfect squares from 1 to 961</h2>
+      <div class="table-scroll-wrapper perfect-square-table-wrap">
+        <table class="data-table data-table--reference" id="perfectSquareListTable">
+          <thead><tr><th scope="col">n</th><th scope="col">n²</th><th scope="col">n</th><th scope="col">n²</th><th scope="col">n</th><th scope="col">n²</th></tr></thead>
+          <tbody>
+            {squareRows.map((row) => <tr>{row.flatMap((cell) => cell ? [<td>{cell.n}</td>, <td>{cell.square}</td>] : [<td></td>, <td></td>])}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p>There are 31 perfect squares from 1 to 1000. The next one, 32² = 1024, is above 1000.</p>
+    </div>
+  </section>
+
+  <section class="article-section article-section--alt" id="section-edge-cases">
+    <div class="article-container">
+      <h2 class="article-h2">Frequently asked questions</h2>
+      {faqs.map((faq) => <details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+    </div>
+  </section>
+
+  <section class="article-section" id="related-calculators">
+    <div class="article-container">
+      <h2 class="article-h2">Related calculators</h2>
+      <ul class="article-list">
+        <li><a href="/">Square root calculator</a></li>
+        <li><a href="/square-root-chart/">Square root chart</a></li>
+        <li><a href="/perfect-cube-calculator/">Perfect cube calculator</a></li>
+      </ul>
+      <p class="article-author">By <a href="/about-us/">Syed Muhammad Ahmed</a></p>
+    </div>
+  </section>
+</article>
+
+<style>
+  .article-list { margin: 1rem 0; padding-left: 1.5rem; list-style: disc; }
+  .article-list li { margin: 0.5rem 0; padding-left: 0.2rem; }
+  .article-h3 { margin: 1.6rem 0 0.5rem; font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
+  .perfect-square-table-wrap { overflow-x: auto; }
+  #perfectSquareListTable th, #perfectSquareListTable td { min-width: 3.5rem; text-align: center; }
+  .article-author { margin-top: 2rem; }
+</style>

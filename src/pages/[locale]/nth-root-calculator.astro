@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import NthRootContent from '../../components/NthRootContent.astro';
+import FrenchNthRootArticle from '../../components/FrenchNthRootArticle.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { LOCALES, getHtmlDir, getLocalizedUrl, getLocaleFromParams } from '../../../theme/i18n/utils';
 import { useTranslations, getLocaleFaqs } from '../../../theme/i18n/translations';
@@ -21,12 +22,18 @@ export function getStaticPaths() {
 const lang = getLocaleFromParams(Astro.params);
 const bp = getNthBoilerplate(lang);
 const t = await useTranslations(lang);
-const title = t('nth.title', 'Nth Root Calculator - Free Root Tool for Any Index');
-const description = t('nth.description', 'Calculate any root (4th, 5th, or custom index) instantly with our free Nth Root Calculator. Get exact results, simplified forms, and step-by-step work.');
+const title = lang === 'fr' ? 'Racine n-ième : calculatrice en ligne avec étapes' : t('nth.title', 'Nth Root Calculator - Free Root Tool for Any Index');
+const description = lang === 'fr'
+  ? 'Calculez la racine n-ième d’un nombre, avec les étapes de simplification. Comprenez la règle des indices pairs et impairs. Gratuit.'
+  : t('nth.description', 'Calculate any root (4th, 5th, or custom index) instantly with our free Nth Root Calculator. Get exact results, simplified forms, and step-by-step work.');
 const canonicalUrl = `${site.siteUrl}${getLocalizedUrl('/nth-root-calculator/', lang)}`;
 const alternateLinks = getPageAlternateLinks('/nth-root-calculator/');
 
-const nthFaqs = getLocaleFaqs(lang, 'nth');
+const nthFaqs = lang === 'fr' ? [
+  { question: 'Que signifie l’indice ?', answer: 'Il indique le nombre de facteurs égaux.' },
+  { question: 'Le nombre peut-il être négatif ?', answer: 'Oui, si l’indice est impair. Avec un indice pair, il n’y a pas de racine réelle.' },
+  { question: 'Comment vérifier un résultat ?', answer: 'Élevez-le à la puissance n. Vous devez retrouver le nombre de départ, ou une valeur très proche si vous avez arrondi.' },
+] : getLocaleFaqs(lang, 'nth');
 
 const quickNthPairs = [
   [2, 4], [2, 9], [2, 16], [2, 25], [2, 36], [2, 100],
@@ -57,8 +64,8 @@ const quickNthPairs = [
               <span class="title-line">{t('nth.hero.part1', 'Nth Root')}</span>
               <span class="title-line gradient-text">{t('nth.hero.part2', 'Calculator')}</span>
           </h1>
-          <p class="hero-subtitle">{t('nth.hero.subtitle', 'Calculate any root (4th, 5th, or any custom index) instantly. Works for square roots, cube roots, and beyond. Get exact results with simplified forms. 100% free.')}</p>
-          <div class="hero-pills">
+          <p class="hero-subtitle">{lang === 'fr' ? 'Saisissez un indice et un nombre pour calculer la racine.' : t('nth.hero.subtitle', 'Calculate any root (4th, 5th, or any custom index) instantly. Works for square roots, cube roots, and beyond. Get exact results with simplified forms. 100% free.')}</p>
+          {lang !== 'fr' && <div class="hero-pills">
               <span class="hero-pill">
                   <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                   {t('hero.pill.instant', 'Instant')}
@@ -71,7 +78,7 @@ const quickNthPairs = [
                   <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                   {t('hero.pill.free', '100% Free')}
               </span>
-          </div>
+          </div>}
         </header>
 
         <!-- Nth Root Calculator Widget -->
@@ -100,7 +107,7 @@ const quickNthPairs = [
                         </div>
                         <div class="input-wrapper">
                           <span class="input-prefix" aria-hidden="true">n</span>
-                          <input type="number" inputmode="decimal" id="nthDegree" class="calc-input" placeholder="e.g. 4" min="1" step="1" autocomplete="off" aria-label={t('calc.label.degree', 'Root degree (n)')}>
+                          <input type="number" inputmode="decimal" id="nthDegree" class="calc-input" placeholder={lang === 'fr' ? 'ex. 4' : 'e.g. 4'} min="1" step="1" autocomplete="off" aria-label={t('calc.label.degree', 'Root degree (n)')}>
                         </div>
                       </div>
                       <div class="input-group">
@@ -113,7 +120,7 @@ const quickNthPairs = [
                         </div>
                         <div class="input-wrapper">
                           <span class="input-prefix" aria-hidden="true">x</span>
-                          <input type="text" inputmode="text" id="nthValue" class="calc-input" placeholder="625, 0.25, 1/16" step="any" autocomplete="off" aria-label={t('calc.label.numberX', 'Number (x)')}>
+                          <input type="text" inputmode="text" id="nthValue" class="calc-input" placeholder={lang === 'fr' ? '81, 0,25, 1/16' : '625, 0.25, 1/16'} step="any" autocomplete="off" aria-label={t('calc.label.numberX', 'Number (x)')}>
                         </div>
                                 <p class="input-format-help">{t("calc.inputHelp")}</p>
                       </div>
@@ -165,7 +172,7 @@ const quickNthPairs = [
         </section>
       </div>
     </section>
-    <NthRootContent lang={lang} faqs={nthFaqs} />
+    {lang === 'fr' ? <FrenchNthRootArticle faqs={nthFaqs} /> : <NthRootContent lang={lang} faqs={nthFaqs} />}
   </main>
   <Footer lang={lang} contentLang={lang} />
 </Layout>

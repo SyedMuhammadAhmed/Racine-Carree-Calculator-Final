@@ -43,7 +43,7 @@ try {
       results.push(await page.evaluate(input => ({
         input,
         answer: document.querySelector('#sqrtResult .result-answer')?.textContent.trim().replace(/\s+/g, ' '),
-        simplified: document.querySelector('#sqrtResult .result-simplified-banner strong')?.textContent.trim() || null,
+        simplified: document.querySelector('#sqrtResult .result-simplified-value')?.textContent.trim() || null,
         text: document.querySelector('#sqrtResult').innerText,
       }), input));
     }

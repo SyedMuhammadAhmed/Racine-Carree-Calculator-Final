@@ -11,6 +11,7 @@ import site from '../../config/site.json';
 import { getPageAlternateLinks } from '../../utils/seo';
 
 import { getChartContent } from '../../data/i18n/content/chartContent';
+import FrenchSquareRootChartArticle from '../../components/FrenchSquareRootChartArticle.astro';
 
 export const prerender = true;
 // Cache bust
@@ -23,13 +24,18 @@ export function getStaticPaths() {
 
 const lang = getLocaleFromParams(Astro.params);
 const t = await useTranslations(lang);
-const title = t('chart.title', 'Square Root Chart Generator - Build a Custom Square Root Table');
-const description = t('chart.description', 'Generate a custom square root chart for any number range instantly. Choose your decimal precision, view perfect squares only, and print or copy the result: free.');
+const isFrenchChart = lang === 'fr';
+const title = isFrenchChart ? 'Table des racines carrées de 1 à 100 à imprimer' : t('chart.title', 'Square Root Chart Generator - Build a Custom Square Root Table');
+const description = isFrenchChart ? 'Consultez les racines carrées de 1 à 100 ou créez votre propre table. Choisissez l’intervalle et les décimales, puis copiez ou imprimez. Gratuit.' : t('chart.description', 'Generate a custom square root chart for any number range instantly. Choose your decimal precision, view perfect squares only, and print or copy the result: free.');
 const canonicalUrl = `${site.siteUrl}${getLocalizedUrl('/square-root-chart/', lang)}`;
 const alternateLinks = getPageAlternateLinks('/square-root-chart/');
 
 const chartContent = getChartContent(lang);
-const chartFaqs = chartContent.faqs;
+const chartFaqs = isFrenchChart ? [
+  { question: 'Pourquoi certaines valeurs sont-elles arrondies ?', answer: 'Beaucoup de racines carrées ont une écriture décimale sans fin. La table n’en montre qu’une partie.' },
+  { question: 'Pourquoi n’y a-t-il pas de nombres négatifs ?', answer: 'Un nombre négatif n’a pas de racine carrée réelle.' },
+  { question: 'Combien y a-t-il de carrés parfaits entre 1 et 100 ?', answer: 'Il y en a 10 : 1, 4, 9, 16, 25, 36, 49, 64, 81 et 100.' },
+] : chartContent.faqs;
 ---
 
 <Layout
@@ -45,14 +51,14 @@ const chartFaqs = chartContent.faqs;
   <main id="main-content">
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
-        <Breadcrumbs items={[{ label: t('nav.home', 'Home'), url: getLocalizedUrl('/', lang) }, { label: t('nav.chart', 'Square Root Chart Generator'), url: getLocalizedUrl('/square-root-chart/', lang) }]} />
+        <Breadcrumbs ariaLabel={isFrenchChart ? 'Fil d’Ariane' : 'Breadcrumb'} items={[{ label: t('nav.home', 'Home'), url: getLocalizedUrl('/', lang) }, { label: t('nav.chart', 'Square Root Chart Generator'), url: getLocalizedUrl('/square-root-chart/', lang) }]} />
         <header class="hero-compact hero-compact--centered">
           <h1 class="hero-title">
-            <span class="title-line">{t('chart.hero.part1', 'Square Root Chart')}</span>
-            <span class="title-line gradient-text">{t('chart.hero.part2', 'Generator')}</span>
+            <span class="title-line">{isFrenchChart ? 'Table des racines carrées' : t('chart.hero.part1', 'Square Root Chart')}</span>
+            {!isFrenchChart && <span class="title-line gradient-text">{t('chart.hero.part2', 'Generator')}</span>}
           </h1>
-          <p class="hero-subtitle">{t('chart.hero.subtitle', 'Generate a custom square root chart for any number range instantly. Choose your decimal precision, view perfect squares only, and print or copy the result: free.')}</p>
-          <div class="hero-pills">
+          <p class="hero-subtitle">{isFrenchChart ? 'Consultez les racines carrées de 1 à 100 ou créez une table sur mesure.' : t('chart.hero.subtitle', 'Generate a custom square root chart for any number range instantly. Choose your decimal precision, view perfect squares only, and print or copy the result: free.')}</p>
+          {!isFrenchChart && <div class="hero-pills">
             <span class="hero-pill">
               <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               {chartContent.heroPills[0]}
@@ -69,21 +75,21 @@ const chartFaqs = chartContent.faqs;
               <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
               {chartContent.heroPills[3]}
             </span>
-          </div>
+          </div>}
         </header>
 
         <!-- Chart Generator Stage -->
-        <section class="calc-stage" id="calculators" aria-label="Square Root Chart Generator">
+        <section class="calc-stage" id="calculators" aria-label={isFrenchChart ? 'Générateur de table de racines carrées' : 'Square Root Chart Generator'}>
           <div class="calc-stage-glow" aria-hidden="true"></div>
           <div class="calc-suite" id="calcSuite">
-            <ChartGenerator lang={lang} />
+            <ChartGenerator lang={lang} initialStart={1} initialEnd={isFrenchChart ? 100 : 25} autoGenerate={isFrenchChart} />
           </div>
         </section>
       </div>
     </section>
 
     <!-- Rich Educational Content & FAQs -->
-    <ChartGeneratorContent lang={lang} faqs={chartFaqs} />
+    {isFrenchChart ? <FrenchSquareRootChartArticle faqs={chartFaqs} /> : <ChartGeneratorContent lang={lang} faqs={chartFaqs} />}
   </main>
   <Footer lang={lang} contentLang={lang} />
 </Layout>

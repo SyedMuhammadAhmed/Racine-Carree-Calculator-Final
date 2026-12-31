@@ -125,6 +125,7 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
           </svg>
           <span>{t('chart.calc.btn', 'Generate Table')}</span>
         </button>
+        <p id="chartInputError" role="alert" hidden></p>
       </section>
 
       <!-- ── Results Area (Hidden until user clicks Generate) ── -->
@@ -770,16 +771,32 @@ const chartWidgetI18n = getChartWidgetI18n(lang);
       let step = decimal(stepInput.value);
       const precision = precInput ? precInput.value : '3';
 
-      if (!Number.isFinite(start) || start < 0 || start > 10000) start = 1;
-      if (!Number.isFinite(end) || end < start || end > 10000) end = Math.min(start + 24, 10000);
-      if (!Number.isFinite(step) || step < 0.001 || step > 500) step = 1;
+      const error = document.getElementById('chartInputError');
+      const french = document.documentElement.lang === 'fr';
+      const fields = [startInput, endInput, stepInput];
+      const invalid = [
+        !Number.isFinite(start) || start < 0 || start > 10000,
+        !Number.isFinite(end) || end < start || end > 10000,
+        !Number.isFinite(step) || step < 0.001 || step > 500
+      ];
+      function showInputError(message) {
+        if (error) { error.textContent = message; error.hidden = false; }
+        if (resultsWrap) resultsWrap.style.display = 'none';
+      }
+      fields.forEach((field, index) => field.setAttribute('aria-invalid', String(invalid[index])));
+      if (invalid.some(Boolean)) {
+        showInputError(french
+          ? 'Saisissez des nombres valides. Le début et la fin doivent être compris entre 0 et 10 000, la fin doit être supérieure ou égale au début, et le pas doit être compris entre 0,001 et 500.'
+          : 'Enter valid numbers. Start and end must be between 0 and 10,000, end must be at least start, and step must be between 0.001 and 500.');
+        return;
+      }
+      if (error) { error.hidden = true; error.textContent = ''; }
 
       // Limit max rows to 1,000 for safety and performance
       const totalSteps = Math.floor((end - start) / step) + 1;
       if (totalSteps > 1000) {
-        alert('Range exceeds 1,000 items. Adjusting end number to maintain optimal performance.');
-        end = start + step * 999;
-        endInput.value = end;
+        showInputError(french ? 'Choisissez une plage de 1 000 lignes au maximum.' : 'Choose a range of at most 1,000 rows.');
+        return;
       }
 
       currentRows = [];

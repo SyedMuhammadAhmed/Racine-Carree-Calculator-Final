@@ -4,6 +4,7 @@ import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import PerfectCubeWidget from '../../components/PerfectCubeWidget.astro';
 import PerfectCubeContent from '../../components/PerfectCubeContent.astro';
+import PerfectCubeFrenchArticle from '../../components/PerfectCubeFrenchArticle.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { LOCALES, getHtmlDir, getLocalizedUrl, getLocaleFromParams } from '../../../theme/i18n/utils';
 import { useTranslations } from '../../../theme/i18n/translations';
@@ -24,12 +25,17 @@ export function getStaticPaths() {
 const lang = getLocaleFromParams(Astro.params);
 const t = await useTranslations(lang);
 const cubeContent = getCubeContent(lang);
-const title = t('cube.title', 'Perfect Cube Calculator & Checker | Is It a Cube?');
-const description = t('cube.description', 'Check if any number is a perfect cube instantly. Find base roots, prime factorization with powers, bounding cubes, and step-by-step proofs for positive and negative numbers.');
+const isFrench = lang === 'fr';
+const title = isFrench ? 'Cube parfait : vérifiez votre nombre en ligne' : t('cube.title', 'Perfect Cube Calculator & Checker | Is It a Cube?');
+const description = isFrench ? 'Vérifiez si un nombre entier est un cube parfait. Trouvez sa racine cubique ou les cubes les plus proches, avec des méthodes simples. Gratuit.' : t('cube.description', 'Check if any number is a perfect cube instantly. Find base roots, prime factorization with powers, bounding cubes, and step-by-step proofs for positive and negative numbers.');
 const canonicalUrl = `${site.siteUrl}${getLocalizedUrl('/perfect-cube-calculator/', lang)}`;
 const alternateLinks = getPageAlternateLinks('/perfect-cube-calculator/');
 
-const cubeFaqs = cubeContent.faqs;
+const cubeFaqs = isFrench ? [
+  { question: 'Un nombre négatif peut-il être un cube parfait ?', answer: 'Oui. Par exemple, −27 = (−3)³.' },
+  { question: 'Un nombre peut-il être à la fois un carré et un cube parfait ?', answer: 'Oui. 64 = 8² = 4³, et 729 = 27² = 9³.' },
+  { question: '0,008 est-il un cube parfait ?', answer: '0,008 est égal à 0,2³, mais ce n’est pas un nombre entier. Ce n’est donc pas un cube parfait au sens des nombres entiers.' },
+] : cubeContent.faqs;
 ---
 
 <Layout
@@ -43,6 +49,15 @@ const cubeFaqs = cubeContent.faqs;
 >
   <Navbar lang={lang} contentLang={lang} />
   <main id="main-content">
+    {isFrench ? (
+      <>
+        <div class="above-fold-stack french-cube-breadcrumb"><Breadcrumbs items={[{ label: t('nav.home', 'Accueil'), url: getLocalizedUrl('/', lang) }, { label: 'Cube parfait', url: getLocalizedUrl('/perfect-cube-calculator/', lang) }]} /></div>
+        <PerfectCubeFrenchArticle faqs={cubeFaqs}>
+          <PerfectCubeWidget slot="calculator" lang={lang} />
+        </PerfectCubeFrenchArticle>
+      </>
+    ) : (
+    <>
     <section class="above-fold" id="hero">
       <div class="above-fold-stack">
         <Breadcrumbs items={[{ label: t('nav.home', 'Home'), url: getLocalizedUrl('/', lang) }, { label: t('nav.cube', 'Perfect Cube Calculator'), url: getLocalizedUrl('/perfect-cube-calculator/', lang) }]} />
@@ -85,6 +100,8 @@ const cubeFaqs = cubeContent.faqs;
     </section>
 
     <PerfectCubeContent lang={lang} faqs={cubeFaqs} />
+    </>
+    )}
   </main>
   <Footer lang={lang} contentLang={lang} />
 </Layout>

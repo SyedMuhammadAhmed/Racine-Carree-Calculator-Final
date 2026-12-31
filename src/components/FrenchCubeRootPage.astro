@@ -1,0 +1,63 @@
+---
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import article from '../../cube-root-fr.md?raw';
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import Footer from './Footer.astro';
+import CubeRootCalculator from './CubeRootCalculator.astro';
+import site from '../config/site.json';
+import { getPageAlternateLinks } from '../utils/seo';
+
+const [intro, body] = article.split('**[Calculatrice ici]**');
+const markdown = await createMarkdownProcessor();
+const introHtml = (await markdown.render(intro)).code;
+const bodyHtml = (await markdown.render(body)).code;
+const faqSection = body.split('## Questions fréquentes')[1]?.split('## Autres calculatrices')[0] ?? '';
+const faqs = [...faqSection.matchAll(/^### ([^\r\n]+)\r?\n\r?\n([\s\S]*?)(?=\r?\n\r?\n### |\r?\n## |$)/gm)]
+  .map(([, question, answer]) => ({ question: question.trim(), answer: answer.trim().replace(/\s+/g, ' ') }));
+
+const title = 'Racine cubique : calculatrice en ligne avec étapes';
+const description = 'Calculez la racine cubique d’un nombre positif ou négatif, avec la forme simplifiée, la valeur décimale et les étapes. Gratuit, sans inscription.';
+const canonicalUrl = `${site.siteUrl}/fr/racine-cubique-calculator/`;
+const alternateLinks = getPageAlternateLinks('/racine-cubique-calculator/');
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="fr"
+  canonicalUrl={canonicalUrl}
+  alternateLinks={alternateLinks}
+  faqItems={faqs}
+>
+  <Navbar lang="fr" contentLang="fr" />
+  <main id="main-content">
+    <section class="cube-home-intro" id="hero" set:html={introHtml} />
+    <CubeRootCalculator lang="fr" />
+    <article class="cube-home-article">
+      <div class="article-copy" set:html={bodyHtml} />
+    </article>
+    <p class="cube-author">Par <a href="/about-us/">Syed Muhammad Ahmed</a></p>
+  </main>
+  <Footer lang="fr" contentLang="fr" />
+</Layout>
+
+<style>
+  .cube-home-intro { text-align: center; max-width: 850px; margin: 0 auto; padding: 5rem 1rem 0; }
+  .cube-home-intro :global(h1) { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 800; line-height: 1.15; color: var(--text-primary); letter-spacing: -0.035em; }
+  .cube-home-intro :global(p) { color: var(--text-secondary); margin-top: 0.8rem; font-size: 1.1rem; }
+  .cube-home-article { max-width: 850px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .cube-author { max-width: 850px; margin: -2rem auto 3rem; padding: 0 1.25rem; color: var(--text-secondary); font-size: 0.9rem; }
+  .cube-author :global(a) { color: var(--primary-500); text-decoration: underline; text-underline-offset: 3px; }
+  .article-copy :global(h2) { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 750; color: var(--text-primary); margin: 2.5rem 0 1rem; line-height: 1.25; }
+  .article-copy :global(h3) { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin: 1.5rem 0 0.65rem; }
+  .article-copy :global(p), .article-copy :global(li) { color: var(--text-secondary); line-height: 1.75; }
+  .article-copy :global(p) { margin: 0.75rem 0; }
+  .article-copy :global(ol), .article-copy :global(ul) { padding-left: 1.6rem; margin: 0.8rem 0; }
+  .article-copy :global(ol) { list-style: decimal; }
+  .article-copy :global(ul) { list-style: disc; }
+  .article-copy :global(a) { color: var(--primary-500); text-decoration: underline; text-underline-offset: 3px; }
+  .article-copy :global(table) { width: 100%; margin: 1rem 0; text-align: left; }
+  .article-copy :global(th), .article-copy :global(td) { padding: 0.65rem; border-bottom: 1px solid var(--border-default); }
+  @media (max-width: 768px) { .cube-home-intro { padding-top: 2rem; } }
+</style>

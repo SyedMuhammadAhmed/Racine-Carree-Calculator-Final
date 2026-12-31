@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import CubeRootContent from '../../components/CubeRootContent.astro';
+import FrenchCubeRootPage from '../../components/FrenchCubeRootPage.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { LOCALES, getHtmlDir, getLocalizedUrl, getLocaleFromParams } from '../../../theme/i18n/utils';
 import { useTranslations, getLocaleFaqs } from '../../../theme/i18n/translations';
@@ -34,7 +35,7 @@ const effectiveFaqs = cbrtContent.faqs && cbrtContent.faqs.length >= 10 ? cbrtCo
 const quickCubeNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 27, 64, 125, 216, 343, 512, 729, 1000];
 ---
 
-<Layout
+{lang === 'fr' ? <FrenchCubeRootPage /> : <Layout
   title={title}
   description={description}
   lang={lang}
@@ -147,5 +148,5 @@ const quickCubeNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
     <CubeRootContent lang={lang} faqs={effectiveFaqs} />
   </main>
   <Footer lang={lang} contentLang={lang} />
-</Layout>
+</Layout>}
 

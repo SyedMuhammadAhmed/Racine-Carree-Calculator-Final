@@ -148,7 +148,7 @@
                       <xsl:choose>
                         <xsl:when test="count(xhtml:link) &gt; 0">
                           <span class="badge">
-                            <xsl:value-of select="count(xhtml:link)"/> Locales
+                            <xsl:value-of select="count(xhtml:link)"/> alternate links
                           </span>
                         </xsl:when>
                         <xsl:otherwise>
