@@ -5,11 +5,14 @@ const fr = lang === 'fr';
 const quickNumbers = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,25,36,49,64,81,100,121,144,169];
 ---
 <section class="square-workspace" id="calculators" aria-label={fr ? 'Calculatrice de racine carrée' : 'Square root calculator'}>
+
   <div class="square-input-row">
-    <span class="square-symbol" aria-hidden="true">√</span>
     <div class="square-field">
       <label for="sqrtInput">{fr ? 'Nombre ou fraction' : 'Number or fraction'}</label>
-      <input type="text" inputmode="text" id="sqrtInput" autocomplete="off" aria-describedby="sqrtFormatHelp">
+      <div class="square-input-control">
+        <span class="square-input-prefix" aria-hidden="true">&#8730;</span>
+        <input type="text" inputmode="text" id="sqrtInput" autocomplete="off" aria-describedby="sqrtFormatHelp">
+      </div>
     </div>
   </div>
   <p id="sqrtFormatHelp" class="square-help">{fr ? 'Utilisez une virgule ou un point pour les décimaux, ou une fraction comme 9/16.' : 'Use a decimal point or comma, or a fraction such as 9/16.'}</p>

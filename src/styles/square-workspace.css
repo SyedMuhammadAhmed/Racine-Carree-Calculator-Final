@@ -150,3 +150,51 @@ body:has(.square-workspace)::before { display:none }
   .square-workspace .result-panel-header { align-items:flex-start; }
   .square-workspace .square-compact-steps > div { flex-wrap:wrap; gap:4px 12px; }
 }
+
+/* Calculator surface */
+.square-workspace {
+  padding:clamp(18px,3vw,28px); border:1px solid var(--sq-border);
+  border-radius:20px; background:var(--sq-card); position:relative;
+  box-shadow:0 12px 32px -18px rgba(20,33,61,.25), 0 2px 6px rgba(20,33,61,.04);
+}
+.square-workspace::before {
+  content:""; position:absolute; top:0; left:20px; right:20px; height:3px;
+  border-radius:0 0 4px 4px; background:linear-gradient(90deg,#1F4FD8,#6479e8);
+}
+.square-workspace-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+.square-workspace-icon {
+  display:grid; place-items:center; width:44px; height:44px; flex:none;
+  border-radius:12px; background:color-mix(in srgb,var(--sq-blue) 12%,var(--sq-card));
+  color:var(--sq-blue); font-size:2rem; line-height:1; font-weight:600;
+}
+.square-workspace-header h2 { margin:0; color:var(--sq-text); font-size:1.2rem; font-weight:700; }
+.square-workspace .square-input-row { display:block; }
+.square-workspace .square-field label { display:block; margin-bottom:6px; font-weight:600; }
+.square-workspace .square-field input {
+  background:var(--sq-page); height:64px; border-radius:12px; font-size:2rem;
+}
+.square-workspace .square-help { margin:8px 0 0; line-height:1.5; }
+.square-workspace .square-grid { margin-top:18px; }
+.square-workspace .square-answer-card {
+  background:var(--sq-page); border-radius:14px; box-shadow:none;
+}
+.square-workspace .square-quick {
+  border-top:1px solid var(--sq-border); padding-top:12px; margin-top:18px;
+}
+.square-workspace .square-quick summary { font-weight:600; min-height:36px; }
+@media(max-width:700px) {
+  .square-workspace { border-radius:16px; padding:16px; }
+  .square-workspace-header { margin-bottom:14px; }
+  .square-workspace .square-field input { height:56px; }
+}
+
+.square-input-control { position:relative; }
+.square-input-prefix {
+  position:absolute; left:16px; top:50%; transform:translateY(-50%);
+  color:var(--sq-blue); font-size:2.3rem; line-height:1; pointer-events:none;
+}
+.square-workspace .square-input-control input { padding-left:58px; }
+@media(max-width:700px) {
+  .square-input-prefix { left:12px; font-size:2rem; }
+  .square-workspace .square-input-control input { padding-left:48px; }
+}
